@@ -1,0 +1,135 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Sans; src: url(../site/node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2); font-weight: 100 900; }
+  @font-face { font-family: Mono; src: url(../site/node_modules/@fontsource-variable/overpass-mono/files/overpass-mono-latin-wght-normal.woff2); font-weight: 300 700; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #ffc72c; font-family: Sans; color: #000; }
+  #stage, .scene { position: absolute; inset: 0; }
+  .scene { overflow: hidden; }
+  .street { background: #e3e8ea; }
+  .black { background: #000; color: #fff; }
+  .yellow { background: #ffc72c; }
+  .abs { position: absolute; }
+  .big { font-weight: 850; font-size: 128px; line-height: 1; letter-spacing: -3px; }
+  .mid { font-weight: 800; font-size: 84px; line-height: 1.06; letter-spacing: -1.6px; }
+  .body { font-weight: 600; font-size: 46px; line-height: 1.35; }
+  .mono { font-family: Mono; font-variant-ligatures: none; }
+  .checker { position: absolute; left: 0; right: 0; height: 60px; background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0 / 60px 60px; }
+  .slip { position: absolute; width: 640px; padding: 46px 44px 70px; background: #fff; color: #000; font: 500 40px/1.85 Mono; font-variant-ligatures: none;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 90% 100%, 80% calc(100% - 20px), 70% 100%, 60% calc(100% - 20px), 50% 100%, 40% calc(100% - 20px), 30% 100%, 20% calc(100% - 20px), 10% 100%, 0 calc(100% - 20px)); }
+  .slip b { font: 800 44px/1.5 Sans; display: block; margin-bottom: 16px; }
+  .slip p { display: flex; justify-content: space-between; padding: 0 14px; margin: 0 -14px; }
+  .dark { background: #000; color: #fff; }
+  .hot { background: #ffc72c; color: #000; font-weight: 700; }
+  .bar { position: absolute; left: 700px; height: 74px; border-radius: 0 10px 10px 0; background: #000; }
+  .bar.y { background: #ffc72c; box-shadow: inset 0 0 0 5px #000; }
+</style>
+<div id="stage"></div>
+<script>
+  // Everything is drawn from one number: the time in seconds. render.py fills in D with the project's own results.
+  let D, C
+  const $ = (id) => document.getElementById(id)
+  const clamp = (x) => Math.max(0, Math.min(1, x))
+  const out = (x) => 1 - (1 - clamp(x)) ** 3
+  const both = (x) => { x = clamp(x); return x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2 }
+  const at = (t, from, d = 0.5) => out((t - from) / d)
+  const pop = (el, t, from, d = 0.45, y = 46) => { const p = at(t, from, d); el.style.opacity = clamp((t - from) / 0.2); el.style.transform = `translateY(${(1 - p) * y}px)` }
+
+  const SCENES = {
+    ride: () => `<div class="scene yellow" id="s0">
+      <div class="abs big" style="left:120px;top:250px;width:760px" id="a1">A rider tips $3 in cash.</div>
+      <div class="abs big" style="left:120px;top:590px;width:760px" id="a2">The data<br>says $0.</div>
+      <div class="slip" style="left:930px;top:80px" id="a3"><b>What happened</b><p><span>Fare</span><span>$12.00</span></p><p><span>Tip</span><span>$3.00</span></p><p><span>Paid by</span><span>cash</span></p></div>
+      <div class="slip dark" style="left:1160px;top:520px" id="a4"><b>What the data says</b><p><span>fare_amount</span><span>12.00</span></p><p id="a5"><span>tip_amount</span><span>0.00</span></p><p><span>payment_type</span><span>2</span></p></div>
+      <div class="checker" style="bottom:0"></div></div>`,
+    many: () => `<div class="scene street" id="s1"><canvas id="b0" class="abs" width="1920" height="1080"></canvas>
+      <div class="abs" style="left:120px;top:150px;width:800px"><div class="big" style="font-size:220px" id="b1"></div>
+      <div class="mid" id="b2" style="margin-top:14px">of New York’s cash trips show no tip.</div>
+      <div class="body" id="b3" style="margin-top:50px;width:720px">Not because nobody tips. The field leaves out cash tips.</div></div></div>`,
+    match: () => `<div class="scene street" id="s2"><div class="abs mid" style="left:120px;top:90px" id="c1">Now combine it with Uber’s data.</div>
+      <div class="abs body" style="left:200px;top:262px;font-weight:800">Yellow taxi</div><div class="abs body" style="left:1230px;top:262px;font-weight:800">Uber, Lyft and Via</div>
+      ${D.fields.map(([a, b], i) => `<div class="abs mono f" style="left:200px;top:${350 + i * 104}px;font-size:46px;font-weight:600">${a}</div><div class="abs mono f" style="left:1230px;top:${350 + i * 104}px;font-size:46px;font-weight:600">${b}</div>`).join('')}
+      <svg class="abs" width="1920" height="1080" style="inset:0"><line id="c2" x1="620" y1="0" x2="620" y2="0" stroke="#000" stroke-width="9" stroke-linecap="round"/></svg>
+      <div class="abs body" id="c3" style="left:188px;top:920px;width:1544px;padding:24px 40px 16px;background:#ab2018;color:#fff;font-weight:750;text-align:center">They look like a match. Combine them, and the answer is wrong.</div></div>`,
+    squash: () => `<div class="scene black" id="s3"><div class="abs mono" id="d0" style="left:0;top:0;width:1920px;font-size:27px;line-height:42px;white-space:pre;color:#7d868b"></div>
+      <div class="abs" id="d1" style="left:0;right:0;top:360px;text-align:center"><span class="big" style="background:#000;padding:20px 50px;box-decoration-break:clone">${D.million} million trips.</span><br><span class="mid" style="background:#000;padding:16px 50px">Nobody can read that.</span></div>
+      <div class="abs" id="d2" style="left:385px;top:80px;width:1150px;padding:54px 64px 44px;background:#ffc72c;color:#000"><div class="mid">So describe it.</div>
+        ${D.facts.map(([k, v]) => `<div class="abs-f body fact" style="margin-top:34px;padding-top:26px;border-top:5px solid #000"><b style="font-weight:850">${k}</b><br>${v}</div>`).join('')}</div>
+      <div class="abs body" id="d3" style="left:0;right:0;top:940px;text-align:center;font-weight:750">That’s a profile. It’s ${D.kb} KB, however big the data gets.</div></div>`,
+    ask: () => `<div class="scene yellow" id="s4"><div class="abs big" style="left:120px;top:100px;width:1700px" id="e1">Give AI the profile.<br>Never the rows.</div>
+      <div class="abs" id="e2" style="left:120px;top:470px;width:420px;height:300px;background:#fff;padding:38px 40px"><div class="body" style="font-weight:850">Profile</div>${[300, 240, 320, 190].map((w) => `<div style="height:14px;width:${w}px;background:#000;margin-top:26px"></div>`).join('')}</div>
+      <div class="abs" id="e3" style="left:700px;top:440px;width:1100px;min-height:370px;background:#000;color:#fff;padding:46px 54px"><div class="body mono" style="font-size:36px;color:#ffc72c" id="e4">tip → tips</div><div class="body" style="margin-top:22px;font-size:44px;font-weight:550" id="e5"></div></div>
+      <div class="abs body" id="e6" style="left:700px;top:858px;font-weight:800;font-size:52px">AI worked that out from the profile.</div><div class="checker" style="bottom:0"></div></div>`,
+    test: () => `<div class="scene street" id="s5"><div class="abs mid" style="left:120px;top:80px;width:1700px" id="f1">Does it help? I tested it on ten made-up companies with ${D.traps} hidden traps.</div>
+      ${[['f', 372, D.right, D.outOf, 'Fields matched, out of ' + D.outOf], ['g', 736, D.caught, D.traps, 'Traps caught, out of ' + D.traps]].map(([id, y, v, of, title]) => `<div id="${id}t" class="abs body" style="left:120px;top:${y - 66}px;font-weight:850">${title}</div>` + ['Simple rules', 'AI, names only', 'AI with the profile'].map((n, i) => `<div class="abs body ${id}n" style="left:120px;top:${y + 12 + i * 92}px;font-size:42px;font-weight:${i == 2 ? 850 : 600}">${n}</div><div class="bar ${i == 2 ? 'y' : ''} ${id}b" data-w="${(v[i] / of) * 960}" style="top:${y + i * 92}px"></div><div class="abs mid ${id}v" data-v="${v[i]}" style="top:${y - 2 + i * 92}px;font-size:72px"></div>`).join('')).join('')}</div>`,
+    honest: () => `<div class="scene black" id="s6"><div class="abs big" style="left:120px;top:150px" id="h1">It isn’t perfect.</div>
+      <div class="abs mid" style="left:120px;top:390px;width:1560px;font-weight:650;font-size:72px" id="h2">Even with the profile, AI missed 1 trap in ${D.traps}.</div>
+      <div class="abs mid" style="left:120px;top:640px;width:1600px;font-weight:650;font-size:72px" id="h3">And on New York’s famous data, it already knew the answer. That’s why I used made-up companies too.</div></div>`,
+    end: () => `<div class="scene yellow" id="s7"><div class="checker" style="top:0"></div><div class="abs big" style="left:120px;top:300px;font-size:190px;letter-spacing:-5px" id="i1">AI Data Profiler</div>
+      <div class="abs mid" style="left:120px;top:540px;width:1500px;font-weight:650" id="i2">Find out what your data really means before you trust it.</div>
+      <div class="abs body mono" style="left:120px;top:810px;font-size:38px;font-weight:600" id="i3">rishitha-muddana.github.io/ai-data-profiler</div><div class="checker" style="bottom:0"></div></div>`,
+  }
+
+  function setup(data, cues) {
+    D = data; C = cues
+    $('stage').innerHTML = Object.values(SCENES).map((s) => s()).join('')
+    $('d0').textContent = D.rows
+    return document.fonts.ready.then(() => Promise.all(['800 40px Sans', '500 40px Mono'].map((f) => document.fonts.load(f)))).then(() => true)
+  }
+
+  function draw(t) {
+    const now = C.scenes.findIndex((s, i) => t < (C.scenes[i + 1] ?? 1e9))
+    document.querySelectorAll('.scene').forEach((el, i) => {
+      // The next scene slides up over the last one, like a slip coming out of a printer.
+      const p = i === 0 ? 1 : both((t - C.scenes[i] + 0.25) / 0.5)
+      el.style.display = i === now || (i === now + 1 && p > 0) ? 'block' : 'none'
+      el.style.zIndex = i
+      el.style.transform = `translateY(${(1 - p) * 1080}px)`
+    })
+    if (now > 0) { const prev = document.querySelectorAll('.scene')[now - 1]; if (t - C.scenes[now] < 0.26) prev.style.display = 'block' }
+
+    pop($('a1'), t, C.ride); pop($('a3'), t, C.ride + 0.35, 0.5, 240); pop($('a4'), t, C.record, 0.5, 300); pop($('a2'), t, C.zero)
+    $('a5').className = t > C.zero ? 'hot' : ''
+
+    const g = $('b0').getContext('2d'); g.clearRect(0, 0, 1920, 1080)
+    const done = both((t - C.flip) / 1.9), n = 24 * 27
+    for (let i = 0; i < n; i++) {
+      const x = 1010 + (i % 24) * 36, y = 54 + Math.floor(i / 24) * 36, on = i / n < done
+      g.fillStyle = on ? '#000' : '#fff'; g.fillRect(x, y, 30, 30)
+      g.fillStyle = on ? '#ffc72c' : '#000'; g.font = '700 21px Sans'; g.textAlign = 'center'; g.fillText(on ? '0' : '$', x + 15, y + 22)
+    }
+    $('b1').textContent = `${(D.cash * done).toFixed(2)}%`; pop($('b2'), t, C.flip + 0.2); pop($('b3'), t, C.leaves)
+
+    pop($('c1'), t, C.uber)
+    document.querySelectorAll('.f').forEach((el, i) => pop(el, t, C.fields[Math.floor(i / 2)], 0.4, 24))
+    const row = D.fields.findIndex(([a]) => a === 'tip_amount'), y = 350 + row * 104 + 32, l = $('c2'), p = both((t - C.join) / 0.7)
+    l.setAttribute('y1', y); l.setAttribute('y2', y); l.setAttribute('x2', 620 + 560 * p); l.style.opacity = t > C.join ? 1 : 0; l.setAttribute('stroke', t > C.stop ? '#ab2018' : '#000')
+    document.querySelectorAll('.f').forEach((el, i) => { el.style.background = Math.floor(i / 2) === row && t > C.join ? '#ffc72c' : 'none'; el.style.boxShadow = Math.floor(i / 2) === row && t > C.join ? '0 0 0 12px #ffc72c' : 'none' })
+    pop($('c3'), t, C.stop)
+
+    const q = both((t - C.squash) / 0.7)
+    $('d0').style.transform = `translateY(${-(t - C.rows) * 330 * (1 - q)}px) scaleY(${1 - q})`; $('d0').style.opacity = 1 - q; $('d0').style.transformOrigin = '0 540px'
+    pop($('d1'), t, C.nobody); if (t > C.squash) $('d1').style.opacity = 1 - clamp((t - C.squash) / 0.3)
+    pop($('d2'), t, C.card, 0.5, 120); document.querySelectorAll('.fact').forEach((el, i) => pop(el, t, C.facts[i], 0.4, 20)); pop($('d3'), t, C.facts[2] + 0.5)
+
+    pop($('e1'), t, C.give); pop($('e2'), t, C.give + 0.5, 0.5, 80)
+    const go = both((t - C.send) / 0.8); if (t > C.send) $('e2').style.transform = `translateX(${go * 130}px) scale(${1 - go * 0.12})`
+    pop($('e3'), t, C.send + 0.4, 0.5, 60)
+    $('e4').style.opacity = t > C.answer - 0.2 ? 1 : 0
+    $('e5').textContent = D.quote.slice(0, Math.floor(clamp((t - C.answer) / 2.9) * D.quote.length)); pop($('e6'), t, C.caught)
+
+    pop($('f1'), t, C.test)
+    for (const [id, times] of [['f', C.bars], ['g', C.traps]]) {
+      pop($(id + 't'), t, times[0] - 0.5)
+      document.querySelectorAll(`.${id}n`).forEach((el, i) => pop(el, t, times[i], 0.4, 16))
+      document.querySelectorAll(`.${id}b`).forEach((el, i) => {
+        const w = both((t - times[i]) / 0.8), v = document.querySelectorAll(`.${id}v`)[i]
+        el.style.width = `${el.dataset.w * w}px`; el.style.opacity = t > times[i] ? 1 : 0
+        v.style.left = `${724 + el.dataset.w * w}px`; v.textContent = Math.round(v.dataset.v * w); v.style.opacity = t > times[i] ? 1 : 0
+      })
+    }
+    pop($('h1'), t, C.honest); pop($('h2'), t, C.missed); pop($('h3'), t, C.remember)
+    pop($('i1'), t, C.name, 0.6, 90); pop($('i2'), t, C.line); pop($('i3'), t, C.link)
+  }
+</script>
