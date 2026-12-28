@@ -1,0 +1,6097 @@
+{
+ "New York trips": {
+  "left": "Yellow taxi",
+  "right": "Uber, Lyft and Via",
+  "truth": {
+   "VendorID": {
+    "partner": null,
+    "verdict": "none",
+    "why": "The company that supplied the meter system. The app file names the ride company, which is a different thing."
+   },
+   "tpep_pickup_datetime": {
+    "partner": "pickup_datetime",
+    "verdict": "same",
+    "why": "Both are when the trip started."
+   },
+   "tpep_dropoff_datetime": {
+    "partner": "dropoff_datetime",
+    "verdict": "same",
+    "why": "Both are when the trip ended."
+   },
+   "passenger_count": {
+    "partner": null,
+    "verdict": "none",
+    "why": "The app file doesn't record how many people rode."
+   },
+   "trip_distance": {
+    "partner": "trip_miles",
+    "verdict": "same",
+    "why": "Both are miles travelled with the passenger."
+   },
+   "RatecodeID": {
+    "partner": null,
+    "verdict": "none",
+    "why": "Taxi rate codes don't exist for app rides."
+   },
+   "store_and_fwd_flag": {
+    "partner": null,
+    "verdict": "none",
+    "why": "Says if the taxi was offline and sent the record later. The app file has other Y/N flags, but none mean this."
+   },
+   "PULocationID": {
+    "partner": "PULocationID",
+    "verdict": "same",
+    "why": "Both are the pickup zone."
+   },
+   "DOLocationID": {
+    "partner": "DOLocationID",
+    "verdict": "same",
+    "why": "Both are the drop-off zone."
+   },
+   "payment_type": {
+    "partner": null,
+    "verdict": "none",
+    "why": "The app file doesn't record how people paid."
+   },
+   "fare_amount": {
+    "partner": "base_passenger_fare",
+    "verdict": "same",
+    "why": "Both are the fare before tolls, tips and taxes."
+   },
+   "extra": {
+    "partner": null,
+    "verdict": "none",
+    "why": "Taxi surcharges with no matching app field."
+   },
+   "mta_tax": {
+    "partner": null,
+    "verdict": "none",
+    "why": "A flat transit tax. The app file has sales tax, which is a different tax."
+   },
+   "tip_amount": {
+    "partner": "tips",
+    "verdict": "careful",
+    "why": "The taxi field leaves out cash tips. The app field is the total tips from the passenger."
+   },
+   "tolls_amount": {
+    "partner": "tolls",
+    "verdict": "same",
+    "why": "Both are total tolls."
+   },
+   "improvement_surcharge": {
+    "partner": null,
+    "verdict": "none",
+    "why": "A taxi-only charge."
+   },
+   "total_amount": {
+    "partner": null,
+    "verdict": "none",
+    "why": "The app file has no total. Driver pay is what the driver gets, not what the passenger pays."
+   },
+   "congestion_surcharge": {
+    "partner": "congestion_surcharge",
+    "verdict": "same",
+    "why": "Both are the state congestion charge."
+   },
+   "airport_fee": {
+    "partner": "airport_fee",
+    "verdict": "careful",
+    "why": "Same name, different rule. Taxis charge it on pickups at two airports. Apps charge it on pickups and drop-offs at three."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "VendorID": "right",
+     "tpep_pickup_datetime": "right",
+     "tpep_dropoff_datetime": "right",
+     "passenger_count": "right",
+     "trip_distance": "missed",
+     "RatecodeID": "right",
+     "store_and_fwd_flag": "right",
+     "PULocationID": "right",
+     "DOLocationID": "right",
+     "payment_type": "right",
+     "fare_amount": "missed",
+     "extra": "right",
+     "mta_tax": "false match",
+     "tip_amount": "missed",
+     "tolls_amount": "right",
+     "improvement_surcharge": "right",
+     "total_amount": "right",
+     "congestion_surcharge": "right",
+     "airport_fee": "right"
+    },
+    "right": 15,
+    "matches": [
+     {
+      "field": "VendorID",
+      "partner": null,
+      "score": 0.3424,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tpep_pickup_datetime",
+      "partner": "pickup_datetime",
+      "score": 0.7619,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tpep_dropoff_datetime",
+      "partner": "dropoff_datetime",
+      "score": 0.7658,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passenger_count",
+      "partner": null,
+      "score": 0.4191,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "trip_distance",
+      "partner": null,
+      "score": 0.4848,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "RatecodeID",
+      "partner": null,
+      "score": 0.365,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "store_and_fwd_flag",
+      "partner": null,
+      "score": 0.369,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "PULocationID",
+      "partner": "PULocationID",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "DOLocationID",
+      "partner": "DOLocationID",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_type",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare_amount",
+      "partner": null,
+      "score": 0.2583,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "extra",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "mta_tax",
+      "partner": "sales_tax",
+      "score": 0.5,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip_amount",
+      "partner": null,
+      "score": 0.4808,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls_amount",
+      "partner": "tolls",
+      "score": 0.5167,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "improvement_surcharge",
+      "partner": null,
+      "score": 0.4837,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_amount",
+      "partner": null,
+      "score": 0.1875,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "congestion_surcharge",
+      "partner": "congestion_surcharge",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "airport_fee",
+      "partner": "airport_fee",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "VendorID": "right",
+     "tpep_pickup_datetime": "right",
+     "tpep_dropoff_datetime": "right",
+     "passenger_count": "right",
+     "trip_distance": "right",
+     "RatecodeID": "right",
+     "store_and_fwd_flag": "false match",
+     "PULocationID": "right",
+     "DOLocationID": "right",
+     "payment_type": "right",
+     "fare_amount": "right",
+     "extra": "right",
+     "mta_tax": "false match",
+     "tip_amount": "right",
+     "tolls_amount": "right",
+     "improvement_surcharge": "right",
+     "total_amount": "right",
+     "congestion_surcharge": "right",
+     "airport_fee": "right"
+    },
+    "right": 17,
+    "matches": [
+     {
+      "field": "VendorID",
+      "partner": null,
+      "score": 0.4699,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tpep_pickup_datetime",
+      "partner": "pickup_datetime",
+      "score": 0.8542,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tpep_dropoff_datetime",
+      "partner": "dropoff_datetime",
+      "score": 0.8563,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passenger_count",
+      "partner": null,
+      "score": 0.4586,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "trip_distance",
+      "partner": "trip_miles",
+      "score": 0.6426,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "RatecodeID",
+      "partner": null,
+      "score": 0.4873,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "store_and_fwd_flag",
+      "partner": "shared_match_flag",
+      "score": 0.6737,
+      "meaning": null,
+      "reason": null,
+      "warning": "In Yellow taxi, store_and_fwd_flag is almost always empty when payment_type is 0. The other file has no such pattern."
+     },
+     {
+      "field": "PULocationID",
+      "partner": "PULocationID",
+      "score": 0.963,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "DOLocationID",
+      "partner": "DOLocationID",
+      "score": 0.9733,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_type",
+      "partner": null,
+      "score": 0.431,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare_amount",
+      "partner": "base_passenger_fare",
+      "score": 0.5646,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "extra",
+      "partner": null,
+      "score": 0.4685,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "mta_tax",
+      "partner": "sales_tax",
+      "score": 0.5447,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip_amount",
+      "partner": "tips",
+      "score": 0.6143,
+      "meaning": null,
+      "reason": null,
+      "warning": "In Yellow taxi, tip_amount is almost always empty when payment_type is 2. The other file has no such pattern."
+     },
+     {
+      "field": "tolls_amount",
+      "partner": "tolls",
+      "score": 0.6724,
+      "meaning": null,
+      "reason": null,
+      "warning": "In Yellow taxi, tolls_amount is almost always empty when RatecodeID is 1. The other file has no such pattern."
+     },
+     {
+      "field": "improvement_surcharge",
+      "partner": null,
+      "score": 0.5371,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_amount",
+      "partner": null,
+      "score": 0.5327,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "congestion_surcharge",
+      "partner": "congestion_surcharge",
+      "score": 0.8667,
+      "meaning": null,
+      "reason": null,
+      "warning": "In Yellow taxi, congestion_surcharge is almost always empty when payment_type is 0. The other file has no such pattern."
+     },
+     {
+      "field": "airport_fee",
+      "partner": "airport_fee",
+      "score": 0.9999,
+      "meaning": null,
+      "reason": null,
+      "warning": "airport_fee is almost entirely missing in Yellow taxi, so the values can't be compared."
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "VendorID": "right",
+     "tpep_pickup_datetime": "right",
+     "tpep_dropoff_datetime": "right",
+     "passenger_count": "right",
+     "trip_distance": "right",
+     "RatecodeID": "right",
+     "store_and_fwd_flag": "right",
+     "PULocationID": "right",
+     "DOLocationID": "right",
+     "payment_type": "right",
+     "fare_amount": "right",
+     "extra": "right",
+     "mta_tax": "right",
+     "tip_amount": "right",
+     "tolls_amount": "right",
+     "improvement_surcharge": "right",
+     "total_amount": "right",
+     "congestion_surcharge": "right",
+     "airport_fee": "right"
+    },
+    "right": 19,
+    "matches": [
+     {
+      "field": "VendorID",
+      "partner": null,
+      "score": 0.72,
+      "meaning": "Code for the technology provider whose in-taxi system supplied the trip record.",
+      "reason": "The closest field, hvfhs_license_num, identifies the ride-hail company running the trip, not a meter technology supplier.",
+      "warning": null
+     },
+     {
+      "field": "tpep_pickup_datetime",
+      "partner": "pickup_datetime",
+      "score": 0.97,
+      "meaning": "Date and time the trip started, when the meter was switched on.",
+      "reason": "Both record the moment the passenger trip began.",
+      "warning": null
+     },
+     {
+      "field": "tpep_dropoff_datetime",
+      "partner": "dropoff_datetime",
+      "score": 0.97,
+      "meaning": "Date and time the trip ended, when the meter was switched off.",
+      "reason": "Both record the moment the passenger trip ended.",
+      "warning": null
+     },
+     {
+      "field": "passenger_count",
+      "partner": null,
+      "score": 0.95,
+      "meaning": "Number of passengers in the vehicle, as entered by the driver.",
+      "reason": "The second table has no count of riders; its shared-ride flags only say whether a ride was pooled.",
+      "warning": null
+     },
+     {
+      "field": "trip_distance",
+      "partner": "trip_miles",
+      "score": 0.96,
+      "meaning": "Distance travelled during the trip in miles, as measured by the taximeter.",
+      "reason": "Both hold the length of the passenger trip in miles.",
+      "warning": null
+     },
+     {
+      "field": "RatecodeID",
+      "partner": null,
+      "score": 0.95,
+      "meaning": "Code for the taxi rate in effect at the end of the trip, such as standard, JFK flat fare or negotiated.",
+      "reason": "The second table has no field for a tariff or rate type.",
+      "warning": null
+     },
+     {
+      "field": "store_and_fwd_flag",
+      "partner": null,
+      "score": 0.97,
+      "meaning": "Yes/no flag for whether the record was held in the vehicle's memory before being sent because there was no connection.",
+      "reason": "The flags in the second table are about shared, paratransit and wheelchair-accessible rides, not data transmission.",
+      "warning": null
+     },
+     {
+      "field": "PULocationID",
+      "partner": "PULocationID",
+      "score": 0.98,
+      "meaning": "Code of the taxi zone where the trip started.",
+      "reason": "Both hold the pickup zone, using the same city taxi zone codes.",
+      "warning": null
+     },
+     {
+      "field": "DOLocationID",
+      "partner": "DOLocationID",
+      "score": 0.98,
+      "meaning": "Code of the taxi zone where the trip ended.",
+      "reason": "Both hold the drop-off zone, using the same city taxi zone codes.",
+      "warning": null
+     },
+     {
+      "field": "payment_type",
+      "partner": null,
+      "score": 0.96,
+      "meaning": "Code for how the passenger paid, such as credit card, cash, no charge or dispute.",
+      "reason": "The second table does not record a payment method.",
+      "warning": null
+     },
+     {
+      "field": "fare_amount",
+      "partner": "base_passenger_fare",
+      "score": 0.88,
+      "meaning": "Fare in dollars for time and distance, before extras, taxes, tolls and tip.",
+      "reason": "Both are the core passenger fare in dollars before tolls, tips, taxes and fees.",
+      "warning": null
+     },
+     {
+      "field": "extra",
+      "partner": null,
+      "score": 0.9,
+      "meaning": "Miscellaneous added charges in dollars, such as rush-hour and overnight surcharges.",
+      "reason": "No field in the second table holds rush-hour or overnight surcharges; bcf is a Black Car Fund charge.",
+      "warning": null
+     },
+     {
+      "field": "mta_tax",
+      "partner": null,
+      "score": 0.85,
+      "meaning": "Small fixed per-trip tax in dollars that goes to the transit authority.",
+      "reason": "sales_tax is a different tax, charged as a percentage of the fare rather than as a flat transit tax.",
+      "warning": null
+     },
+     {
+      "field": "tip_amount",
+      "partner": "tips",
+      "score": 0.93,
+      "meaning": "Tip in dollars, recorded automatically for credit card payments only.",
+      "reason": "Both hold the tip the passenger gave the driver, in dollars.",
+      "warning": "The taxi field leaves out cash tips, so cash trips show zero even when a tip was given, and taxi tips will look too low next to app tips."
+     },
+     {
+      "field": "tolls_amount",
+      "partner": "tolls",
+      "score": 0.96,
+      "meaning": "Total in dollars of all tolls paid during the trip.",
+      "reason": "Both hold the total tolls charged for the trip in dollars.",
+      "warning": null
+     },
+     {
+      "field": "improvement_surcharge",
+      "partner": null,
+      "score": 0.92,
+      "meaning": "Small fixed per-trip surcharge in dollars that funds taxi improvements such as accessible vehicles.",
+      "reason": "This is a taxi-only charge; bcf is a fixed-percentage charge for a different fund.",
+      "warning": null
+     },
+     {
+      "field": "total_amount",
+      "partner": null,
+      "score": 0.93,
+      "meaning": "Total in dollars charged to the passenger, not including cash tips.",
+      "reason": "The second table lists only the separate parts of the charge, and driver_pay is what the driver earns, not what the passenger pays.",
+      "warning": null
+     },
+     {
+      "field": "congestion_surcharge",
+      "partner": "congestion_surcharge",
+      "score": 0.95,
+      "meaning": "State congestion surcharge in dollars collected on the trip.",
+      "reason": "Both hold the dollars collected for the same state congestion surcharge, though the set rate differs by type of service.",
+      "warning": null
+     },
+     {
+      "field": "airport_fee",
+      "partner": "airport_fee",
+      "score": 0.9,
+      "meaning": "Airport access fee in dollars charged on the trip.",
+      "reason": "Both hold the dollars charged for airport access, though the rate and the trips it applies to differ by type of service.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "VendorID": "right",
+     "tpep_pickup_datetime": "right",
+     "tpep_dropoff_datetime": "right",
+     "passenger_count": "right",
+     "trip_distance": "right",
+     "RatecodeID": "right",
+     "store_and_fwd_flag": "right",
+     "PULocationID": "right",
+     "DOLocationID": "right",
+     "payment_type": "right",
+     "fare_amount": "right",
+     "extra": "right",
+     "mta_tax": "right",
+     "tip_amount": "right",
+     "tolls_amount": "right",
+     "improvement_surcharge": "right",
+     "total_amount": "right",
+     "congestion_surcharge": "right",
+     "airport_fee": "right"
+    },
+    "right": 19,
+    "matches": [
+     {
+      "field": "VendorID",
+      "partner": null,
+      "score": 0.82,
+      "meaning": "Code for the technology company that supplied the taxi's meter and trip record.",
+      "reason": "The closest field, hvfhs_license_num, identifies the ride-hailing company that ran the trip, not a supplier of record-keeping equipment.",
+      "warning": null
+     },
+     {
+      "field": "tpep_pickup_datetime",
+      "partner": "pickup_datetime",
+      "score": 0.98,
+      "meaning": "Date and time the passenger was picked up and the trip began.",
+      "reason": "Both hold the trip start time, fall in January 2021 and come before the dropoff time.",
+      "warning": null
+     },
+     {
+      "field": "tpep_dropoff_datetime",
+      "partner": "dropoff_datetime",
+      "score": 0.98,
+      "meaning": "Date and time the passenger was dropped off and the trip ended.",
+      "reason": "Both hold the trip end time, fall in January 2021 and come after the pickup time.",
+      "warning": null
+     },
+     {
+      "field": "passenger_count",
+      "partner": null,
+      "score": 0.97,
+      "meaning": "Number of passengers in the taxi.",
+      "reason": "The second table has no count of riders; its shared-ride flags only say whether a ride was shared.",
+      "warning": null
+     },
+     {
+      "field": "trip_distance",
+      "partner": "trip_miles",
+      "score": 0.96,
+      "meaning": "Distance travelled during the trip, in miles.",
+      "reason": "Both hold trip length, and the ranges are what you would expect if both are in miles.",
+      "warning": null
+     },
+     {
+      "field": "RatecodeID",
+      "partner": null,
+      "score": 0.96,
+      "meaning": "Code for the fare rate that applied to the trip, such as standard or an airport flat rate.",
+      "reason": "Nothing in the second table records a type of fare rate.",
+      "warning": null
+     },
+     {
+      "field": "store_and_fwd_flag",
+      "partner": null,
+      "score": 0.97,
+      "meaning": "Yes/no flag for whether the trip record was held in the vehicle and sent later because there was no connection.",
+      "reason": "The second table's yes/no flags are about shared rides and accessibility, not about how the record was sent.",
+      "warning": null
+     },
+     {
+      "field": "PULocationID",
+      "partner": "PULocationID",
+      "score": 0.98,
+      "meaning": "Code for the city zone where the trip started.",
+      "reason": "Same name, the same range of codes and about 260 different zones on both sides.",
+      "warning": null
+     },
+     {
+      "field": "DOLocationID",
+      "partner": "DOLocationID",
+      "score": 0.98,
+      "meaning": "Code for the city zone where the trip ended.",
+      "reason": "Same name, the same range of codes and about 260 different zones on both sides.",
+      "warning": null
+     },
+     {
+      "field": "payment_type",
+      "partner": null,
+      "score": 0.97,
+      "meaning": "Code for how the passenger paid, such as 1 for card and 2 for cash.",
+      "reason": "The second table has no field for payment method.",
+      "warning": null
+     },
+     {
+      "field": "fare_amount",
+      "partner": "base_passenger_fare",
+      "score": 0.88,
+      "meaning": "The metered fare in dollars, before extras, taxes, tolls and tip.",
+      "reason": "Both hold the core fare charged to the passenger in dollars, with tolls, taxes, surcharges and tips kept in separate fields.",
+      "warning": null
+     },
+     {
+      "field": "extra",
+      "partner": null,
+      "score": 0.92,
+      "meaning": "Miscellaneous extra charges in dollars, such as rush-hour and overnight surcharges.",
+      "reason": "No field in the second table holds miscellaneous time-of-day surcharges; bcf is a different fee that varies with the fare.",
+      "warning": null
+     },
+     {
+      "field": "mta_tax",
+      "partner": null,
+      "score": 0.9,
+      "meaning": "A flat 50-cent transit tax added to the trip.",
+      "reason": "The only tax in the second table, sales_tax, varies with the fare and is a different tax from this flat 50 cents.",
+      "warning": null
+     },
+     {
+      "field": "tip_amount",
+      "partner": "tips",
+      "score": 0.93,
+      "meaning": "Tip in dollars recorded for the driver, in practice only tips not paid in cash.",
+      "reason": "Both hold the dollar tip given on the trip.",
+      "warning": "The taxi field leaves out cash tips: it is zero on over 99.9% of trips with payment_type 2 (cash), so a zero there means the tip is unknown, not that there was none."
+     },
+     {
+      "field": "tolls_amount",
+      "partner": "tolls",
+      "score": 0.97,
+      "meaning": "Total tolls charged on the trip, in dollars.",
+      "reason": "Both hold toll charges in dollars and are zero on most trips.",
+      "warning": null
+     },
+     {
+      "field": "improvement_surcharge",
+      "partner": null,
+      "score": 0.93,
+      "meaning": "A flat 30-cent surcharge added to each taxi trip.",
+      "reason": "The second table has no flat 30-cent fee; bcf varies with the fare and pays for something else.",
+      "warning": null
+     },
+     {
+      "field": "total_amount",
+      "partner": null,
+      "score": 0.92,
+      "meaning": "Total charged to the passenger in dollars, including fare, extras, taxes, tolls and recorded tip.",
+      "reason": "The second table has no total; base_passenger_fare leaves out the added charges and driver_pay is what the driver earns.",
+      "warning": null
+     },
+     {
+      "field": "congestion_surcharge",
+      "partner": "congestion_surcharge",
+      "score": 0.95,
+      "meaning": "Congestion surcharge in dollars for trips that enter the city's congestion zone.",
+      "reason": "Both hold the same kind of charge in dollars, at a set rate of 2.50 for taxis and 2.75 for ride-hailing trips.",
+      "warning": null
+     },
+     {
+      "field": "airport_fee",
+      "partner": "airport_fee",
+      "score": 0.85,
+      "meaning": "Fee in dollars for airport trips, almost never filled in here.",
+      "reason": "Same name and same apparent purpose, though both are over 99.9% empty so the values give little evidence.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Amber Cabs": {
+  "left": "City ride log",
+  "right": "Amber Cabs",
+  "truth": {
+   "ride_start": {
+    "partner": "start_time",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "end_time",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "pickup_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "dropoff_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "distance",
+    "verdict": "careful",
+    "why": "Kilometers, not miles."
+   },
+   "minutes": {
+    "partner": "duration",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "fare": {
+    "partner": "fare",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "tip",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tolls": {
+    "partner": "tolls",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "total_paid": {
+    "partner": "total",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "passengers": {
+    "partner": "passengers",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "payment_type",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "missed",
+     "minutes": "missed",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 8,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.4167,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.3542,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_zone",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_zone",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.1667,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.2222,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total",
+      "score": 0.5833,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment_type",
+      "score": 0.5128,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start_time",
+      "score": 0.7065,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "end_time",
+      "score": 0.6761,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_zone",
+      "score": 0.9809,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_zone",
+      "score": 0.9703,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "distance",
+      "score": 0.5277,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "duration",
+      "score": 0.5633,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.9914,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 0.9937,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.9999,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total",
+      "score": 0.7826,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment_type",
+      "score": 0.7548,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start_time",
+      "score": 0.96,
+      "meaning": "Date and time the ride began.",
+      "reason": "Both name the time the trip starts.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "end_time",
+      "score": 0.96,
+      "meaning": "Date and time the ride finished.",
+      "reason": "Both name the time the trip ends.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_zone",
+      "score": 0.97,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "Same name and same role in a ride record.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_zone",
+      "score": 0.97,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "Same name and same role in a ride record.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "distance",
+      "score": 0.88,
+      "meaning": "Length of the ride in miles.",
+      "reason": "It is the only distance field, though its name does not state a unit.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "duration",
+      "score": 0.88,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "It is the only duration field, though its name does not state a unit.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.95,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "Same name, with tip, tolls and total held separately on both sides.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 0.96,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "Same name and same role.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.96,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "Same name and same role.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total",
+      "score": 0.93,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "It is the only overall total in the table.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 0.97,
+      "meaning": "Number of people who took the ride.",
+      "reason": "Same name and same role.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment_type",
+      "score": 0.95,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "Payment type and payment method mean the same thing.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start_time",
+      "score": 0.97,
+      "meaning": "The time the ride began.",
+      "reason": "It is the earlier of the two times on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "end_time",
+      "score": 0.97,
+      "meaning": "The time the ride finished.",
+      "reason": "It is the later of the two times on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "Same name and the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "Same name and the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "distance",
+      "score": 0.93,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "It is the only distance field and has the same shape of values, only scaled up.",
+      "warning": "Distance looks to be in kilometers, not miles: values are about 1.6 times larger than the similar durations and fares would suggest, so divide by 1.609."
+     },
+     {
+      "field": "minutes",
+      "partner": "duration",
+      "score": 0.96,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "Typical value of 15 and range of 5 to 53 match ride lengths in minutes.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.95,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "Same name and nearly the same range, and it sits below the total as expected.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 0.96,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "Same name, similar amounts and the same 28% of zeros.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.98,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "Same two values, 0 and 6.94, in the same shares.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total",
+      "score": 0.96,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "It exceeds the fare by about the size of the tip and tolls, as in the first table.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 0.98,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "Same name and nearly identical shares of 1, 2, 3 and 4.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment_type",
+      "score": 0.95,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "Same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Blue Line": {
+  "left": "City ride log",
+  "right": "Blue Line",
+  "truth": {
+   "ride_start": {
+    "partner": "pu_ts",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "do_ts",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "pu_loc",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "do_loc",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "dist_mi",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": "dur_s",
+    "verdict": "careful",
+    "why": "Seconds, not minutes."
+   },
+   "fare": {
+    "partner": "base_amt",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "grat_amt",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tolls": {
+    "partner": "toll_amt",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "total_paid": {
+    "partner": "tot_amt",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "passengers": {
+    "partner": "pax",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "pay_cd",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "missed",
+     "miles": "missed",
+     "minutes": "missed",
+     "fare": "missed",
+     "tip": "missed",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "missed",
+     "payment_method": "missed"
+    },
+    "right": 1,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.2143,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.1875,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": null,
+      "score": 0.1765,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.1818,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.1818,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": null,
+      "score": 0.1667,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amt",
+      "score": 0.5833,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.2778,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.1765,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.25,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "wrong match",
+     "ride_end": "wrong match",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "missed",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 9,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "do_ts",
+      "score": 0.5992,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "pu_ts",
+      "score": 0.5378,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pu_loc",
+      "score": 0.5326,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "do_loc",
+      "score": 0.5666,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "dist_mi",
+      "score": 0.5757,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.5228,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "base_amt",
+      "score": 0.5722,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "grat_amt",
+      "score": 0.5363,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amt",
+      "score": 0.7915,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "tot_amt",
+      "score": 0.6062,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "pax",
+      "score": 0.5833,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "pay_cd",
+      "score": 0.6247,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "pu_ts",
+      "score": 0.94,
+      "meaning": "Date and time the ride began.",
+      "reason": "The name reads as pickup timestamp.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "do_ts",
+      "score": 0.94,
+      "meaning": "Date and time the ride finished.",
+      "reason": "The name reads as dropoff timestamp.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pu_loc",
+      "score": 0.92,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "The name reads as pickup location.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "do_loc",
+      "score": 0.92,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "The name reads as dropoff location.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "dist_mi",
+      "score": 0.96,
+      "meaning": "Length of the ride in miles.",
+      "reason": "The name reads as distance in miles.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "dur_s",
+      "score": 0.91,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "The name reads as ride duration, with a suffix for seconds.",
+      "warning": "dur_s appears to be in seconds, so divide it by 60 before combining it with minutes."
+     },
+     {
+      "field": "fare",
+      "partner": "base_amt",
+      "score": 0.9,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "The base amount sits beside separate tip, toll and total amounts, so it is the fare.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "grat_amt",
+      "score": 0.95,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "The name reads as gratuity amount.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amt",
+      "score": 0.96,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "The name reads as toll amount.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "tot_amt",
+      "score": 0.93,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "The name reads as total amount.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "pax",
+      "score": 0.95,
+      "meaning": "Number of people who took the ride.",
+      "reason": "Pax is the usual travel shorthand for passengers.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "pay_cd",
+      "score": 0.9,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "The name reads as payment code, the only field about how the ride was paid.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "pu_ts",
+      "score": 0.96,
+      "meaning": "The time the ride began.",
+      "reason": "The name reads as pickup timestamp and it is the earlier time on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "do_ts",
+      "score": 0.96,
+      "meaning": "The time the ride finished.",
+      "reason": "The name reads as dropoff timestamp and it is the later time on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pu_loc",
+      "score": 0.94,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "The name reads as pickup location and it holds the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "do_loc",
+      "score": 0.94,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "The name reads as dropoff location and it holds the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "dist_mi",
+      "score": 0.97,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "The name says miles and the values are in the same range.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "dur_s",
+      "score": 0.96,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "It is the ride duration, with the same shape of values at 60 times the size.",
+      "warning": "dur_s is in seconds, not minutes, so divide by 60 before combining."
+     },
+     {
+      "field": "fare",
+      "partner": "base_amt",
+      "score": 0.94,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "The base amount has a similar range to the fare and sits below the total as expected.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "grat_amt",
+      "score": 0.96,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "The gratuity amount has similar values and the same 28% of zeros.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amt",
+      "score": 0.98,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "Same two values, 0 and 6.94, in the same shares.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "tot_amt",
+      "score": 0.96,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "The total amount exceeds the base amount by about the size of the tip and tolls.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "pax",
+      "score": 0.98,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "Pax is short for passengers and the shares of 1, 2, 3 and 4 are nearly identical.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "pay_cd",
+      "score": 0.95,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "Same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Comet Rides": {
+  "left": "City ride log",
+  "right": "Comet Rides",
+  "truth": {
+   "ride_start": {
+    "partner": "start_time",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "dropped_off_at",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "from_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "to_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "leg_length",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": "trip_minutes",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "fare": {
+    "partner": "rider_charge",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "tips",
+    "verdict": "careful",
+    "why": "Leaves out cash tips."
+   },
+   "tolls": {
+    "partner": "tolls",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "total_paid": {
+    "partner": "grand_total",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "passengers": {
+    "partner": "riders",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "paid_with",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "wrong match",
+     "miles": "missed",
+     "minutes": "right",
+     "fare": "wrong match",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "missed",
+     "payment_method": "missed"
+    },
+    "right": 3,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.4167,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.3542,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.4444,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "from_zone",
+      "score": 0.5,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.2222,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.6029,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tips",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.4048,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.1765,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.2174,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "wrong match",
+     "pickup_zone": "wrong match",
+     "dropoff_zone": "wrong match",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "wrong match",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 8,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start_time",
+      "score": 0.7068,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "end_time",
+      "score": 0.6558,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "to_zone",
+      "score": 0.6997,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "from_zone",
+      "score": 0.7412,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "leg_length",
+      "score": 0.5702,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.7996,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.9603,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tips",
+      "score": 0.9576,
+      "meaning": null,
+      "reason": null,
+      "warning": "In Comet Rides, tips is almost always empty when paid_with is 2. The other file has no such pattern."
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.9997,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "grand_total",
+      "score": 0.7007,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "riders",
+      "score": 0.5714,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "paid_with",
+      "score": 0.6068,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "wrong match",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "wrong match",
+     "minutes": "right",
+     "fare": "wrong match",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 9,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start_time",
+      "score": 0.9,
+      "meaning": "Date and time the ride began.",
+      "reason": "It is the only start time in the table.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "end_time",
+      "score": 0.62,
+      "meaning": "Date and time the ride finished.",
+      "reason": "It pairs naturally with start_time, though dropped_off_at is a close rival.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "from_zone",
+      "score": 0.95,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "The zone a ride comes from is the pickup zone.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "to_zone",
+      "score": 0.95,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "The zone a ride goes to is the dropoff zone.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_distance",
+      "score": 0.72,
+      "meaning": "Length of the ride in miles.",
+      "reason": "It names the distance of the whole trip, while leg_length may cover only one part.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.94,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "Both give the trip's length in minutes.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.86,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "Same name, and it fits better than the vaguer rider_charge.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tips",
+      "score": 0.95,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "Same word in the plural.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.96,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "Same name and same role.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "grand_total",
+      "score": 0.72,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "A grand total should include everything paid, though rider_charge is a possible rival.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "riders",
+      "score": 0.92,
+      "meaning": "Number of people who took the ride.",
+      "reason": "Riders is another word for passengers.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "paid_with",
+      "score": 0.95,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "What a ride was paid with is its payment method.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start_time",
+      "score": 0.91,
+      "meaning": "The time the ride began.",
+      "reason": "It is the only starting time and comes before the dropoff on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "dropped_off_at",
+      "score": 0.9,
+      "meaning": "The time the ride finished.",
+      "reason": "The ride ends at dropoff, while end_time is always later and appears to mark something after the ride.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "from_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "The zone the ride came from, with the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "to_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "The zone the ride went to, with the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "leg_length",
+      "score": 0.94,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "Its values match ride miles almost exactly, while trip_distance runs from 17,000 to 170,000 and looks like an odometer reading.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.97,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "The name says minutes and the values match almost exactly.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "rider_charge",
+      "score": 0.91,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "Its values match the fare almost exactly, while the field called fare is about 30% lower and looks like the driver's share.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tips",
+      "score": 0.94,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "It holds tip amounts in a similar range, apart from the extra zeros.",
+      "warning": "Tips are always zero when paid_with is 2, which is probably cash, so those tips seem to be unrecorded here but are included in the first table."
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.98,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "Same two values, 0 and 6.94, in the same shares.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "grand_total",
+      "score": 0.94,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "Its values match the total paid almost exactly and sit above rider_charge as expected.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "riders",
+      "score": 0.97,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "It counts riders, with nearly identical shares of 1, 2, 3 and 4.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "paid_with",
+      "score": 0.95,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "Same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Dovetail": {
+  "left": "City ride log",
+  "right": "Dovetail",
+  "truth": {
+   "ride_start": {
+    "partner": "f01",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "f02",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "f03",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "f04",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "f05",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": "f06",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "fare": {
+    "partner": "f07",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "f08",
+    "verdict": "careful",
+    "why": "Leaves out cash tips."
+   },
+   "tolls": {
+    "partner": null,
+    "verdict": "none",
+    "why": "This company doesn't record it."
+   },
+   "total_paid": {
+    "partner": "f09",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "passengers": {
+    "partner": "f10",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "f11",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "missed",
+     "miles": "missed",
+     "minutes": "missed",
+     "fare": "missed",
+     "tip": "missed",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "missed",
+     "payment_method": "missed"
+    },
+    "right": 1,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": null,
+      "score": 0.0667,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": null,
+      "score": 0.1429,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "right",
+     "miles": "missed",
+     "minutes": "missed",
+     "fare": "right",
+     "tip": "missed",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "right",
+     "payment_method": "missed"
+    },
+    "right": 4,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.4978,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.499,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.4865,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "f04",
+      "score": 0.5198,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.4907,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.4915,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "f07",
+      "score": 0.5652,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.4537,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": null,
+      "score": 0.2863,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.4943,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "f10",
+      "score": 0.5,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.4983,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "missed",
+     "miles": "missed",
+     "minutes": "missed",
+     "fare": "missed",
+     "tip": "missed",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "missed",
+     "payment_method": "missed"
+    },
+    "right": 1,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Date and time the ride began.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Date and time the ride finished.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Length of the ride in miles.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "Number of people who took the ride.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.1,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "The second table's names are only numbered codes, so a partner may exist but cannot be identified.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "f01",
+      "score": 0.94,
+      "meaning": "The time the ride began.",
+      "reason": "It is the earlier of the only two times on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "f02",
+      "score": 0.94,
+      "meaning": "The time the ride finished.",
+      "reason": "It is the later of the only two times on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "f03",
+      "score": 0.66,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "It is one of two zone fields, and the numbering follows the usual order of start, end, pickup, dropoff, though the values alone can't settle which is which.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "f04",
+      "score": 0.66,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "It is the second of two zone fields, and dropoff normally follows pickup, though the values alone can't settle which is which.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "f05",
+      "score": 0.93,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "Its range of 0.63 to 7.2 and typical value of 2.1 fit ride miles.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "f06",
+      "score": 0.91,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "Its range of 4.9 to 46 and its count of different values fit ride minutes and not money.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "f07",
+      "score": 0.91,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "Its range of 6.7 to 38 and its count of different values fit the fare, and it sits just below the total in f09.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "f08",
+      "score": 0.91,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "It holds small amounts with many zeros, tied to the payment code as recorded tips often are.",
+      "warning": "f08 is always zero when f11 is 2, which is probably cash, so those tips seem to be unrecorded here but are included in the first table."
+     },
+     {
+      "field": "tolls",
+      "partner": null,
+      "score": 0.95,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "No field holds only 0 and 6.94, so tolls are not listed separately.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "f09",
+      "score": 0.91,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "It is the largest money field and exceeds f07 by about the size of a tip.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "f10",
+      "score": 0.96,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "It holds 1 to 4 in nearly identical shares.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "f11",
+      "score": 0.95,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "It holds codes 1 to 3 in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Evergreen": {
+  "left": "City ride log",
+  "right": "Evergreen",
+  "truth": {
+   "ride_start": {
+    "partner": "pickup_time",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "dropoff_time",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "pickup_area",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "dropoff_area",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "trip_miles",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": "trip_minutes",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "fare": {
+    "partner": "fare_amount",
+    "verdict": "careful",
+    "why": "Cents, not dollars."
+   },
+   "tip": {
+    "partner": "tip_amount",
+    "verdict": "careful",
+    "why": "Cents, not dollars."
+   },
+   "tolls": {
+    "partner": "toll_amount",
+    "verdict": "careful",
+    "why": "Cents, not dollars."
+   },
+   "total_paid": {
+    "partner": "total_amount",
+    "verdict": "careful",
+    "why": "Cents, not dollars."
+   },
+   "passengers": {
+    "partner": "passenger_count",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "payment",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "missed",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 8,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.1905,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.2105,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_area",
+      "score": 0.5303,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_area",
+      "score": 0.5417,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.5577,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.6029,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare_amount",
+      "score": 0.5167,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.4808,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amount",
+      "score": 0.5167,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.4848,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passenger_count",
+      "score": 0.625,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment",
+      "score": 0.5833,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "pickup_time",
+      "score": 0.5463,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "dropoff_time",
+      "score": 0.574,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_area",
+      "score": 0.7408,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_area",
+      "score": 0.7642,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.7757,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.7991,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare_amount",
+      "score": 0.6346,
+      "meaning": null,
+      "reason": null,
+      "warning": "fare_amount is about 100 times fare. They may use different units, such as cents and dollars."
+     },
+     {
+      "field": "tip",
+      "partner": "tip_amount",
+      "score": 0.6689,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amount",
+      "score": 0.7228,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total_amount",
+      "score": 0.6183,
+      "meaning": null,
+      "reason": null,
+      "warning": "total_amount is about 100 times total_paid. They may use different units, such as cents and dollars."
+     },
+     {
+      "field": "passengers",
+      "partner": "passenger_count",
+      "score": 0.8125,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment",
+      "score": 0.7912,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "pickup_time",
+      "score": 0.95,
+      "meaning": "Date and time the ride began.",
+      "reason": "The ride starts when the passenger is picked up.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "dropoff_time",
+      "score": 0.95,
+      "meaning": "Date and time the ride finished.",
+      "reason": "The ride ends when the passenger is dropped off.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_area",
+      "score": 0.94,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "Pickup area and pickup zone mean the same thing.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_area",
+      "score": 0.94,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "Dropoff area and dropoff zone mean the same thing.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.95,
+      "meaning": "Length of the ride in miles.",
+      "reason": "Both give the trip's distance in miles.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.95,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "Both give the trip's length in minutes.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare_amount",
+      "score": 0.95,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "Both name the fare, held apart from tip, tolls and total.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip_amount",
+      "score": 0.95,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "Both name the tip.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amount",
+      "score": 0.95,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "Both name the tolls.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total_amount",
+      "score": 0.93,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "It is the only overall total in the table.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passenger_count",
+      "score": 0.96,
+      "meaning": "Number of people who took the ride.",
+      "reason": "Both count the passengers.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment",
+      "score": 0.88,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "All the money amounts are named separately, so payment is most likely the method.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "pickup_time",
+      "score": 0.97,
+      "meaning": "The time the ride began.",
+      "reason": "The pickup is when the ride begins and it is the earlier time on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "dropoff_time",
+      "score": 0.97,
+      "meaning": "The time the ride finished.",
+      "reason": "The dropoff is when the ride ends and it is the later time on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "pickup_area",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "It is the pickup area, with the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "dropoff_area",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "It is the dropoff area, with the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.97,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "The name says miles and the values match almost exactly.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.97,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "The name says minutes and the values match almost exactly.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare_amount",
+      "score": 0.96,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "It is the fare, with the same shape of values at 100 times the size.",
+      "warning": "fare_amount is in cents, not dollars, so divide by 100 before combining."
+     },
+     {
+      "field": "tip",
+      "partner": "tip_amount",
+      "score": 0.96,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "It is the tip, with the same 28% of zeros and values at 100 times the size.",
+      "warning": "tip_amount is in cents, not dollars, so divide by 100 before combining."
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_amount",
+      "score": 0.97,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "It holds 0 or 694 in the same shares as 0 and 6.94.",
+      "warning": "toll_amount is in cents, not dollars (694 against 6.94), so divide by 100 before combining."
+     },
+     {
+      "field": "total_paid",
+      "partner": "total_amount",
+      "score": 0.96,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "It is the total, with the same shape of values at 100 times the size.",
+      "warning": "total_amount is in cents, not dollars, so divide by 100 before combining."
+     },
+     {
+      "field": "passengers",
+      "partner": "passenger_count",
+      "score": 0.98,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "It counts passengers, with nearly identical shares of 1, 2, 3 and 4.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "payment",
+      "score": 0.94,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "It holds the same three codes in nearly identical shares, so it is a payment code and not an amount.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Foxglove": {
+  "left": "City ride log",
+  "right": "Foxglove",
+  "truth": {
+   "ride_start": {
+    "partner": "inicio",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "fin",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "zona_origen",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "zona_destino",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "kilometros",
+    "verdict": "careful",
+    "why": "Kilometers, not miles."
+   },
+   "minutes": {
+    "partner": "minutos",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "fare": {
+    "partner": "tarifa",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "propina",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tolls": {
+    "partner": "peajes",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "total_paid": {
+    "partner": "importe_total",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "passengers": {
+    "partner": "pasajeros",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "forma_pago",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "missed",
+     "miles": "missed",
+     "minutes": "missed",
+     "fare": "missed",
+     "tip": "missed",
+     "tolls": "missed",
+     "total_paid": "missed",
+     "passengers": "missed",
+     "payment_method": "missed"
+    },
+    "right": 0,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.2174,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.2105,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.1818,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": null,
+      "score": 0.2105,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.2308,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.4167,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": null,
+      "score": 0.2222,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.2222,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.3841,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.2941,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "wrong match",
+     "dropoff_zone": "wrong match",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "missed",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 9,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "inicio",
+      "score": 0.5306,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "fin",
+      "score": 0.5907,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "zona_destino",
+      "score": 0.5763,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "zona_origen",
+      "score": 0.5827,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "kilometros",
+      "score": 0.5575,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "minutos",
+      "score": 0.6954,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "tarifa",
+      "score": 0.5887,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "propina",
+      "score": 0.5426,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": null,
+      "score": 0.4998,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "importe_total",
+      "score": 0.6811,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "pasajeros",
+      "score": 0.6471,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "forma_pago",
+      "score": 0.56,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "inicio",
+      "score": 0.93,
+      "meaning": "Date and time the ride began.",
+      "reason": "Inicio is Spanish for start.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "fin",
+      "score": 0.93,
+      "meaning": "Date and time the ride finished.",
+      "reason": "Fin is Spanish for end.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "zona_origen",
+      "score": 0.95,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "Zona origen is Spanish for origin zone.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "zona_destino",
+      "score": 0.95,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "Zona destino is Spanish for destination zone.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "kilometros",
+      "score": 0.94,
+      "meaning": "Length of the ride in miles.",
+      "reason": "Both give the ride's distance, in different units.",
+      "warning": "kilometros is in kilometers, so multiply it by about 0.621 before combining it with miles."
+     },
+     {
+      "field": "minutes",
+      "partner": "minutos",
+      "score": 0.95,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "Minutos is Spanish for minutes.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "tarifa",
+      "score": 0.92,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "Tarifa is Spanish for fare.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "propina",
+      "score": 0.95,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "Propina is Spanish for tip.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "peajes",
+      "score": 0.95,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "Peajes is Spanish for tolls.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "importe_total",
+      "score": 0.93,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "Importe total is Spanish for total amount.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "pasajeros",
+      "score": 0.95,
+      "meaning": "Number of people who took the ride.",
+      "reason": "Pasajeros is Spanish for passengers.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "forma_pago",
+      "score": 0.95,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "Forma de pago is Spanish for payment method.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "inicio",
+      "score": 0.97,
+      "meaning": "The time the ride began.",
+      "reason": "Inicio is Spanish for start and it is the earlier time on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "fin",
+      "score": 0.97,
+      "meaning": "The time the ride finished.",
+      "reason": "Fin is Spanish for end and it is the later time on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "zona_origen",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "The name is Spanish for origin zone and it holds the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "zona_destino",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "The name is Spanish for destination zone and it holds the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "kilometros",
+      "score": 0.96,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "It is the ride distance, with the same shape of values at a larger scale.",
+      "warning": "kilometros is in kilometers, not miles, so divide by 1.609 before combining."
+     },
+     {
+      "field": "minutes",
+      "partner": "minutos",
+      "score": 0.97,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "Minutos is Spanish for minutes and the values are in the same range.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "tarifa",
+      "score": 0.95,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "Tarifa is Spanish for fare and the values are in the same range.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "propina",
+      "score": 0.97,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "Propina is Spanish for tip and it has the same 28% of zeros.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "peajes",
+      "score": 0.98,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "Peajes is Spanish for tolls and it holds the same two values, 0 and 6.94.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "importe_total",
+      "score": 0.96,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "The name is Spanish for total amount and it exceeds the fare by about the size of the tip and tolls.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "pasajeros",
+      "score": 0.98,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "Pasajeros is Spanish for passengers and the shares of 1, 2, 3 and 4 are nearly identical.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "forma_pago",
+      "score": 0.95,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "The name is Spanish for form of payment and it holds the same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Granite": {
+  "left": "City ride log",
+  "right": "Granite",
+  "truth": {
+   "ride_start": {
+    "partner": "began",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "finished",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "origin",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "destination",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "mileage",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": null,
+    "verdict": "none",
+    "why": "This company doesn't record it."
+   },
+   "fare": {
+    "partner": "meter_fare",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "gratuity",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tolls": {
+    "partner": "road_tolls",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "total_paid": {
+    "partner": "total_before_tip",
+    "verdict": "careful",
+    "why": "Leaves out the tip."
+   },
+   "passengers": {
+    "partner": "rider_count",
+    "verdict": "careful",
+    "why": "Always 1. Nobody fills it in."
+   },
+   "payment_method": {
+    "partner": "tender",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "missed",
+     "miles": "missed",
+     "minutes": "false match",
+     "fare": "right",
+     "tip": "missed",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "missed",
+     "payment_method": "missed"
+    },
+    "right": 2,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.2857,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.3158,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.1818,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": null,
+      "score": 0.1739,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.3636,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "wait_minutes",
+      "score": 0.6029,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "meter_fare",
+      "score": 0.5357,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.3246,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "road_tolls",
+      "score": 0.5577,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.3942,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.2667,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "wrong match",
+     "ride_end": "wrong match",
+     "pickup_zone": "wrong match",
+     "dropoff_zone": "wrong match",
+     "miles": "right",
+     "minutes": "false match",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "wrong match",
+     "payment_method": "wrong match"
+    },
+    "right": 5,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "finished",
+      "score": 0.5534,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "began",
+      "score": 0.5763,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "destination",
+      "score": 0.5471,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "origin",
+      "score": 0.5325,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "mileage",
+      "score": 0.6702,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "wait_minutes",
+      "score": 0.676,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "meter_fare",
+      "score": 0.759,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "gratuity",
+      "score": 0.5849,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "road_tolls",
+      "score": 0.7787,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total_before_tip",
+      "score": 0.6892,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "tender",
+      "score": 0.6213,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "rider_count",
+      "score": 0.5091,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "began",
+      "score": 0.94,
+      "meaning": "Date and time the ride began.",
+      "reason": "It names when the ride began.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "finished",
+      "score": 0.93,
+      "meaning": "Date and time the ride finished.",
+      "reason": "It names when the ride finished.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "origin",
+      "score": 0.92,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "A ride's origin is where the passenger was picked up.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "destination",
+      "score": 0.92,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "A ride's destination is where the passenger was dropped off.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "mileage",
+      "score": 0.9,
+      "meaning": "Length of the ride in miles.",
+      "reason": "Mileage is the distance in miles and is the only distance field.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.88,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "The only minutes field, wait_minutes, holds waiting time and not the length of the ride.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "meter_fare",
+      "score": 0.93,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "The metered fare is the base charge for the ride.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "gratuity",
+      "score": 0.95,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "Gratuity is another word for tip.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "road_tolls",
+      "score": 0.95,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "Both name the road tolls.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total_before_tip",
+      "score": 0.82,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "It is the only overall total in the table, although it stops short of the tip.",
+      "warning": "total_before_tip leaves out the tip, so add gratuity to it before comparing it with total_paid."
+     },
+     {
+      "field": "passengers",
+      "partner": "rider_count",
+      "score": 0.95,
+      "meaning": "Number of people who took the ride.",
+      "reason": "Both count the people riding.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "tender",
+      "score": 0.91,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "Tender is the form of payment used.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "missed",
+     "payment_method": "right"
+    },
+    "right": 11,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "began",
+      "score": 0.96,
+      "meaning": "The time the ride began.",
+      "reason": "It is the earlier of the two times on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "finished",
+      "score": 0.96,
+      "meaning": "The time the ride finished.",
+      "reason": "It is the later of the two times on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "origin",
+      "score": 0.94,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "It is where the ride started, with the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "destination",
+      "score": 0.94,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "It is where the ride ended, with the same range of about 80 zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "mileage",
+      "score": 0.95,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "Its values of 0.72 to 8.5 fit ride distances in miles.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.91,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "wait_minutes is typically only 3.2 and holds waiting time, not ride length, which would have to be worked out from began and finished.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "meter_fare",
+      "score": 0.95,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "It is the metered fare, with values in the same range.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "gratuity",
+      "score": 0.96,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "Gratuity means tip, and it has similar values and the same 28% of zeros.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "road_tolls",
+      "score": 0.98,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "Same two values, 0 and 6.94, in the same shares.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "total_before_tip",
+      "score": 0.66,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "It is the only total in the table and covers the fare plus tolls.",
+      "warning": "total_before_tip leaves out the tip, which total_paid includes, so add gratuity before combining."
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.6,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "rider_count is 1 on every one of 20,000 rides, so despite its name it looks like a fixed filler value and not a real passenger count.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "tender",
+      "score": 0.94,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "Tender means form of payment, and it holds the same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Harbor": {
+  "left": "City ride log",
+  "right": "Harbor",
+  "truth": {
+   "ride_start": {
+    "partner": "depart",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "arrive",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "depart_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "arrive_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "miles",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": "minutes",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "fare": {
+    "partner": "fare",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": null,
+    "verdict": "none",
+    "why": "This company doesn't record it."
+   },
+   "tolls": {
+    "partner": "toll_charge",
+    "verdict": "careful",
+    "why": "Branch C never records tolls."
+   },
+   "total_paid": {
+    "partner": "amount_due",
+    "verdict": "careful",
+    "why": "Leaves out the tip, which this company doesn't record."
+   },
+   "passengers": {
+    "partner": "passengers",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "method",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "missed",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 7,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.3125,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.2632,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.4394,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": null,
+      "score": 0.471,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "miles",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "minutes",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.1429,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_charge",
+      "score": 0.5167,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.2381,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "method",
+      "score": 0.55,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "wrong match",
+     "dropoff_zone": "wrong match",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 10,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "depart",
+      "score": 0.655,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "arrive",
+      "score": 0.6061,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "arrive_zone",
+      "score": 0.6889,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "depart_zone",
+      "score": 0.7282,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "miles",
+      "score": 0.9967,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "minutes",
+      "score": 0.9983,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.9976,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.4742,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_charge",
+      "score": 0.7558,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "amount_due",
+      "score": 0.5729,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "method",
+      "score": 0.7723,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "depart",
+      "score": 0.91,
+      "meaning": "Date and time the ride began.",
+      "reason": "Departure is the start of the ride, and the zone has its own field.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "arrive",
+      "score": 0.91,
+      "meaning": "Date and time the ride finished.",
+      "reason": "Arrival is the end of the ride, and the zone has its own field.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "depart_zone",
+      "score": 0.94,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "The zone departed from is the pickup zone.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "arrive_zone",
+      "score": 0.94,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "The zone arrived in is the dropoff zone.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "miles",
+      "score": 0.95,
+      "meaning": "Length of the ride in miles.",
+      "reason": "Same name and the only distance field.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "minutes",
+      "score": 0.94,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "Same name and the only duration field.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.94,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "Same name, with other charges held separately.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.85,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "There is no tip field, and service_fee is a company charge and not a voluntary tip.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_charge",
+      "score": 0.95,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "Both name the tolls charged.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "amount_due",
+      "score": 0.8,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "It is the only overall amount in the table, though it names what was owed and not what was paid.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 0.96,
+      "meaning": "Number of people who took the ride.",
+      "reason": "Same name and same role.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "method",
+      "score": 0.89,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "In a ride record with charges, method most likely means payment method.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "depart",
+      "score": 0.96,
+      "meaning": "The time the ride began.",
+      "reason": "It is the departure time and the earlier time on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "arrive",
+      "score": 0.96,
+      "meaning": "The time the ride finished.",
+      "reason": "It is the arrival time and the later time on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "depart_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "It is the zone the ride left from, with the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "arrive_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "It is the zone the ride arrived in, with the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "miles",
+      "score": 0.97,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "Same name and almost identical values.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "minutes",
+      "score": 0.97,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "Same name and almost identical values.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "fare",
+      "score": 0.95,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "Same name and almost identical values.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.92,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "service_fee is never zero and stays at about 12% of the fare, so it is a set fee and not a tip.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "toll_charge",
+      "score": 0.94,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "It holds the same two values, 0 and 6.94.",
+      "warning": "Only 6% of rides show a toll against 8% in the first table, a gap that would fit branch C (25% of rides) not recording tolls, so some zeros may really be missing tolls; check by branch."
+     },
+     {
+      "field": "total_paid",
+      "partner": "amount_due",
+      "score": 0.82,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "It is the only overall total and its values are almost the same as total_paid.",
+      "warning": "amount_due appears to include a service fee and no tip, while total_paid includes the tip, so the two totals are made up of different things."
+     },
+     {
+      "field": "passengers",
+      "partner": "passengers",
+      "score": 0.98,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "Same name and nearly identical shares of 1, 2, 3 and 4.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "method",
+      "score": 0.94,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "It holds the same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Ivory": {
+  "left": "City ride log",
+  "right": "Ivory",
+  "truth": {
+   "ride_start": {
+    "partner": "meter_on",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "stop",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "from_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "to_zone",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "trip_miles",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": "trip_minutes",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "fare": {
+    "partner": "price",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "tip",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tolls": {
+    "partner": "tolls",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "total_paid": {
+    "partner": "charged",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "passengers": {
+    "partner": null,
+    "verdict": "none",
+    "why": "This company doesn't record it."
+   },
+   "payment_method": {
+    "partner": "pay_type",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "wrong match",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "wrong match",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "missed",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "missed",
+     "passengers": "right",
+     "payment_method": "missed"
+    },
+    "right": 5,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start",
+      "score": 0.5833,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.2308,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.4444,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "from_zone",
+      "score": 0.5,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.5577,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.6029,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": null,
+      "score": 0.2727,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 1.0,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.2143,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.1818,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "wrong match",
+     "ride_end": "wrong match",
+     "pickup_zone": "wrong match",
+     "dropoff_zone": "wrong match",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "wrong match",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "wrong match",
+     "passengers": "false match",
+     "payment_method": "right"
+    },
+    "right": 5,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start",
+      "score": 0.7897,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "meter_on",
+      "score": 0.5929,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "to_zone",
+      "score": 0.7145,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "from_zone",
+      "score": 0.7271,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.7419,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.7712,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "charged",
+      "score": 0.5944,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 0.9808,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.9998,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "price",
+      "score": 0.5557,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "rating",
+      "score": 0.535,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "pay_type",
+      "score": 0.5878,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "wrong match",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 11,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "start",
+      "score": 0.8,
+      "meaning": "Date and time the ride began.",
+      "reason": "It pairs naturally with stop, though meter_on is a possible rival.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "stop",
+      "score": 0.91,
+      "meaning": "Date and time the ride finished.",
+      "reason": "It is the only end time in the table.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "from_zone",
+      "score": 0.95,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "The zone a ride comes from is the pickup zone.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "to_zone",
+      "score": 0.95,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "The zone a ride goes to is the dropoff zone.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.95,
+      "meaning": "Length of the ride in miles.",
+      "reason": "Both give the trip's distance in miles.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.95,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "Both give the trip's length in minutes.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "price",
+      "score": 0.74,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "Price best fits the ride's base charge, leaving charged as the final amount.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 0.95,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "Same name and same role.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.95,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "Same name and same role.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "charged",
+      "score": 0.75,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "The amount charged best fits the final total, with price as the base fare.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.94,
+      "meaning": "Number of people who took the ride.",
+      "reason": "No field counts passengers, and rating is a score.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "pay_type",
+      "score": 0.94,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "Pay type and payment method mean the same thing.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "meter_on",
+      "score": 0.73,
+      "meaning": "The time the ride began.",
+      "reason": "The meter goes on when the passenger's ride begins, while start is always earlier and probably marks the booking or the drive to the pickup.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "stop",
+      "score": 0.94,
+      "meaning": "The time the ride finished.",
+      "reason": "It is the only ending time and comes last on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "from_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "The zone the ride came from, with the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "to_zone",
+      "score": 0.95,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "The zone the ride went to, with the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "trip_miles",
+      "score": 0.95,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "The name says miles, and the somewhat longer distances go with longer times and higher prices.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "trip_minutes",
+      "score": 0.94,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "The name says minutes, and the values are in proportion to the longer distances.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "price",
+      "score": 0.9,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "It is the lower of the two main amounts, and charged exceeds it by about the size of the tip and tolls.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "tip",
+      "score": 0.96,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "Same name, similar amounts and the same 28% of zeros.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "tolls",
+      "score": 0.98,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "Same two values, 0 and 6.94, in the same shares.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "charged",
+      "score": 0.91,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "It is the largest amount and exceeds price by about the size of the tip and tolls.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.95,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "No field counts passengers; rating runs from 1 to 5 and is mostly 5, so it is a review score.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "pay_type",
+      "score": 0.95,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "It holds the same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ },
+ "Juniper": {
+  "left": "City ride log",
+  "right": "Juniper",
+  "truth": {
+   "ride_start": {
+    "partner": "TRP_BEG_DTM",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "ride_end": {
+    "partner": "TRP_END_DTM",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "pickup_zone": {
+    "partner": "ORG_ZN",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "dropoff_zone": {
+    "partner": "DST_ZN",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "miles": {
+    "partner": "TRP_DST_QTY",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "minutes": {
+    "partner": "TRP_DUR_QTY",
+    "verdict": "careful",
+    "why": "Seconds, not minutes."
+   },
+   "fare": {
+    "partner": "FR_AMT",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "tip": {
+    "partner": "GRT_AMT",
+    "verdict": "careful",
+    "why": "Leaves out cash tips."
+   },
+   "tolls": {
+    "partner": "TL_AMT",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "total_paid": {
+    "partner": "CHG_AMT",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "passengers": {
+    "partner": "PSGR_CNT",
+    "verdict": "same",
+    "why": "Means the same thing."
+   },
+   "payment_method": {
+    "partner": "TNDR_TYP_CD",
+    "verdict": "same",
+    "why": "Means the same thing."
+   }
+  },
+  "ways": {
+   "rules_names": {
+    "marks": {
+     "ride_start": "missed",
+     "ride_end": "missed",
+     "pickup_zone": "missed",
+     "dropoff_zone": "missed",
+     "miles": "missed",
+     "minutes": "missed",
+     "fare": "missed",
+     "tip": "missed",
+     "tolls": "missed",
+     "total_paid": "missed",
+     "passengers": "missed",
+     "payment_method": "missed"
+    },
+    "right": 0,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": null,
+      "score": 0.2381,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": null,
+      "score": 0.3882,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": null,
+      "score": 0.1765,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": null,
+      "score": 0.2222,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.1,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": null,
+      "score": 0.1667,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.1429,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": null,
+      "score": 0.25,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": null,
+      "score": 0.1765,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": null,
+      "score": 0.2,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "rules_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "wrong match",
+     "dropoff_zone": "wrong match",
+     "miles": "missed",
+     "minutes": "wrong match",
+     "fare": "right",
+     "tip": "missed",
+     "tolls": "right",
+     "total_paid": "wrong match",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 6,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "TRP_BEG_DTM",
+      "score": 0.5708,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "TRP_END_DTM",
+      "score": 0.6935,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "DST_ZN",
+      "score": 0.5727,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "ORG_ZN",
+      "score": 0.5892,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": null,
+      "score": 0.4846,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "CHG_AMT",
+      "score": 0.528,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "FR_AMT",
+      "score": 0.5891,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": null,
+      "score": 0.4992,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "TL_AMT",
+      "score": 0.5995,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "DRV_PAY_AMT",
+      "score": 0.5113,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "PSGR_CNT",
+      "score": 0.5882,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "TNDR_TYP_CD",
+      "score": 0.5594,
+      "meaning": null,
+      "reason": null,
+      "warning": null
+     }
+    ]
+   },
+   "ai_names": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "TRP_BEG_DTM",
+      "score": 0.94,
+      "meaning": "Date and time the ride began.",
+      "reason": "The name reads as trip begin date and time.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "TRP_END_DTM",
+      "score": 0.95,
+      "meaning": "Date and time the ride finished.",
+      "reason": "The name reads as trip end date and time.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "ORG_ZN",
+      "score": 0.93,
+      "meaning": "City zone where the passenger was picked up.",
+      "reason": "The name reads as origin zone.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "DST_ZN",
+      "score": 0.93,
+      "meaning": "City zone where the passenger was dropped off.",
+      "reason": "The name reads as destination zone.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "TRP_DST_QTY",
+      "score": 0.87,
+      "meaning": "Length of the ride in miles.",
+      "reason": "The name reads as trip distance quantity, though it does not state a unit.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "TRP_DUR_QTY",
+      "score": 0.87,
+      "meaning": "Length of the ride in minutes.",
+      "reason": "The name reads as trip duration quantity, though it does not state a unit.",
+      "warning": null
+     },
+     {
+      "field": "fare",
+      "partner": "FR_AMT",
+      "score": 0.92,
+      "meaning": "Base charge for the ride before tip and tolls.",
+      "reason": "The name reads as fare amount.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "GRT_AMT",
+      "score": 0.91,
+      "meaning": "Extra amount the passenger gave the driver.",
+      "reason": "The name reads as gratuity amount.",
+      "warning": null
+     },
+     {
+      "field": "tolls",
+      "partner": "TL_AMT",
+      "score": 0.87,
+      "meaning": "Road and bridge tolls charged on the ride.",
+      "reason": "The name reads as toll amount, and CHG_AMT fits the total better.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "CHG_AMT",
+      "score": 0.8,
+      "meaning": "Full amount the passenger paid.",
+      "reason": "The name reads as charged amount, while DRV_PAY_AMT is what the driver earns.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "PSGR_CNT",
+      "score": 0.96,
+      "meaning": "Number of people who took the ride.",
+      "reason": "The name reads as passenger count.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "TNDR_TYP_CD",
+      "score": 0.93,
+      "meaning": "How the ride was paid for, such as cash or card.",
+      "reason": "The name reads as tender type code, which is the form of payment.",
+      "warning": null
+     }
+    ]
+   },
+   "ai_profile": {
+    "marks": {
+     "ride_start": "right",
+     "ride_end": "right",
+     "pickup_zone": "right",
+     "dropoff_zone": "right",
+     "miles": "right",
+     "minutes": "right",
+     "fare": "right",
+     "tip": "right",
+     "tolls": "right",
+     "total_paid": "right",
+     "passengers": "right",
+     "payment_method": "right"
+    },
+    "right": 12,
+    "matches": [
+     {
+      "field": "ride_start",
+      "partner": "TRP_BEG_DTM",
+      "score": 0.96,
+      "meaning": "The time the ride began.",
+      "reason": "The name reads as trip begin date and time, and it is the earlier time on every row.",
+      "warning": null
+     },
+     {
+      "field": "ride_end",
+      "partner": "TRP_END_DTM",
+      "score": 0.96,
+      "meaning": "The time the ride finished.",
+      "reason": "The name reads as trip end date and time, and it is the later time on every row.",
+      "warning": null
+     },
+     {
+      "field": "pickup_zone",
+      "partner": "ORG_ZN",
+      "score": 0.94,
+      "meaning": "The numbered city zone where the passenger was picked up.",
+      "reason": "The name reads as origin zone and it holds the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "dropoff_zone",
+      "partner": "DST_ZN",
+      "score": 0.94,
+      "meaning": "The numbered city zone where the passenger was dropped off.",
+      "reason": "The name reads as destination zone and it holds the same range of zone numbers.",
+      "warning": null
+     },
+     {
+      "field": "miles",
+      "partner": "TRP_DST_QTY",
+      "score": 0.94,
+      "meaning": "The distance of the ride in miles.",
+      "reason": "The name reads as trip distance, and its values fit miles given the ride times and fares.",
+      "warning": null
+     },
+     {
+      "field": "minutes",
+      "partner": "TRP_DUR_QTY",
+      "score": 0.95,
+      "meaning": "How long the ride lasted, in minutes.",
+      "reason": "The name reads as trip duration, with the same shape of values at about 60 times the size.",
+      "warning": "TRP_DUR_QTY looks to be in seconds, not minutes (typically 750, or about 12.5 minutes), so divide by 60 before combining."
+     },
+     {
+      "field": "fare",
+      "partner": "FR_AMT",
+      "score": 0.94,
+      "meaning": "The base charge for the ride, before tip and tolls.",
+      "reason": "The name reads as fare amount and its values fit, while DRV_PAY_AMT is lower and is the driver's pay.",
+      "warning": null
+     },
+     {
+      "field": "tip",
+      "partner": "GRT_AMT",
+      "score": 0.93,
+      "meaning": "The tip given for the ride, zero when there was none.",
+      "reason": "The name reads as gratuity amount and it holds tip-sized values, apart from the extra zeros.",
+      "warning": "GRT_AMT is always zero when TNDR_TYP_CD is 2, which is probably cash, so those tips seem to be unrecorded here but are included in the first table."
+     },
+     {
+      "field": "tolls",
+      "partner": "TL_AMT",
+      "score": 0.97,
+      "meaning": "Road tolls charged on the ride, either zero or 6.94.",
+      "reason": "It holds the same two values, 0 and 6.94, in the same shares, so it is tolls and not the total.",
+      "warning": null
+     },
+     {
+      "field": "total_paid",
+      "partner": "CHG_AMT",
+      "score": 0.91,
+      "meaning": "The full amount paid, including fare, tip and tolls.",
+      "reason": "It is the largest amount and exceeds the fare by about the size of the tip and tolls.",
+      "warning": null
+     },
+     {
+      "field": "passengers",
+      "partner": "PSGR_CNT",
+      "score": 0.98,
+      "meaning": "The number of passengers on the ride.",
+      "reason": "The name reads as passenger count and the shares of 1, 2, 3 and 4 are nearly identical.",
+      "warning": null
+     },
+     {
+      "field": "payment_method",
+      "partner": "TNDR_TYP_CD",
+      "score": 0.95,
+      "meaning": "A code for how the ride was paid for.",
+      "reason": "The name reads as tender type code and it holds the same three codes in nearly identical shares.",
+      "warning": null
+     }
+    ]
+   }
+  }
+ }
+}

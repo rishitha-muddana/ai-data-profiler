@@ -3,7 +3,7 @@
   python scripts/exam.py questions   write the questions for AI, and the rules' own answers
   python scripts/exam.py mark        mark every answer against the keys
 
-AI answers are saved in results/*/answers as one JSON file per run.
+AI answers are saved in results/*/answers as one JSON file per run. docs/TEST.md says how they were collected.
 """
 
 from __future__ import annotations
@@ -66,6 +66,27 @@ def runs(folder: Path) -> dict[str, dict]:
     return {p.stem: read(p) for p in sorted((folder / "answers").glob("*.json"))}
 
 
+def everything() -> dict:
+    """Every set of matches, with its marks and the right answers. The site reads this."""
+    taxi, app, city, companies = tables()
+    sets = [("New York trips", taxi, app, read(KEYS / "nyc_trips.json"), {r: a["matches"] for r, a in runs(NYC).items()})]
+    answers = runs(MADE_UP)
+    for c in COMPANIES:
+        sets.append((c, city, companies[c], read(KEYS / f"made_up/{slug(c)}.json"), {r: a[c] for r, a in answers.items()}))
+    out = {}
+    for name, left, right, key, ai in sets:
+        found = {way: match(left, right, p, improved=True) for way, p in RULES.items()}
+        found |= {f"ai_{way}": check(ai[f"{way}_1"], left, right) for way in ("names", "profile")}
+        out[name] = {
+            "left": left["table"], "right": right["table"],
+            "truth": key["fields"],
+            "ways": {way: {"marks": score(m, key)["marks"], "right": score(m, key)["right"],
+                           "matches": [{k: x.get(k) for k in ("field", "partner", "score", "meaning", "reason", "warning")} for x in m]}
+                     for way, m in found.items()},
+        }
+    return out
+
+
 def mark() -> dict:
     taxi, app, city, companies = tables()
     key = read(KEYS / "nyc_trips.json")
@@ -101,6 +122,7 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["mark"]:
         result = mark()
         write(ROOT / "results/scores.json", result)
+        write(ROOT / "results/matches.json", everything())
         show(result)
     else:
         sys.exit(__doc__)

@@ -1,4 +1,4 @@
-"""Command line: python -m profiler [profile | match | score] ..."""
+"""Command line: python -m profiler [profile | match | ask | answer | score] ..."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .ai import question, read_answer
 from .match import THRESHOLD, match
 from .profile import profile
 from .score import score
@@ -69,6 +70,15 @@ def main():
     c.add_argument("left")
     c.add_argument("right")
     c.add_argument("--save")
+    c = commands.add_parser("ask", help="write the question to give an AI model, with no rows in it")
+    c.add_argument("left")
+    c.add_argument("right")
+    c.add_argument("--names-only", action="store_true", help="leave the profile out")
+    c = commands.add_parser("answer", help="check an AI model's answer and show its matches")
+    c.add_argument("left")
+    c.add_argument("right")
+    c.add_argument("answer", help="a file holding the model's reply")
+    c.add_argument("--save")
     c = commands.add_parser("score", help="mark saved matches against an answer key")
     c.add_argument("left")
     c.add_argument("right")
@@ -84,6 +94,19 @@ def main():
         return
 
     left, right = read(args.left), read(args.right)
+    if args.command == "ask":
+        print(question(left, right, not args.names_only))
+        return
+    if args.command == "answer":
+        matches = read_answer(Path(args.answer).read_text(encoding="utf-8"), left, right)
+        for m in matches:
+            print(f"\n{m['field']} -> {m['partner'] or 'no match'}  ({m['score']:.0%} sure)\n  {m['meaning']}\n  Why: {m['reason']}")
+            if m["warning"]:
+                print(f"  Careful: {m['warning']}")
+        if args.save:
+            write(args.save, {"left": left["table"], "right": right["table"], "matches": matches})
+        return
+
     found = {"names": match(left, right, False), "profile": match(left, right, True)}
     if args.command == "match":
         show_matches("Rules using names only", found["names"])

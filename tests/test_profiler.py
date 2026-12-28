@@ -1,11 +1,14 @@
 import json
+import runpy
 from pathlib import Path
 
 import duckdb
 import pytest
 
+from profiler.ai import check, question, question_for_many, read_answer
 from profiler.match import match, name_score, value_score, words
 from profiler.profile import profile
+from profiler.safe import rounded, safe
 from profiler.score import mark, score
 
 ROOT = Path(__file__).parent.parent
@@ -114,11 +117,26 @@ def saved(name):
 def test_published_results_can_be_reproduced():
     """The numbers on the site come from this code, not from typing them in."""
     left, right = saved("results/nyc/yellow_taxi.json"), saved("results/nyc/uber_lyft_via.json")
-    key, matches, scores = saved("answer_key/nyc_trips.json"), saved("results/nyc/matches.json"), saved("results/nyc/scores.json")
+    key, matches, scores = saved("answer_key/nyc_trips.json"), saved("results/nyc/first_rules_matches.json"), saved("results/nyc/first_rules_scores.json")
     for way in ("names", "profile"):
         again = match(left, right, use_profile=way == "profile")
         assert again == matches[way]
         assert score(again, key) == scores[way]
+
+
+def test_exam_marks_can_be_reproduced():
+    exam = runpy.run_path(str(ROOT / "scripts/exam.py"))
+    assert exam["mark"]() == saved("results/scores.json")
+    assert exam["everything"]() == saved("results/matches.json")
+
+
+def test_questions_are_the_ones_this_code_writes():
+    """What AI was asked is on file, and it still matches the code that hides real values."""
+    exam = runpy.run_path(str(ROOT / "scripts/exam.py"))
+    taxi, app, city, companies = exam["tables"]()
+    for name, use_profile in (("names", False), ("profile", True)):
+        assert (ROOT / f"results/nyc/questions/{name}.txt").read_text(encoding="utf-8") == question(taxi, app, use_profile)
+        assert (ROOT / f"results/made_up/questions/{name}.txt").read_text(encoding="utf-8") == question_for_many(city, list(companies.values()), use_profile)
 
 
 def test_answer_key_names_real_fields():
@@ -129,3 +147,78 @@ def test_answer_key_names_real_fields():
     assert set(partners) <= {c["name"] for c in right["columns"]}
     assert len(partners) == len(set(partners))
 
+
+
+# What AI is allowed to see
+
+
+def test_ai_never_sees_the_extremes_or_exact_dates(rides):
+    shown = json.dumps(safe(rides))
+    assert "900000" not in shown and "900,000" not in shown  # The largest value
+    assert "2008" not in shown  # The one stray date
+    assert "2021-01-01" not in shown  # Months only
+    assert "Lopez" not in shown
+
+
+def test_rare_categories_are_hidden():
+    column = {"name": "city", "kind": "text", "missing": 0, "distinct": 2, "blank": 0, "shortest": 1, "longest": 9,
+              "values": [{"value": "Common", "rows": 995}, {"value": "OnlyMe", "rows": 5}], "shapes": []}
+    shown = safe({"table": "t", "rows": 1000, "columns": [column], "conditions": [], "order": []})
+    assert shown["fields"][0]["common_values"] == {"Common": "99.5%"}
+    assert shown["fields"][0]["rare_values_hidden"] == 1
+    assert "OnlyMe" not in json.dumps(shown)
+
+
+def test_numbers_are_rounded_to_two_digits():
+    assert [rounded(x) for x in (0, 13.77, 0.4671, 1369769, -8.449)] == [0, 14, 0.47, 1400000, -8.4]
+
+
+def test_names_only_question_holds_nothing_else(rides):
+    names, full = question(rides, rides, False), question(rides, rides, True)
+    assert "middle_90_percent" not in names and "%" not in names.split("FIRST TABLE")[1]
+    assert "middle_90_percent" in full
+
+
+# Checking what AI says
+
+
+def reply(p, **changes):
+    rows = [{"field": c["name"], "meaning": "m", "partner": None, "confidence": 50, "reason": "r", "caution": None} for c in p["columns"]]
+    for r in rows:
+        r.update(changes.get(r["field"], {}))
+    return rows
+
+
+def test_reads_a_reply_with_words_around_it(rides):
+    text = "Here you go:\n```json\n" + json.dumps({"matches": reply(rides, tip={"partner": "tip", "caution": "c"})}) + "\n```"
+    tip = next(m for m in read_answer(text, rides, rides) if m["field"] == "tip")
+    assert (tip["partner"], tip["score"], tip["warning"]) == ("tip", 0.5, "c")
+
+
+@pytest.mark.parametrize("bad", [{"tip": {"partner": "invented"}}, {"tip": {"partner": "miles"}, "miles": {"partner": "miles"}}])
+def test_refuses_invented_or_repeated_partners(rides, bad):
+    with pytest.raises(ValueError):
+        check(reply(rides, **bad), rides, rides)
+
+
+def test_refuses_a_reply_that_skips_a_field(rides):
+    with pytest.raises(ValueError):
+        check(reply(rides)[1:], rides, rides)
+
+
+def test_warns_about_different_units():
+    def table(name, size):
+        number = {"name": name, "kind": "number", "missing": 0, "distinct": 900, "zeros": 0, "quantiles": [size * x for x in (1, 2, 4, 8, 16, 32, 64)]}
+        return {"table": name, "rows": 1000, "columns": [number], "conditions": []}
+
+    found = match(table("ride_minutes", 1), table("ride_time", 60), use_profile=True, threshold=0, improved=True)
+    assert "60 times" in found[0]["warning"]
+    assert match(table("ride_minutes", 1), table("ride_time", 1), use_profile=True, threshold=0, improved=True)[0]["warning"] is None
+
+
+def test_many_files_are_read_as_one(tmp_path):
+    duckdb.execute(f"COPY (SELECT 1 AS a, 2 AS b) TO '{tmp_path}/part-1.parquet'")
+    duckdb.execute(f"COPY (SELECT 5 AS c, 3 AS a) TO '{tmp_path}/part-2.parquet'")  # Different order, one new field, one missing.
+    p = profile(f"{tmp_path}/part-*.parquet")
+    assert p["rows"] == 2
+    assert {c["name"]: c["missing"] for c in p["columns"]} == {"a": 0, "b": 1, "c": 1}
