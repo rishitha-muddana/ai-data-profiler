@@ -1,0 +1,33 @@
+{
+  "about": "Which yellow taxi fields mean the same thing as which Uber/Lyft/Via fields. Written from the city's published field definitions, before the matching code existed. The matching code never reads this file.",
+  "sources": [
+    "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf",
+    "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_hvfhs.pdf"
+  ],
+  "verdicts": {
+    "same": "Safe to combine.",
+    "careful": "The right partner, but the two fields measure slightly different things.",
+    "none": "Nothing in the other file means this."
+  },
+  "fields": {
+    "VendorID": {"partner": null, "verdict": "none", "why": "The company that supplied the meter system. The app file names the ride company, which is a different thing."},
+    "tpep_pickup_datetime": {"partner": "pickup_datetime", "verdict": "same", "why": "Both are when the trip started."},
+    "tpep_dropoff_datetime": {"partner": "dropoff_datetime", "verdict": "same", "why": "Both are when the trip ended."},
+    "passenger_count": {"partner": null, "verdict": "none", "why": "The app file doesn't record how many people rode."},
+    "trip_distance": {"partner": "trip_miles", "verdict": "same", "why": "Both are miles travelled with the passenger."},
+    "RatecodeID": {"partner": null, "verdict": "none", "why": "Taxi rate codes don't exist for app rides."},
+    "store_and_fwd_flag": {"partner": null, "verdict": "none", "why": "Says if the taxi was offline and sent the record later. The app file has other Y/N flags, but none mean this."},
+    "PULocationID": {"partner": "PULocationID", "verdict": "same", "why": "Both are the pickup zone."},
+    "DOLocationID": {"partner": "DOLocationID", "verdict": "same", "why": "Both are the drop-off zone."},
+    "payment_type": {"partner": null, "verdict": "none", "why": "The app file doesn't record how people paid."},
+    "fare_amount": {"partner": "base_passenger_fare", "verdict": "same", "why": "Both are the fare before tolls, tips and taxes."},
+    "extra": {"partner": null, "verdict": "none", "why": "Taxi surcharges with no matching app field."},
+    "mta_tax": {"partner": null, "verdict": "none", "why": "A flat transit tax. The app file has sales tax, which is a different tax."},
+    "tip_amount": {"partner": "tips", "verdict": "careful", "why": "The taxi field leaves out cash tips. The app field is every tip given in the app."},
+    "tolls_amount": {"partner": "tolls", "verdict": "same", "why": "Both are total tolls."},
+    "improvement_surcharge": {"partner": null, "verdict": "none", "why": "A taxi-only charge."},
+    "total_amount": {"partner": null, "verdict": "none", "why": "The app file has no total. Driver pay is what the driver gets, not what the passenger pays."},
+    "congestion_surcharge": {"partner": "congestion_surcharge", "verdict": "same", "why": "Both are the state congestion charge."},
+    "airport_fee": {"partner": "airport_fee", "verdict": "careful", "why": "Same name, different rule. Taxis charge it on pickups at two airports. Apps charge it on pickups and drop-offs at three."}
+  }
+}
