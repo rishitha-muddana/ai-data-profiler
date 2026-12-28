@@ -1,0 +1,68 @@
+{
+ "company": "Dovetail",
+ "fields": {
+  "ride_start": {
+   "partner": "f01",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "f02",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "f03",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "f04",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "f05",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": "f06",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "fare": {
+   "partner": "f07",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "f08",
+   "verdict": "careful",
+   "why": "Leaves out cash tips."
+  },
+  "tolls": {
+   "partner": null,
+   "verdict": "none",
+   "why": "This company doesn't record it."
+  },
+  "total_paid": {
+   "partner": "f09",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "passengers": {
+   "partner": "f10",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "f11",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "f12": "Which driver."
+ }
+}

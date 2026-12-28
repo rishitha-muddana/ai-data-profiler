@@ -1,0 +1,345 @@
+{
+ "table": "Harbor",
+ "file": "harbor.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "minutes",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 900,
+   "min": 2.5,
+   "max": 170.0,
+   "average": 18.982,
+   "total": 379640.9,
+   "quantiles": [
+    3.8155,
+    5.1591,
+    8.832,
+    14.0851,
+    23.1116,
+    48.9896,
+    85.5798
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "miles",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1320,
+   "min": 0.2,
+   "max": 45.0,
+   "average": 3.0808,
+   "total": 61616.87,
+   "quantiles": [
+    0.4139,
+    0.6898,
+    1.3983,
+    2.3076,
+    3.8734,
+    7.9439,
+    13.7746
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "service_fee",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 879,
+   "min": 0.54,
+   "max": 20.88,
+   "average": 2.1614,
+   "total": 43228.72,
+   "quantiles": [
+    0.6843,
+    0.8303,
+    1.2099,
+    1.7214,
+    2.5899,
+    4.9744,
+    8.3184
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "arrive",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19208,
+   "min": "2024-03-01 00:16:53",
+   "max": "2024-04-01 00:30:15",
+   "quantiles": [
+    1709281870.6812,
+    1709392355.317,
+    1709942710.213,
+    1710618306.1032,
+    1711273737.1439,
+    1711806438.3349,
+    1711903692.3896
+   ]
+  },
+  {
+   "name": "depart_zone",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 79,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 40.9355,
+   "total": 818710.0,
+   "quantiles": [
+    1.0,
+    3.0891,
+    19.1962,
+    42.0,
+    66.9995,
+    75.0,
+    79.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "toll_charge",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2,
+   "min": 0.0,
+   "max": 6.94,
+   "average": 0.4154,
+   "total": 8307.18,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.9302,
+    6.94
+   ],
+   "zeros": 18803,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 18803
+    },
+    {
+     "value": 6.94,
+     "rows": 1197
+    }
+   ]
+  },
+  {
+   "name": "depart",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19571,
+   "min": "2024-03-01 00:01:29",
+   "max": "2024-03-31 23:54:52",
+   "quantiles": [
+    1709280708.9994,
+    1709391378.273,
+    1709941221.6061,
+    1710617152.8896,
+    1711271124.1853,
+    1711805083.0646,
+    1711902146.368
+   ]
+  },
+  {
+   "name": "fare",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3952,
+   "min": 4.54,
+   "max": 174.0,
+   "average": 18.0118,
+   "total": 360235.16,
+   "quantiles": [
+    5.7035,
+    6.9197,
+    10.0805,
+    14.3447,
+    21.5847,
+    41.4621,
+    69.3293
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "passengers",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4,
+   "min": 1.0,
+   "max": 4.0,
+   "average": 1.4353,
+   "total": 28706.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 14218
+    },
+    {
+     "value": 2,
+     "rows": 3626
+    },
+    {
+     "value": 3,
+     "rows": 1388
+    },
+    {
+     "value": 4,
+     "rows": 768
+    }
+   ]
+  },
+  {
+   "name": "method",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3762,
+   "total": 27524.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.7383,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13510
+    },
+    {
+     "value": 2,
+     "rows": 5456
+    },
+    {
+     "value": 3,
+     "rows": 1034
+    }
+   ]
+  },
+  {
+   "name": "amount_due",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4149,
+   "min": 5.08,
+   "max": 194.88,
+   "average": 20.7398,
+   "total": 414796.9,
+   "quantiles": [
+    6.4533,
+    7.8465,
+    11.632,
+    16.7847,
+    24.9629,
+    47.1033,
+    78.8025
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "branch",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 3,
+   "blank": 0,
+   "shortest": 1,
+   "longest": 1,
+   "values": [
+    {
+     "value": "A",
+     "rows": 8990
+    },
+    {
+     "value": "B",
+     "rows": 5946
+    },
+    {
+     "value": "C",
+     "rows": 5064
+    }
+   ],
+   "shapes": [
+    {
+     "shape": "A",
+     "rows": 20000
+    }
+   ]
+  },
+  {
+   "name": "arrive_zone",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 78,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 37.4136,
+   "total": 748273.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    15.0,
+    36.2083,
+    56.0,
+    78.0,
+    78.1939
+   ],
+   "zeros": 0,
+   "negatives": 0
+  }
+ ],
+ "conditions": [],
+ "order": [
+  {
+   "first": "depart",
+   "second": "arrive",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": []
+}

@@ -1,0 +1,403 @@
+{
+ "table": "Comet Rides",
+ "file": "comet_rides.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "to_zone",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 76,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 43.2833,
+   "total": 865667.0,
+   "quantiles": [
+    1.0,
+    4.9924,
+    23.9019,
+    44.2896,
+    62.0,
+    78.0,
+    80.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "from_zone",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 71,
+   "min": 1.0,
+   "max": 79.0,
+   "average": 41.5151,
+   "total": 830303.0,
+   "quantiles": [
+    1.0,
+    4.0,
+    22.9587,
+    41.9437,
+    57.9437,
+    74.6129,
+    78.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "dropped_off_at",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19078,
+   "min": "2024-03-01 00:09:37",
+   "max": "2024-04-01 00:34:24",
+   "quantiles": [
+    1709279294.6809,
+    1709386969.9774,
+    1709916936.4481,
+    1710593225.3449,
+    1711269220.1078,
+    1711806719.4343,
+    1711906053.8499
+   ]
+  },
+  {
+   "name": "riders",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4,
+   "min": 1.0,
+   "max": 4.0,
+   "average": 1.4371,
+   "total": 28743.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 14224
+    },
+    {
+     "value": 2,
+     "rows": 3606
+    },
+    {
+     "value": 3,
+     "rows": 1373
+    },
+    {
+     "value": 4,
+     "rows": 797
+    }
+   ]
+  },
+  {
+   "name": "trip_minutes",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 881,
+   "min": 2.6,
+   "max": 170.0,
+   "average": 18.6055,
+   "total": 372110.8,
+   "quantiles": [
+    3.7812,
+    5.0479,
+    8.8495,
+    13.9233,
+    22.6801,
+    47.8837,
+    81.0972
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "trip_distance",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 20875,
+   "min": 9005.5,
+   "max": 179980.7,
+   "average": 93711.2317,
+   "total": 1874224634.2,
+   "quantiles": [
+    10917.3731,
+    17255.3476,
+    51387.8682,
+    93026.5818,
+    136021.0776,
+    171215.6698,
+    177966.8766
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "grand_total",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4184,
+   "min": 4.72,
+   "max": 186.21,
+   "average": 20.6974,
+   "total": 413948.26,
+   "quantiles": [
+    6.1917,
+    7.6888,
+    11.7474,
+    16.8008,
+    24.794,
+    46.7421,
+    74.1243
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "start_time",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 20016,
+   "min": "2024-03-01 00:04:30",
+   "max": "2024-03-31 23:58:12",
+   "quantiles": [
+    1709278529.3377,
+    1709386035.2043,
+    1709915967.9656,
+    1710592190.3303,
+    1711268021.8731,
+    1711805275.1433,
+    1711905054.3727
+   ]
+  },
+  {
+   "name": "paid_with",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3605,
+   "total": 27211.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.0748,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13736
+    },
+    {
+     "value": 2,
+     "rows": 5317
+    },
+    {
+     "value": 3,
+     "rows": 947
+    }
+   ]
+  },
+  {
+   "name": "fare",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3111,
+   "min": 3.23,
+   "max": 104.57,
+   "average": 12.7499,
+   "total": 254998.33,
+   "quantiles": [
+    4.0317,
+    4.8836,
+    7.2401,
+    10.2371,
+    15.2584,
+    28.8993,
+    46.6305
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "end_time",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19994,
+   "min": "2024-03-01 02:05:13",
+   "max": "2024-04-04 21:20:56",
+   "quantiles": [
+    1709392924.9214,
+    1709556441.5994,
+    1710093591.4552,
+    1710768997.0586,
+    1711444097.1809,
+    1711984969.3557,
+    1712153605.0083
+   ]
+  },
+  {
+   "name": "tips",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1160,
+   "min": 0.0,
+   "max": 39.06,
+   "average": 1.7739,
+   "total": 35478.69,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.9305,
+    2.7046,
+    6.5337,
+    11.5564
+   ],
+   "zeros": 9488,
+   "negatives": 0
+  },
+  {
+   "name": "tolls",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2,
+   "min": 0.0,
+   "max": 6.94,
+   "average": 0.568,
+   "total": 11360.78,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.94,
+    6.94
+   ],
+   "zeros": 18363,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 18363
+    },
+    {
+     "value": 6.94,
+     "rows": 1637
+    }
+   ]
+  },
+  {
+   "name": "rider_charge",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3780,
+   "min": 4.64,
+   "max": 149.16,
+   "average": 17.7072,
+   "total": 354144.4,
+   "quantiles": [
+    5.6243,
+    6.7983,
+    10.0678,
+    14.2159,
+    21.1716,
+    40.1084,
+    64.3095
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "leg_length",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1312,
+   "min": 0.2,
+   "max": 33.17,
+   "average": 3.0165,
+   "total": 60330.05,
+   "quantiles": [
+    0.403,
+    0.6698,
+    1.3855,
+    2.289,
+    3.7881,
+    7.8132,
+    12.7312
+   ],
+   "zeros": 0,
+   "negatives": 0
+  }
+ ],
+ "conditions": [
+  {
+   "column": "tips",
+   "when": "paid_with",
+   "is": 2,
+   "rows": 5317,
+   "empty_share": 1.0,
+   "empty_share_elsewhere": 0.28407
+  }
+ ],
+ "order": [
+  {
+   "first": "start_time",
+   "second": "dropped_off_at",
+   "rows_out_of_order": 0
+  },
+  {
+   "first": "dropped_off_at",
+   "second": "end_time",
+   "rows_out_of_order": 0
+  },
+  {
+   "first": "start_time",
+   "second": "end_time",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": [
+  {
+   "column": "tips",
+   "rule": "empty when",
+   "text": "Empty on 100.0% of rows where paid_with is 2, and 28.4% elsewhere.",
+   "rows": 5317
+  }
+ ]
+}

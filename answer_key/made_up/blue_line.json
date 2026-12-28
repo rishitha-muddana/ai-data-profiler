@@ -1,0 +1,68 @@
+{
+ "company": "Blue Line",
+ "fields": {
+  "ride_start": {
+   "partner": "pu_ts",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "do_ts",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "pu_loc",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "do_loc",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "dist_mi",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": "dur_s",
+   "verdict": "careful",
+   "why": "Seconds, not minutes."
+  },
+  "fare": {
+   "partner": "base_amt",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "grat_amt",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tolls": {
+   "partner": "toll_amt",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "total_paid": {
+   "partner": "tot_amt",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "passengers": {
+   "partner": "pax",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "pay_cd",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "veh_no": "Which car."
+ }
+}

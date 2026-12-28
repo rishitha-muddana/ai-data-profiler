@@ -1,0 +1,83 @@
+You are matching the fields of two tables that come from different systems. The tables describe the same kind of thing, but each system chose its own field names, units and codes.
+
+For every field in the FIRST table, decide which field in the SECOND table means the same thing, if any.
+
+Rules:
+- Use each field of the second table at most once.
+- If nothing in the second table means the same thing, answer null. A wrong match is worse than no match.
+- Names can mislead. A name can promise one thing while the field holds another.
+- If you found the right partner but combining the two as they are would give wrong results, such as different units or values that one side leaves out, still give the partner and explain the problem in "caution". Only do this for a real difference in what the fields hold. Ordinary differences between two groups of records, such as different averages or a few missing values, are not a reason for caution. Otherwise "caution" is null.
+
+Give every field of the first table, in the order listed, as JSON:
+{"field": "...", "meaning": "what this field holds, in plain English, one short sentence", "partner": "..." or null, "confidence": 0 to 100, "reason": "one short sentence", "caution": "one short sentence" or null}
+
+You get each field's name and a summary of its values. You don't get any rows.
+
+FIRST TABLE: Yellow taxi (1,400,000 rows)
+{"name": "VendorID", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2], "typical": 2, "zero": "0%", "common_values": {"2": "68.4%", "1": "30.8%"}, "rare_values_hidden": 1}
+{"name": "tpep_pickup_datetime", "kind": "time", "missing": "0%", "middle_90_percent": ["2021-01", "2021-01"], "different_values": "about 990,000"}
+{"name": "tpep_dropoff_datetime", "kind": "time", "missing": "0%", "middle_90_percent": ["2021-01", "2021-01"], "different_values": "about 980,000"}
+{"name": "passenger_count", "kind": "number", "missing": "7.2%", "middle_90_percent": [1, 4], "typical": 1, "zero": "2.0%", "common_values": {"1": "70.5%", "2": "11.8%", "3": "3.2%", "5": "2.3%", "0": "2.0%", "6": "1.9%", "4": "1.2%"}, "rare_values_hidden": 2}
+{"name": "trip_distance", "kind": "number", "missing": "0%", "middle_90_percent": [0.47, 10], "typical": 1.7, "zero": "1.5%", "different_values": "about 3,900"}
+{"name": "RatecodeID", "kind": "number", "missing": "7.2%", "middle_90_percent": [1, 1], "typical": 1, "zero": "0%", "common_values": {"1": "91.2%", "2": "1.1%"}, "rare_values_hidden": 5}
+{"name": "store_and_fwd_flag", "kind": "text", "missing": "7.2%", "common_values": {"N": "91.4%", "Y": "1.4%"}}
+{"name": "PULocationID", "kind": "number", "missing": "0%", "middle_90_percent": [45, 260], "typical": 160, "zero": "0%", "different_values": "about 260"}
+{"name": "DOLocationID", "kind": "number", "missing": "0%", "middle_90_percent": [42, 260], "typical": 160, "zero": "0%", "different_values": "about 260"}
+{"name": "payment_type", "kind": "number", "missing": "0%", "middle_90_percent": [0, 2], "typical": 1, "zero": "7.2%", "common_values": {"1": "68.2%", "2": "23.6%", "0": "7.2%"}, "rare_values_hidden": 2}
+{"name": "fare_amount", "kind": "number", "missing": "0%", "middle_90_percent": [4, 34], "typical": 8.5, "zero": "under 0.1%", "below_zero": "0.5%", "different_values": "about 6,000"}
+{"name": "extra", "kind": "number", "missing": "0%", "middle_90_percent": [0, 3.5], "typical": 0.054, "zero": "50.1%", "below_zero": "0.2%", "different_values": "about 89"}
+{"name": "mta_tax", "kind": "number", "missing": "0%", "middle_90_percent": [0.5, 0.5], "typical": 0.5, "zero": "0.4%", "below_zero": "0.5%", "common_values": {"0.5": "99.1%"}, "rare_values_hidden": 2}
+{"name": "tip_amount", "kind": "number", "missing": "0%", "middle_90_percent": [0, 5.1], "typical": 1.8, "zero": "30.8%", "below_zero": "under 0.1%", "different_values": "about 2,100"}
+{"name": "tolls_amount", "kind": "number", "missing": "0%", "middle_90_percent": [0, 0], "typical": 0, "zero": "96.2%", "below_zero": "under 0.1%", "different_values": "about 300"}
+{"name": "improvement_surcharge", "kind": "number", "missing": "0%", "middle_90_percent": [0.3, 0.3], "typical": 0.3, "zero": "under 0.1%", "below_zero": "0.5%", "common_values": {"0.3": "99.5%"}, "rare_values_hidden": 2}
+{"name": "total_amount", "kind": "number", "missing": "0%", "middle_90_percent": [7.8, 42], "typical": 14, "zero": "under 0.1%", "below_zero": "0.5%", "different_values": "about 8,000"}
+{"name": "congestion_surcharge", "kind": "number", "missing": "7.2%", "middle_90_percent": [0, 2.5], "typical": 2.5, "zero": "8.9%", "below_zero": "0.4%", "common_values": {"2.5": "83.5%", "0": "8.9%"}, "rare_values_hidden": 3}
+{"name": "airport_fee", "kind": "number", "missing": "over 99.9%", "middle_90_percent": [0, 0], "typical": 0, "zero": "under 0.1%", "common_values": {}, "rare_values_hidden": 1}
+Patterns:
+- tolls_amount is missing, zero or blank on 98.2% of rows where RatecodeID is 1, and on 46.8% of other rows.
+- tip_amount is missing, zero or blank on over 99.9% of rows where payment_type is 2, and on 9.4% of other rows.
+- RatecodeID is missing, zero or blank on 100% of rows where payment_type is 0, and on 0.0% of other rows.
+- store_and_fwd_flag is missing, zero or blank on 100% of rows where payment_type is 0, and on 0.0% of other rows.
+- passenger_count is missing, zero or blank on 100% of rows where payment_type is 0, and on 2.1% of other rows.
+- congestion_surcharge is missing, zero or blank on 100% of rows where payment_type is 0, and on 9.6% of other rows.
+- tpep_pickup_datetime comes before tpep_dropoff_datetime, except on 0.4% of rows.
+
+SECOND TABLE: Uber, Lyft and Via (12,000,000 rows)
+{"name": "hvfhs_license_num", "kind": "text", "missing": "0%", "common_values": {"HV0003": "73.1%", "HV0005": "26.0%"}, "rare_values_hidden": 1}
+{"name": "dispatching_base_num", "kind": "text", "missing": "0%", "different_values": "about 31", "shapes": {"A99999": "100%"}}
+{"name": "originating_base_num", "kind": "text", "missing": "26.9%", "different_values": "about 38", "shapes": {"A99999": "73.1%"}}
+{"name": "request_datetime", "kind": "time", "missing": "under 0.1%", "middle_90_percent": ["2021-01", "2021-01"], "different_values": "about 2,600,000"}
+{"name": "on_scene_datetime", "kind": "time", "missing": "26.9%", "middle_90_percent": ["2021-01", "2021-01"], "different_values": "about 2,500,000"}
+{"name": "pickup_datetime", "kind": "time", "missing": "0%", "middle_90_percent": ["2021-01", "2021-01"], "different_values": "about 2,600,000"}
+{"name": "dropoff_datetime", "kind": "time", "missing": "0%", "middle_90_percent": ["2021-01", "2021-01"], "different_values": "about 2,600,000"}
+{"name": "PULocationID", "kind": "number", "missing": "0%", "middle_90_percent": [19, 250], "typical": 140, "zero": "0%", "different_values": "about 260"}
+{"name": "DOLocationID", "kind": "number", "missing": "0%", "middle_90_percent": [19, 260], "typical": 140, "zero": "0%", "different_values": "about 260"}
+{"name": "trip_miles", "kind": "number", "missing": "0%", "middle_90_percent": [0.78, 14], "typical": 2.8, "zero": "under 0.1%", "different_values": "about 44,000"}
+{"name": "trip_time", "kind": "number", "missing": "0%", "middle_90_percent": [280, 2100], "typical": 800, "zero": "under 0.1%", "different_values": "about 8,300"}
+{"name": "base_passenger_fare", "kind": "number", "missing": "0%", "middle_90_percent": [6.7, 40], "typical": 13, "zero": "under 0.1%", "below_zero": "under 0.1%", "different_values": "about 22,000"}
+{"name": "tolls", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.1], "typical": 0, "zero": "89.7%", "different_values": "about 4,200"}
+{"name": "bcf", "kind": "number", "missing": "0%", "middle_90_percent": [0.19, 1.3], "typical": 0.39, "zero": "2.0%", "different_values": "about 1,300"}
+{"name": "sales_tax", "kind": "number", "missing": "0%", "middle_90_percent": [0.56, 3.6], "typical": 1.1, "zero": "2.6%", "different_values": "about 2,600"}
+{"name": "congestion_surcharge", "kind": "number", "missing": "0%", "middle_90_percent": [0, 2.8], "typical": 0, "zero": "68.5%", "common_values": {"0": "68.5%", "2.75": "31.4%"}, "rare_values_hidden": 1}
+{"name": "airport_fee", "kind": "number", "missing": "over 99.9%", "middle_90_percent": [0, 0], "typical": 0, "zero": "under 0.1%", "common_values": {}, "rare_values_hidden": 1}
+{"name": "tips", "kind": "number", "missing": "0%", "middle_90_percent": [0, 3.8], "typical": 0, "zero": "87.5%", "different_values": "about 3,900"}
+{"name": "driver_pay", "kind": "number", "missing": "0%", "middle_90_percent": [5.4, 34], "typical": 11, "zero": "0.8%", "below_zero": "under 0.1%", "different_values": "about 17,000"}
+{"name": "shared_request_flag", "kind": "text", "missing": "0%", "common_values": {"N": "over 99.9%"}, "rare_values_hidden": 1}
+{"name": "shared_match_flag", "kind": "text", "missing": "0%", "common_values": {"N": "over 99.9%"}, "rare_values_hidden": 1}
+{"name": "access_a_ride_flag", "kind": "text", "missing": "0%", "just_spaces": "73.1%", "common_values": {"(spaces)": "73.1%", "N": "26.9%"}}
+{"name": "wav_request_flag", "kind": "text", "missing": "0%", "common_values": {"N": "99.9%"}, "rare_values_hidden": 1}
+{"name": "wav_match_flag", "kind": "text", "missing": "0%", "common_values": {"N": "95.2%", "Y": "4.8%"}}
+Patterns:
+- access_a_ride_flag is missing, zero or blank on 100% of rows where hvfhs_license_num is HV0003, and on 0.0% of other rows.
+- on_scene_datetime is missing, zero or blank on 99.9% of rows where access_a_ride_flag is N, and on 0.0% of other rows.
+- originating_base_num is missing, zero or blank on 99.9% of rows where access_a_ride_flag is N, and on 0.1% of other rows.
+- on_scene_datetime is missing, zero or blank on 99.9% of rows where hvfhs_license_num is HV0005, and on 1.2% of other rows.
+- originating_base_num is missing, zero or blank on 99.9% of rows where hvfhs_license_num is HV0005, and on 1.3% of other rows.
+- request_datetime comes before on_scene_datetime, except on under 0.1% of rows.
+- request_datetime comes before pickup_datetime, except on 0.1% of rows.
+- request_datetime comes before dropoff_datetime, except on under 0.1% of rows.
+- on_scene_datetime comes before pickup_datetime, except on under 0.1% of rows.
+- on_scene_datetime comes before dropoff_datetime on every row.
+- pickup_datetime comes before dropoff_datetime on every row.
+
+Reply with only this JSON: {"matches": [ ... ]}

@@ -1,0 +1,303 @@
+{
+ "table": "Granite",
+ "file": "granite.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "total_before_tip",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4353,
+   "min": 4.54,
+   "max": 167.01,
+   "average": 19.5216,
+   "total": 390432.33,
+   "quantiles": [
+    5.8249,
+    7.1704,
+    10.9109,
+    15.7857,
+    23.4768,
+    44.4125,
+    73.7578
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "finished",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 20411,
+   "min": "2024-03-01 00:15:24",
+   "max": "2024-04-01 01:21:12",
+   "quantiles": [
+    1709278868.3499,
+    1709387091.5921,
+    1709910687.2789,
+    1710584941.8434,
+    1711259225.5938,
+    1711801128.8773,
+    1711905827.7586
+   ]
+  },
+  {
+   "name": "meter_fare",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4272,
+   "min": 4.54,
+   "max": 167.01,
+   "average": 18.9782,
+   "total": 379564.29,
+   "quantiles": [
+    5.772,
+    7.0585,
+    10.5643,
+    15.1401,
+    22.7171,
+    43.6582,
+    73.4111
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "rider_count",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1,
+   "min": 1.0,
+   "max": 1.0,
+   "average": 1.0,
+   "total": 20000.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 20000
+    }
+   ]
+  },
+  {
+   "name": "wait_minutes",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 289,
+   "min": 0.0,
+   "max": 44.7,
+   "average": 4.5145,
+   "total": 90290.1,
+   "quantiles": [
+    0.0144,
+    0.2,
+    1.2645,
+    3.1637,
+    6.2455,
+    13.6952,
+    20.5535
+   ],
+   "zeros": 211,
+   "negatives": 0
+  },
+  {
+   "name": "destination",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 79,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 35.6758,
+   "total": 713517.0,
+   "quantiles": [
+    1.5423,
+    3.5726,
+    12.1783,
+    35.9643,
+    63.0,
+    73.2917,
+    77.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "tender",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3722,
+   "total": 27444.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.6007,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13576
+    },
+    {
+     "value": 2,
+     "rows": 5404
+    },
+    {
+     "value": 3,
+     "rows": 1020
+    }
+   ]
+  },
+  {
+   "name": "began",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19313,
+   "min": "2024-03-01 00:02:19",
+   "max": "2024-03-31 23:58:50",
+   "quantiles": [
+    1709277712.8201,
+    1709386268.7027,
+    1709909312.8467,
+    1710583294.3679,
+    1711257883.4331,
+    1711799918.8919,
+    1711904661.6762
+   ]
+  },
+  {
+   "name": "road_tolls",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2,
+   "min": 0.0,
+   "max": 6.94,
+   "average": 0.5434,
+   "total": 10868.04,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.94,
+    6.94
+   ],
+   "zeros": 18434,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 18434
+    },
+    {
+     "value": 6.94,
+     "rows": 1566
+    }
+   ]
+  },
+  {
+   "name": "gratuity",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1362,
+   "min": 0.0,
+   "max": 44.79,
+   "average": 2.5876,
+   "total": 51751.37,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    1.9667,
+    3.587,
+    8.023,
+    13.9177
+   ],
+   "zeros": 5644,
+   "negatives": 0
+  },
+  {
+   "name": "origin",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 79,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 45.2899,
+   "total": 905798.0,
+   "quantiles": [
+    2.0,
+    6.11,
+    22.1096,
+    51.0323,
+    66.8686,
+    78.0,
+    79.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "mileage",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1439,
+   "min": 0.2,
+   "max": 45.0,
+   "average": 3.2925,
+   "total": 65850.81,
+   "quantiles": [
+    0.4318,
+    0.725,
+    1.4959,
+    2.4804,
+    4.119,
+    8.4955,
+    14.6257
+   ],
+   "zeros": 0,
+   "negatives": 0
+  }
+ ],
+ "conditions": [],
+ "order": [
+  {
+   "first": "began",
+   "second": "finished",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": []
+}

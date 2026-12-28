@@ -1,10 +1,10 @@
 // Everything on the page comes from these files. Nothing is typed in by hand.
 import keyFile from '../../answer_key/nyc_trips.json'
-import matchFile from '../../results/matches.json'
-import scoreFile from '../../results/scores.json'
-import tipFile from '../../results/tips.json'
-import appFile from '../../results/uber_lyft_via.json'
-import taxiFile from '../../results/yellow_taxi.json'
+import matchFile from '../../results/nyc/matches.json'
+import scoreFile from '../../results/nyc/scores.json'
+import tipFile from '../../results/nyc/tips.json'
+import appFile from '../../results/nyc/uber_lyft_via.json'
+import taxiFile from '../../results/nyc/yellow_taxi.json'
 
 export type Way = 'names' | 'profile'
 

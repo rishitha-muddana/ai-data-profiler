@@ -1,0 +1,70 @@
+{
+ "company": "Comet Rides",
+ "fields": {
+  "ride_start": {
+   "partner": "start_time",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "dropped_off_at",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "from_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "to_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "leg_length",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": "trip_minutes",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "fare": {
+   "partner": "rider_charge",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "tips",
+   "verdict": "careful",
+   "why": "Leaves out cash tips."
+  },
+  "tolls": {
+   "partner": "tolls",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "total_paid": {
+   "partner": "grand_total",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "passengers": {
+   "partner": "riders",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "paid_with",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "trip_distance": "The car's odometer, not the length of the ride.",
+  "fare": "What the driver was paid.",
+  "end_time": "When the record was uploaded, hours or days after the ride."
+ }
+}

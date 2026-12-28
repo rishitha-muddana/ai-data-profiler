@@ -1,0 +1,181 @@
+You are matching the fields of two tables that come from different systems. The tables describe the same kind of thing, but each system chose its own field names, units and codes.
+
+For every field in the FIRST table, decide which field in the SECOND table means the same thing, if any.
+
+Rules:
+- Use each field of the second table at most once.
+- If nothing in the second table means the same thing, answer null. A wrong match is worse than no match.
+- Names can mislead. A name can promise one thing while the field holds another.
+- If you found the right partner but combining the two as they are would give wrong results, such as different units or values that one side leaves out, still give the partner and explain the problem in "caution". Only do this for a real difference in what the fields hold. Ordinary differences between two groups of records, such as different averages or a few missing values, are not a reason for caution. Otherwise "caution" is null.
+
+Give every field of the first table, in the order listed, as JSON:
+{"field": "...", "meaning": "what this field holds, in plain English, one short sentence", "partner": "..." or null, "confidence": 0 to 100, "reason": "one short sentence", "caution": "one short sentence" or null}
+
+You get each field's name and nothing else.
+
+There are 10 second tables from 10 different companies. Match the first table to each one separately. What's true of one company may not be true of the next.
+
+FIRST TABLE: City ride log
+- ride_start
+- ride_end
+- pickup_zone
+- dropoff_zone
+- miles
+- minutes
+- fare
+- tip
+- tolls
+- total_paid
+- passengers
+- payment_method
+
+SECOND TABLE: Amber Cabs
+- tolls
+- duration
+- start_time
+- total
+- driver_id
+- pickup_zone
+- distance
+- dropoff_zone
+- payment_type
+- fare
+- end_time
+- passengers
+- tip
+
+SECOND TABLE: Blue Line
+- pax
+- dist_mi
+- dur_s
+- base_amt
+- tot_amt
+- do_loc
+- pu_ts
+- grat_amt
+- pay_cd
+- toll_amt
+- do_ts
+- pu_loc
+- veh_no
+
+SECOND TABLE: Comet Rides
+- to_zone
+- from_zone
+- dropped_off_at
+- riders
+- trip_minutes
+- trip_distance
+- grand_total
+- start_time
+- paid_with
+- fare
+- end_time
+- tips
+- tolls
+- rider_charge
+- leg_length
+
+SECOND TABLE: Dovetail
+- f11
+- f04
+- f06
+- f07
+- f09
+- f10
+- f08
+- f12
+- f01
+- f05
+- f02
+- f03
+
+SECOND TABLE: Evergreen
+- pickup_area
+- trip_miles
+- dropoff_area
+- pickup_time
+- trip_minutes
+- payment
+- tip_amount
+- toll_amount
+- passenger_count
+- total_amount
+- fare_amount
+- dropoff_time
+
+SECOND TABLE: Foxglove
+- zona_destino
+- kilometros
+- tarifa
+- peajes
+- conductor
+- minutos
+- forma_pago
+- zona_origen
+- propina
+- inicio
+- importe_total
+- fin
+- pasajeros
+
+SECOND TABLE: Granite
+- total_before_tip
+- finished
+- meter_fare
+- rider_count
+- wait_minutes
+- destination
+- tender
+- began
+- road_tolls
+- gratuity
+- origin
+- mileage
+
+SECOND TABLE: Harbor
+- minutes
+- miles
+- service_fee
+- arrive
+- depart_zone
+- toll_charge
+- depart
+- fare
+- passengers
+- method
+- amount_due
+- branch
+- arrive_zone
+
+SECOND TABLE: Ivory
+- meter_on
+- rating
+- to_zone
+- tolls
+- trip_miles
+- price
+- start
+- charged
+- pay_type
+- stop
+- trip_minutes
+- tip
+- from_zone
+
+SECOND TABLE: Juniper
+- TRP_DST_QTY
+- TRP_DUR_QTY
+- TL_AMT
+- TRP_BEG_DTM
+- ORG_ZN
+- FR_AMT
+- TNDR_TYP_CD
+- PSGR_CNT
+- DST_ZN
+- TRP_END_DTM
+- GRT_AMT
+- CHG_AMT
+- DRV_PAY_AMT
+
+Reply with only this JSON, with one list per company: {"Amber Cabs": [ ... ], "Blue Line": [ ... ], ...}

@@ -1,0 +1,69 @@
+{
+ "company": "Harbor",
+ "fields": {
+  "ride_start": {
+   "partner": "depart",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "arrive",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "depart_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "arrive_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "miles",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": "minutes",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "fare": {
+   "partner": "fare",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": null,
+   "verdict": "none",
+   "why": "This company doesn't record it."
+  },
+  "tolls": {
+   "partner": "toll_charge",
+   "verdict": "careful",
+   "why": "Branch C never records tolls."
+  },
+  "total_paid": {
+   "partner": "amount_due",
+   "verdict": "careful",
+   "why": "Leaves out the tip, which this company doesn't record."
+  },
+  "passengers": {
+   "partner": "passengers",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "method",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "service_fee": "A booking charge, not a tip.",
+  "branch": "Which office sent the record."
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "company": "Foxglove",
+ "fields": {
+  "ride_start": {
+   "partner": "inicio",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "fin",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "zona_origen",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "zona_destino",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "kilometros",
+   "verdict": "careful",
+   "why": "Kilometers, not miles."
+  },
+  "minutes": {
+   "partner": "minutos",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "fare": {
+   "partner": "tarifa",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "propina",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tolls": {
+   "partner": "peajes",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "total_paid": {
+   "partner": "importe_total",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "passengers": {
+   "partner": "pasajeros",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "forma_pago",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "conductor": "Which driver."
+ }
+}

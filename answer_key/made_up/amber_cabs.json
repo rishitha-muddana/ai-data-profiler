@@ -1,0 +1,68 @@
+{
+ "company": "Amber Cabs",
+ "fields": {
+  "ride_start": {
+   "partner": "start_time",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "end_time",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "pickup_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "dropoff_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "distance",
+   "verdict": "careful",
+   "why": "Kilometers, not miles."
+  },
+  "minutes": {
+   "partner": "duration",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "fare": {
+   "partner": "fare",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "tip",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tolls": {
+   "partner": "tolls",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "total_paid": {
+   "partner": "total",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "passengers": {
+   "partner": "passengers",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "payment_type",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "driver_id": "Which driver."
+ }
+}

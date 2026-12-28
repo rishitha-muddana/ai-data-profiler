@@ -1,0 +1,337 @@
+{
+ "table": "Blue Line",
+ "file": "blue_line.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "pax",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4,
+   "min": 1.0,
+   "max": 4.0,
+   "average": 1.4502,
+   "total": 29003.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 14047
+    },
+    {
+     "value": 2,
+     "rows": 3727
+    },
+    {
+     "value": 3,
+     "rows": 1402
+    },
+    {
+     "value": 4,
+     "rows": 824
+    }
+   ]
+  },
+  {
+   "name": "dist_mi",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1446,
+   "min": 0.2,
+   "max": 45.0,
+   "average": 3.4325,
+   "total": 68650.67,
+   "quantiles": [
+    0.4429,
+    0.7433,
+    1.5458,
+    2.604,
+    4.3307,
+    8.9385,
+    14.3895
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "dur_s",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 938,
+   "min": 156.0,
+   "max": 10200.0,
+   "average": 1257.6423,
+   "total": 25152846.0,
+   "quantiles": [
+    236.3049,
+    325.3845,
+    580.3657,
+    930.0959,
+    1558.1747,
+    3268.5339,
+    5460.6251
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "base_amt",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4265,
+   "min": 4.65,
+   "max": 174.0,
+   "average": 19.6407,
+   "total": 392814.58,
+   "quantiles": [
+    5.7891,
+    7.1189,
+    10.8205,
+    15.6069,
+    23.7883,
+    45.6591,
+    72.1706
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "tot_amt",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4764,
+   "min": 4.77,
+   "max": 222.92,
+   "average": 22.9205,
+   "total": 458409.65,
+   "quantiles": [
+    6.4749,
+    8.0747,
+    12.6614,
+    18.3509,
+    27.9915,
+    53.2289,
+    83.5081
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "do_loc",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 80,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 36.5272,
+   "total": 730544.0,
+   "quantiles": [
+    1.0,
+    4.0,
+    17.0647,
+    31.0,
+    56.8649,
+    75.0,
+    80.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "pu_ts",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19998,
+   "min": "2024-03-01 00:01:05",
+   "max": "2024-03-31 23:58:36",
+   "quantiles": [
+    1709278822.7289,
+    1709388893.7542,
+    1709918470.4641,
+    1710589285.2583,
+    1711258045.5124,
+    1711789412.1361,
+    1711900020.7586
+   ]
+  },
+  {
+   "name": "grat_amt",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1351,
+   "min": 0.0,
+   "max": 48.92,
+   "average": 2.719,
+   "total": 54380.03,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    2.0822,
+    3.7852,
+    8.411,
+    14.3386
+   ],
+   "zeros": 5533,
+   "negatives": 0
+  },
+  {
+   "name": "pay_cd",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3698,
+   "total": 27395.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.36,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13592
+    },
+    {
+     "value": 2,
+     "rows": 5421
+    },
+    {
+     "value": 3,
+     "rows": 987
+    }
+   ]
+  },
+  {
+   "name": "toll_amt",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2,
+   "min": 0.0,
+   "max": 6.94,
+   "average": 0.5608,
+   "total": 11215.04,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.94,
+    6.94
+   ],
+   "zeros": 18384,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 18384
+    },
+    {
+     "value": 6.94,
+     "rows": 1616
+    }
+   ]
+  },
+  {
+   "name": "do_ts",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 18576,
+   "min": "2024-03-01 00:15:47",
+   "max": "2024-04-01 01:12:23",
+   "quantiles": [
+    1709280098.3667,
+    1709390165.3989,
+    1709918427.011,
+    1710590541.9431,
+    1711259110.9247,
+    1711790643.2652,
+    1711901065.915
+   ]
+  },
+  {
+   "name": "pu_loc",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 80,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 41.2955,
+   "total": 825909.0,
+   "quantiles": [
+    1.0,
+    5.3206,
+    18.8338,
+    38.2913,
+    65.971,
+    77.0,
+    79.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "veh_no",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 884,
+   "min": 100.0,
+   "max": 998.0,
+   "average": 548.6418,
+   "total": 10972835.0,
+   "quantiles": [
+    108.6348,
+    145.0105,
+    319.2182,
+    551.0972,
+    774.8353,
+    954.1091,
+    990.0062
+   ],
+   "zeros": 0,
+   "negatives": 0
+  }
+ ],
+ "conditions": [],
+ "order": [
+  {
+   "first": "pu_ts",
+   "second": "do_ts",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": []
+}

@@ -1,0 +1,315 @@
+{
+ "table": "Dovetail",
+ "file": "dovetail.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "f11",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3736,
+   "total": 27472.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.1066,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13508
+    },
+    {
+     "value": 2,
+     "rows": 5512
+    },
+    {
+     "value": 3,
+     "rows": 980
+    }
+   ]
+  },
+  {
+   "name": "f04",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 75,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 38.1073,
+   "total": 762145.0,
+   "quantiles": [
+    1.0,
+    3.8691,
+    16.0,
+    41.2728,
+    54.6924,
+    74.9156,
+    80.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "f06",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 821,
+   "min": 2.4,
+   "max": 170.0,
+   "average": 17.6745,
+   "total": 353490.0,
+   "quantiles": [
+    3.6529,
+    4.9099,
+    8.4459,
+    13.1594,
+    21.5834,
+    45.6398,
+    76.7026
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "f07",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3794,
+   "min": 4.5,
+   "max": 170.89,
+   "average": 16.8747,
+   "total": 337494.94,
+   "quantiles": [
+    5.5234,
+    6.6663,
+    9.6533,
+    13.6035,
+    20.1072,
+    38.0763,
+    60.6431
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "f09",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4299,
+   "min": 4.68,
+   "max": 202.75,
+   "average": 19.7691,
+   "total": 395382.03,
+   "quantiles": [
+    6.079,
+    7.5086,
+    11.2751,
+    16.1147,
+    23.7465,
+    44.5223,
+    70.9544
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "f10",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4,
+   "min": 1.0,
+   "max": 4.0,
+   "average": 1.434,
+   "total": 28679.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 14234
+    },
+    {
+     "value": 2,
+     "rows": 3627
+    },
+    {
+     "value": 3,
+     "rows": 1365
+    },
+    {
+     "value": 4,
+     "rows": 774
+    }
+   ]
+  },
+  {
+   "name": "f08",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1094,
+   "min": 0.0,
+   "max": 42.98,
+   "average": 1.6978,
+   "total": 33956.2,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.8801,
+    2.6043,
+    6.2188,
+    10.8729
+   ],
+   "zeros": 9509,
+   "negatives": 0
+  },
+  {
+   "name": "f12",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 878,
+   "blank": 0,
+   "shortest": 5,
+   "longest": 5,
+   "shapes": [
+    {
+     "shape": "A9999",
+     "rows": 20000
+    }
+   ]
+  },
+  {
+   "name": "f01",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 20395,
+   "min": "2024-03-01 00:03:37",
+   "max": "2024-03-31 23:57:06",
+   "quantiles": [
+    1709283029.2509,
+    1709390029.2058,
+    1709926873.9379,
+    1710590166.95,
+    1711257721.3394,
+    1711792131.1075,
+    1711905219.3695
+   ]
+  },
+  {
+   "name": "f05",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1242,
+   "min": 0.2,
+   "max": 43.52,
+   "average": 2.8196,
+   "total": 56391.97,
+   "quantiles": [
+    0.3798,
+    0.6335,
+    1.2999,
+    2.15,
+    3.5431,
+    7.2008,
+    11.9737
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "f02",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 20223,
+   "min": "2024-03-01 00:16:36",
+   "max": "2024-04-01 00:43:30",
+   "quantiles": [
+    1709283817.7696,
+    1709391026.2102,
+    1709927626.0826,
+    1710591187.374,
+    1711258725.755,
+    1711793440.0915,
+    1711906356.6728
+   ]
+  },
+  {
+   "name": "f03",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 77,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 41.6769,
+   "total": 833538.0,
+   "quantiles": [
+    2.0,
+    5.87,
+    22.4422,
+    40.8145,
+    59.991,
+    77.0,
+    78.1368
+   ],
+   "zeros": 0,
+   "negatives": 0
+  }
+ ],
+ "conditions": [
+  {
+   "column": "f08",
+   "when": "f11",
+   "is": 2,
+   "rows": 5512,
+   "empty_share": 1.0,
+   "empty_share_elsewhere": 0.275883
+  }
+ ],
+ "order": [
+  {
+   "first": "f01",
+   "second": "f02",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": [
+  {
+   "column": "f08",
+   "rule": "empty when",
+   "text": "Empty on 100.0% of rows where f11 is 2, and 27.6% elsewhere.",
+   "rows": 5512
+  }
+ ]
+}

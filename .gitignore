@@ -1,4 +1,6 @@
 data/raw
+data/made_up
+data/scale
 node_modules
 dist
 __pycache__

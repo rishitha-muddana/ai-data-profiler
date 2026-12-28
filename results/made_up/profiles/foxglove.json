@@ -1,0 +1,331 @@
+{
+ "table": "Foxglove",
+ "file": "foxglove.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "zona_destino",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 77,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 42.5177,
+   "total": 850354.0,
+   "quantiles": [
+    2.1178,
+    3.0,
+    20.0,
+    46.0253,
+    64.0372,
+    73.0,
+    79.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "kilometros",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1452,
+   "min": 0.32,
+   "max": 72.42,
+   "average": 5.4751,
+   "total": 109501.8,
+   "quantiles": [
+    0.7412,
+    1.1932,
+    2.488,
+    4.1536,
+    6.8386,
+    14.305,
+    24.265
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "tarifa",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4183,
+   "min": 4.54,
+   "max": 174.0,
+   "average": 19.504,
+   "total": 390080.58,
+   "quantiles": [
+    5.8613,
+    7.1226,
+    10.7541,
+    15.4556,
+    23.2685,
+    45.4371,
+    76.8805
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "peajes",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2,
+   "min": 0.0,
+   "max": 6.94,
+   "average": 0.5417,
+   "total": 10833.34,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.94,
+    6.94
+   ],
+   "zeros": 18439,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 18439
+    },
+    {
+     "value": 6.94,
+     "rows": 1561
+    }
+   ]
+  },
+  {
+   "name": "conductor",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 878,
+   "blank": 0,
+   "shortest": 5,
+   "longest": 5,
+   "shapes": [
+    {
+     "shape": "A9999",
+     "rows": 20000
+    }
+   ]
+  },
+  {
+   "name": "minutos",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 988,
+   "min": 2.5,
+   "max": 170.0,
+   "average": 20.7991,
+   "total": 415981.5,
+   "quantiles": [
+    3.9915,
+    5.4246,
+    9.6439,
+    15.3585,
+    25.2995,
+    54.1031,
+    98.8726
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "forma_pago",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3647,
+   "total": 27294.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.0,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13646
+    },
+    {
+     "value": 2,
+     "rows": 5414
+    },
+    {
+     "value": 3,
+     "rows": 940
+    }
+   ]
+  },
+  {
+   "name": "zona_origen",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 77,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 42.4945,
+   "total": 849889.0,
+   "quantiles": [
+    1.0,
+    3.1688,
+    21.0893,
+    46.0329,
+    63.9819,
+    76.0,
+    77.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "propina",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1317,
+   "min": 0.0,
+   "max": 41.25,
+   "average": 2.6678,
+   "total": 53355.1,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    2.0546,
+    3.719,
+    8.0606,
+    14.201
+   ],
+   "zeros": 5530,
+   "negatives": 0
+  },
+  {
+   "name": "inicio",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19397,
+   "min": "2024-03-01 00:00:37",
+   "max": "2024-03-31 23:56:24",
+   "quantiles": [
+    1709276246.3842,
+    1709386189.634,
+    1709933071.0018,
+    1710602576.3116,
+    1711263090.9799,
+    1711795530.133,
+    1711903235.9015
+   ]
+  },
+  {
+   "name": "importe_total",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4605,
+   "min": 4.86,
+   "max": 213.23,
+   "average": 22.7135,
+   "total": 454269.02,
+   "quantiles": [
+    6.5494,
+    8.0676,
+    12.5585,
+    18.2039,
+    27.2919,
+    52.7237,
+    87.4308
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "fin",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19667,
+   "min": "2024-03-01 00:06:39",
+   "max": "2024-04-01 00:58:58",
+   "quantiles": [
+    1709277437.6584,
+    1709387284.5271,
+    1709934511.2609,
+    1710603829.6718,
+    1711264723.9877,
+    1711796554.3495,
+    1711904539.2169
+   ]
+  },
+  {
+   "name": "pasajeros",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4,
+   "min": 1.0,
+   "max": 4.0,
+   "average": 1.4387,
+   "total": 28774.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 14235
+    },
+    {
+     "value": 2,
+     "rows": 3570
+    },
+    {
+     "value": 3,
+     "rows": 1381
+    },
+    {
+     "value": 4,
+     "rows": 814
+    }
+   ]
+  }
+ ],
+ "conditions": [],
+ "order": [
+  {
+   "first": "inicio",
+   "second": "fin",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": []
+}

@@ -1,0 +1,63 @@
+You are matching the fields of two tables that come from different systems. The tables describe the same kind of thing, but each system chose its own field names, units and codes.
+
+For every field in the FIRST table, decide which field in the SECOND table means the same thing, if any.
+
+Rules:
+- Use each field of the second table at most once.
+- If nothing in the second table means the same thing, answer null. A wrong match is worse than no match.
+- Names can mislead. A name can promise one thing while the field holds another.
+- If you found the right partner but combining the two as they are would give wrong results, such as different units or values that one side leaves out, still give the partner and explain the problem in "caution". Only do this for a real difference in what the fields hold. Ordinary differences between two groups of records, such as different averages or a few missing values, are not a reason for caution. Otherwise "caution" is null.
+
+Give every field of the first table, in the order listed, as JSON:
+{"field": "...", "meaning": "what this field holds, in plain English, one short sentence", "partner": "..." or null, "confidence": 0 to 100, "reason": "one short sentence", "caution": "one short sentence" or null}
+
+You get each field's name and nothing else.
+
+FIRST TABLE: Yellow taxi
+- VendorID
+- tpep_pickup_datetime
+- tpep_dropoff_datetime
+- passenger_count
+- trip_distance
+- RatecodeID
+- store_and_fwd_flag
+- PULocationID
+- DOLocationID
+- payment_type
+- fare_amount
+- extra
+- mta_tax
+- tip_amount
+- tolls_amount
+- improvement_surcharge
+- total_amount
+- congestion_surcharge
+- airport_fee
+
+SECOND TABLE: Uber, Lyft and Via
+- hvfhs_license_num
+- dispatching_base_num
+- originating_base_num
+- request_datetime
+- on_scene_datetime
+- pickup_datetime
+- dropoff_datetime
+- PULocationID
+- DOLocationID
+- trip_miles
+- trip_time
+- base_passenger_fare
+- tolls
+- bcf
+- sales_tax
+- congestion_surcharge
+- airport_fee
+- tips
+- driver_pay
+- shared_request_flag
+- shared_match_flag
+- access_a_ride_flag
+- wav_request_flag
+- wav_match_flag
+
+Reply with only this JSON: {"matches": [ ... ]}

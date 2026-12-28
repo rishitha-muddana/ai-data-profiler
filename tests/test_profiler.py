@@ -113,8 +113,8 @@ def saved(name):
 
 def test_published_results_can_be_reproduced():
     """The numbers on the site come from this code, not from typing them in."""
-    left, right = saved("results/yellow_taxi.json"), saved("results/uber_lyft_via.json")
-    key, matches, scores = saved("answer_key/nyc_trips.json"), saved("results/matches.json"), saved("results/scores.json")
+    left, right = saved("results/nyc/yellow_taxi.json"), saved("results/nyc/uber_lyft_via.json")
+    key, matches, scores = saved("answer_key/nyc_trips.json"), saved("results/nyc/matches.json"), saved("results/nyc/scores.json")
     for way in ("names", "profile"):
         again = match(left, right, use_profile=way == "profile")
         assert again == matches[way]
@@ -122,7 +122,7 @@ def test_published_results_can_be_reproduced():
 
 
 def test_answer_key_names_real_fields():
-    left, right = saved("results/yellow_taxi.json"), saved("results/uber_lyft_via.json")
+    left, right = saved("results/nyc/yellow_taxi.json"), saved("results/nyc/uber_lyft_via.json")
     key = saved("answer_key/nyc_trips.json")["fields"]
     assert list(key) == [c["name"] for c in left["columns"]]
     partners = [t["partner"] for t in key.values() if t["partner"]]

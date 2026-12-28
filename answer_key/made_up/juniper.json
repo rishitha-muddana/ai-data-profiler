@@ -1,0 +1,68 @@
+{
+ "company": "Juniper",
+ "fields": {
+  "ride_start": {
+   "partner": "TRP_BEG_DTM",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "TRP_END_DTM",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "ORG_ZN",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "DST_ZN",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "TRP_DST_QTY",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": "TRP_DUR_QTY",
+   "verdict": "careful",
+   "why": "Seconds, not minutes."
+  },
+  "fare": {
+   "partner": "FR_AMT",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "GRT_AMT",
+   "verdict": "careful",
+   "why": "Leaves out cash tips."
+  },
+  "tolls": {
+   "partner": "TL_AMT",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "total_paid": {
+   "partner": "CHG_AMT",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "passengers": {
+   "partner": "PSGR_CNT",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "TNDR_TYP_CD",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "DRV_PAY_AMT": "What the driver was paid."
+ }
+}

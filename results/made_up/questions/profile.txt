@@ -1,0 +1,210 @@
+You are matching the fields of two tables that come from different systems. The tables describe the same kind of thing, but each system chose its own field names, units and codes.
+
+For every field in the FIRST table, decide which field in the SECOND table means the same thing, if any.
+
+Rules:
+- Use each field of the second table at most once.
+- If nothing in the second table means the same thing, answer null. A wrong match is worse than no match.
+- Names can mislead. A name can promise one thing while the field holds another.
+- If you found the right partner but combining the two as they are would give wrong results, such as different units or values that one side leaves out, still give the partner and explain the problem in "caution". Only do this for a real difference in what the fields hold. Ordinary differences between two groups of records, such as different averages or a few missing values, are not a reason for caution. Otherwise "caution" is null.
+
+Give every field of the first table, in the order listed, as JSON:
+{"field": "...", "meaning": "what this field holds, in plain English, one short sentence", "partner": "..." or null, "confidence": 0 to 100, "reason": "one short sentence", "caution": "one short sentence" or null}
+
+You get each field's name and a summary of its values. You don't get any rows.
+
+There are 10 second tables from 10 different companies. Match the first table to each one separately. What's true of one company may not be true of the next.
+
+FIRST TABLE: City ride log (20,000 rows)
+{"name": "ride_start", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "ride_end", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "pickup_zone", "kind": "number", "missing": "0%", "middle_90_percent": [3, 75], "typical": 40, "zero": "0%", "different_values": "about 78"}
+{"name": "dropoff_zone", "kind": "number", "missing": "0%", "middle_90_percent": [3, 77], "typical": 45, "zero": "0%", "different_values": "about 77"}
+{"name": "miles", "kind": "number", "missing": "0%", "middle_90_percent": [0.68, 7.8], "typical": 2.3, "zero": "0%", "different_values": "about 1,300"}
+{"name": "minutes", "kind": "number", "missing": "0%", "middle_90_percent": [5.1, 48], "typical": 14, "zero": "0%", "different_values": "about 920"}
+{"name": "fare", "kind": "number", "missing": "0%", "middle_90_percent": [6.8, 40], "typical": 14, "zero": "0%", "different_values": "about 3,900"}
+{"name": "tip", "kind": "number", "missing": "0%", "middle_90_percent": [0, 7.3], "typical": 1.9, "zero": "28.0%", "different_values": "about 1,300"}
+{"name": "tolls", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "92.0%", "common_values": {"0": "92.0%", "6.94": "8.0%"}}
+{"name": "total_paid", "kind": "number", "missing": "0%", "middle_90_percent": [7.8, 47], "typical": 17, "zero": "0%", "different_values": "about 4,300"}
+{"name": "passengers", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "70.8%", "2": "18.3%", "3": "7.0%", "4": "3.8%"}}
+{"name": "payment_method", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.3], "typical": 1, "zero": "0%", "common_values": {"1": "67.8%", "2": "27.3%", "3": "4.9%"}}
+Patterns:
+- ride_start comes before ride_end on every row.
+
+SECOND TABLE: Amber Cabs (20,000 rows)
+{"name": "tolls", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "92.0%", "common_values": {"0": "92.0%", "6.94": "8.0%"}}
+{"name": "duration", "kind": "number", "missing": "0%", "middle_90_percent": [5.4, 53], "typical": 15, "zero": "0%", "different_values": "about 920"}
+{"name": "start_time", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "total", "kind": "number", "missing": "0%", "middle_90_percent": [8, 51], "typical": 18, "zero": "0%", "different_values": "about 4,800"}
+{"name": "driver_id", "kind": "text", "missing": "0%", "different_values": "about 880", "shapes": {"A9999": "100%"}}
+{"name": "pickup_zone", "kind": "number", "missing": "0%", "middle_90_percent": [5, 74], "typical": 47, "zero": "0%", "different_values": "about 79"}
+{"name": "distance", "kind": "number", "missing": "0%", "middle_90_percent": [1.2, 14], "typical": 4, "zero": "0%", "different_values": "about 1,400"}
+{"name": "dropoff_zone", "kind": "number", "missing": "0%", "middle_90_percent": [7.8, 78], "typical": 49, "zero": "0%", "different_values": "about 78"}
+{"name": "payment_type", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.5], "typical": 1, "zero": "0%", "common_values": {"1": "68.3%", "2": "26.6%", "3": "5.1%"}}
+{"name": "fare", "kind": "number", "missing": "0%", "middle_90_percent": [7.1, 44], "typical": 15, "zero": "0%", "different_values": "about 4,200"}
+{"name": "end_time", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "passengers", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "71.0%", "2": "17.9%", "3": "7.0%", "4": "4.1%"}}
+{"name": "tip", "kind": "number", "missing": "0%", "middle_90_percent": [0, 8.1], "typical": 2, "zero": "28.0%", "different_values": "about 1,400"}
+Patterns:
+- start_time comes before end_time on every row.
+
+SECOND TABLE: Blue Line (20,000 rows)
+{"name": "pax", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "70.2%", "2": "18.6%", "3": "7.0%", "4": "4.1%"}}
+{"name": "dist_mi", "kind": "number", "missing": "0%", "middle_90_percent": [0.74, 8.9], "typical": 2.6, "zero": "0%", "different_values": "about 1,400"}
+{"name": "dur_s", "kind": "number", "missing": "0%", "middle_90_percent": [330, 3300], "typical": 930, "zero": "0%", "different_values": "about 940"}
+{"name": "base_amt", "kind": "number", "missing": "0%", "middle_90_percent": [7.1, 46], "typical": 16, "zero": "0%", "different_values": "about 4,300"}
+{"name": "tot_amt", "kind": "number", "missing": "0%", "middle_90_percent": [8.1, 53], "typical": 18, "zero": "0%", "different_values": "about 4,800"}
+{"name": "do_loc", "kind": "number", "missing": "0%", "middle_90_percent": [4, 75], "typical": 31, "zero": "0%", "different_values": "about 80"}
+{"name": "pu_ts", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "grat_amt", "kind": "number", "missing": "0%", "middle_90_percent": [0, 8.4], "typical": 2.1, "zero": "27.7%", "different_values": "about 1,400"}
+{"name": "pay_cd", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.4], "typical": 1, "zero": "0%", "common_values": {"1": "68.0%", "2": "27.1%", "3": "4.9%"}}
+{"name": "toll_amt", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "91.9%", "common_values": {"0": "91.9%", "6.94": "8.1%"}}
+{"name": "do_ts", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "pu_loc", "kind": "number", "missing": "0%", "middle_90_percent": [5.3, 77], "typical": 38, "zero": "0%", "different_values": "about 80"}
+{"name": "veh_no", "kind": "number", "missing": "0%", "middle_90_percent": [150, 950], "typical": 550, "zero": "0%", "different_values": "about 880"}
+Patterns:
+- pu_ts comes before do_ts on every row.
+
+SECOND TABLE: Comet Rides (20,000 rows)
+{"name": "to_zone", "kind": "number", "missing": "0%", "middle_90_percent": [5, 78], "typical": 44, "zero": "0%", "different_values": "about 76"}
+{"name": "from_zone", "kind": "number", "missing": "0%", "middle_90_percent": [4, 75], "typical": 42, "zero": "0%", "different_values": "about 71"}
+{"name": "dropped_off_at", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "riders", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "71.1%", "2": "18.0%", "3": "6.9%", "4": "4.0%"}}
+{"name": "trip_minutes", "kind": "number", "missing": "0%", "middle_90_percent": [5, 48], "typical": 14, "zero": "0%", "different_values": "about 880"}
+{"name": "trip_distance", "kind": "number", "missing": "0%", "middle_90_percent": [17000, 170000], "typical": 93000, "zero": "0%", "different_values": "about 21,000"}
+{"name": "grand_total", "kind": "number", "missing": "0%", "middle_90_percent": [7.7, 47], "typical": 17, "zero": "0%", "different_values": "about 4,200"}
+{"name": "start_time", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "paid_with", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.1], "typical": 1, "zero": "0%", "common_values": {"1": "68.7%", "2": "26.6%", "3": "4.7%"}}
+{"name": "fare", "kind": "number", "missing": "0%", "middle_90_percent": [4.9, 29], "typical": 10, "zero": "0%", "different_values": "about 3,100"}
+{"name": "end_time", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-04"], "different_values": "about 20,000"}
+{"name": "tips", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.5], "typical": 0.93, "zero": "47.4%", "different_values": "about 1,200"}
+{"name": "tolls", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "91.8%", "common_values": {"0": "91.8%", "6.94": "8.2%"}}
+{"name": "rider_charge", "kind": "number", "missing": "0%", "middle_90_percent": [6.8, 40], "typical": 14, "zero": "0%", "different_values": "about 3,800"}
+{"name": "leg_length", "kind": "number", "missing": "0%", "middle_90_percent": [0.67, 7.8], "typical": 2.3, "zero": "0%", "different_values": "about 1,300"}
+Patterns:
+- tips is missing, zero or blank on 100% of rows where paid_with is 2, and on 28.4% of other rows.
+- start_time comes before dropped_off_at on every row.
+- dropped_off_at comes before end_time on every row.
+- start_time comes before end_time on every row.
+
+SECOND TABLE: Dovetail (20,000 rows)
+{"name": "f11", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.1], "typical": 1, "zero": "0%", "common_values": {"1": "67.5%", "2": "27.6%", "3": "4.9%"}}
+{"name": "f04", "kind": "number", "missing": "0%", "middle_90_percent": [3.9, 75], "typical": 41, "zero": "0%", "different_values": "about 75"}
+{"name": "f06", "kind": "number", "missing": "0%", "middle_90_percent": [4.9, 46], "typical": 13, "zero": "0%", "different_values": "about 820"}
+{"name": "f07", "kind": "number", "missing": "0%", "middle_90_percent": [6.7, 38], "typical": 14, "zero": "0%", "different_values": "about 3,800"}
+{"name": "f09", "kind": "number", "missing": "0%", "middle_90_percent": [7.5, 45], "typical": 16, "zero": "0%", "different_values": "about 4,300"}
+{"name": "f10", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "71.2%", "2": "18.1%", "3": "6.8%", "4": "3.9%"}}
+{"name": "f08", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.2], "typical": 0.88, "zero": "47.5%", "different_values": "about 1,100"}
+{"name": "f12", "kind": "text", "missing": "0%", "different_values": "about 880", "shapes": {"A9999": "100%"}}
+{"name": "f01", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "f05", "kind": "number", "missing": "0%", "middle_90_percent": [0.63, 7.2], "typical": 2.1, "zero": "0%", "different_values": "about 1,200"}
+{"name": "f02", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "f03", "kind": "number", "missing": "0%", "middle_90_percent": [5.9, 77], "typical": 41, "zero": "0%", "different_values": "about 77"}
+Patterns:
+- f08 is missing, zero or blank on 100% of rows where f11 is 2, and on 27.6% of other rows.
+- f01 comes before f02 on every row.
+
+SECOND TABLE: Evergreen (20,000 rows)
+{"name": "pickup_area", "kind": "number", "missing": "0%", "middle_90_percent": [6, 76], "typical": 41, "zero": "0%", "different_values": "about 80"}
+{"name": "trip_miles", "kind": "number", "missing": "0%", "middle_90_percent": [0.65, 7.6], "typical": 2.3, "zero": "0%", "different_values": "about 1,300"}
+{"name": "dropoff_area", "kind": "number", "missing": "0%", "middle_90_percent": [3, 78], "typical": 39, "zero": "0%", "different_values": "about 79"}
+{"name": "pickup_time", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "trip_minutes", "kind": "number", "missing": "0%", "middle_90_percent": [5, 48], "typical": 14, "zero": "0%", "different_values": "about 900"}
+{"name": "payment", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.4], "typical": 1, "zero": "0%", "common_values": {"1": "68.2%", "2": "26.8%", "3": "4.9%"}}
+{"name": "tip_amount", "kind": "number", "missing": "0%", "middle_90_percent": [0, 720], "typical": 190, "zero": "28.3%", "different_values": "about 1,200"}
+{"name": "toll_amount", "kind": "number", "missing": "0%", "middle_90_percent": [0, 690], "typical": 0, "zero": "91.9%", "common_values": {"0": "91.9%", "694": "8.1%"}}
+{"name": "passenger_count", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "71.0%", "2": "17.7%", "3": "7.1%", "4": "4.2%"}}
+{"name": "total_amount", "kind": "number", "missing": "0%", "middle_90_percent": [760, 4600], "typical": 1700, "zero": "0%", "different_values": "about 4,400"}
+{"name": "fare_amount", "kind": "number", "missing": "0%", "middle_90_percent": [680, 4000], "typical": 1400, "zero": "0%", "different_values": "about 3,900"}
+{"name": "dropoff_time", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+Patterns:
+- pickup_time comes before dropoff_time on every row.
+
+SECOND TABLE: Foxglove (20,000 rows)
+{"name": "zona_destino", "kind": "number", "missing": "0%", "middle_90_percent": [3, 73], "typical": 46, "zero": "0%", "different_values": "about 77"}
+{"name": "kilometros", "kind": "number", "missing": "0%", "middle_90_percent": [1.2, 14], "typical": 4.2, "zero": "0%", "different_values": "about 1,500"}
+{"name": "tarifa", "kind": "number", "missing": "0%", "middle_90_percent": [7.1, 45], "typical": 15, "zero": "0%", "different_values": "about 4,200"}
+{"name": "peajes", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "92.2%", "common_values": {"0": "92.2%", "6.94": "7.8%"}}
+{"name": "conductor", "kind": "text", "missing": "0%", "different_values": "about 880", "shapes": {"A9999": "100%"}}
+{"name": "minutos", "kind": "number", "missing": "0%", "middle_90_percent": [5.4, 54], "typical": 15, "zero": "0%", "different_values": "about 990"}
+{"name": "forma_pago", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2], "typical": 1, "zero": "0%", "common_values": {"1": "68.2%", "2": "27.1%", "3": "4.7%"}}
+{"name": "zona_origen", "kind": "number", "missing": "0%", "middle_90_percent": [3.2, 76], "typical": 46, "zero": "0%", "different_values": "about 77"}
+{"name": "propina", "kind": "number", "missing": "0%", "middle_90_percent": [0, 8.1], "typical": 2.1, "zero": "27.7%", "different_values": "about 1,300"}
+{"name": "inicio", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "importe_total", "kind": "number", "missing": "0%", "middle_90_percent": [8.1, 53], "typical": 18, "zero": "0%", "different_values": "about 4,600"}
+{"name": "fin", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "pasajeros", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "71.2%", "2": "17.8%", "3": "6.9%", "4": "4.1%"}}
+Patterns:
+- inicio comes before fin on every row.
+
+SECOND TABLE: Granite (20,000 rows)
+{"name": "total_before_tip", "kind": "number", "missing": "0%", "middle_90_percent": [7.2, 44], "typical": 16, "zero": "0%", "different_values": "about 4,400"}
+{"name": "finished", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "meter_fare", "kind": "number", "missing": "0%", "middle_90_percent": [7.1, 44], "typical": 15, "zero": "0%", "different_values": "about 4,300"}
+{"name": "rider_count", "kind": "number", "missing": "0%", "middle_90_percent": [1, 1], "typical": 1, "zero": "0%", "common_values": {"1": "100%"}}
+{"name": "wait_minutes", "kind": "number", "missing": "0%", "middle_90_percent": [0.2, 14], "typical": 3.2, "zero": "1.1%", "different_values": "about 290"}
+{"name": "destination", "kind": "number", "missing": "0%", "middle_90_percent": [3.6, 73], "typical": 36, "zero": "0%", "different_values": "about 79"}
+{"name": "tender", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.6], "typical": 1, "zero": "0%", "common_values": {"1": "67.9%", "2": "27.0%", "3": "5.1%"}}
+{"name": "began", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "road_tolls", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "92.2%", "common_values": {"0": "92.2%", "6.94": "7.8%"}}
+{"name": "gratuity", "kind": "number", "missing": "0%", "middle_90_percent": [0, 8], "typical": 2, "zero": "28.2%", "different_values": "about 1,400"}
+{"name": "origin", "kind": "number", "missing": "0%", "middle_90_percent": [6.1, 78], "typical": 51, "zero": "0%", "different_values": "about 79"}
+{"name": "mileage", "kind": "number", "missing": "0%", "middle_90_percent": [0.72, 8.5], "typical": 2.5, "zero": "0%", "different_values": "about 1,400"}
+Patterns:
+- began comes before finished on every row.
+
+SECOND TABLE: Harbor (20,000 rows)
+{"name": "minutes", "kind": "number", "missing": "0%", "middle_90_percent": [5.2, 49], "typical": 14, "zero": "0%", "different_values": "about 900"}
+{"name": "miles", "kind": "number", "missing": "0%", "middle_90_percent": [0.69, 7.9], "typical": 2.3, "zero": "0%", "different_values": "about 1,300"}
+{"name": "service_fee", "kind": "number", "missing": "0%", "middle_90_percent": [0.83, 5], "typical": 1.7, "zero": "0%", "different_values": "about 880"}
+{"name": "arrive", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "depart_zone", "kind": "number", "missing": "0%", "middle_90_percent": [3.1, 75], "typical": 42, "zero": "0%", "different_values": "about 79"}
+{"name": "toll_charge", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "94.0%", "common_values": {"0": "94.0%", "6.94": "6.0%"}}
+{"name": "depart", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "fare", "kind": "number", "missing": "0%", "middle_90_percent": [6.9, 41], "typical": 14, "zero": "0%", "different_values": "about 4,000"}
+{"name": "passengers", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "71.1%", "2": "18.1%", "3": "6.9%", "4": "3.8%"}}
+{"name": "method", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.7], "typical": 1, "zero": "0%", "common_values": {"1": "67.5%", "2": "27.3%", "3": "5.2%"}}
+{"name": "amount_due", "kind": "number", "missing": "0%", "middle_90_percent": [7.8, 47], "typical": 17, "zero": "0%", "different_values": "about 4,100"}
+{"name": "branch", "kind": "text", "missing": "0%", "common_values": {"A": "45.0%", "B": "29.7%", "C": "25.3%"}}
+{"name": "arrive_zone", "kind": "number", "missing": "0%", "middle_90_percent": [1, 78], "typical": 36, "zero": "0%", "different_values": "about 78"}
+Patterns:
+- depart comes before arrive on every row.
+
+SECOND TABLE: Ivory (20,000 rows)
+{"name": "meter_on", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "rating", "kind": "number", "missing": "0%", "middle_90_percent": [3, 5], "typical": 5, "zero": "0%", "common_values": {"5": "70.2%", "4": "19.8%", "3": "5.9%", "1": "2.1%", "2": "2.0%"}}
+{"name": "to_zone", "kind": "number", "missing": "0%", "middle_90_percent": [3, 75], "typical": 36, "zero": "0%", "different_values": "about 78"}
+{"name": "tolls", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "91.9%", "common_values": {"0": "91.9%", "6.94": "8.1%"}}
+{"name": "trip_miles", "kind": "number", "missing": "0%", "middle_90_percent": [0.9, 11], "typical": 3.1, "zero": "0%", "different_values": "about 1,700"}
+{"name": "price", "kind": "number", "missing": "0%", "middle_90_percent": [7.8, 54], "typical": 18, "zero": "0%", "different_values": "about 4,900"}
+{"name": "start", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "charged", "kind": "number", "missing": "0%", "middle_90_percent": [8.8, 62], "typical": 21, "zero": "0%", "different_values": "about 5,200"}
+{"name": "pay_type", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.8], "typical": 1, "zero": "0%", "common_values": {"1": "68.1%", "2": "26.7%", "3": "5.2%"}}
+{"name": "stop", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "trip_minutes", "kind": "number", "missing": "0%", "middle_90_percent": [6.1, 65], "typical": 18, "zero": "0%", "different_values": "about 1,100"}
+{"name": "tip", "kind": "number", "missing": "0%", "middle_90_percent": [0, 9.6], "typical": 2.3, "zero": "27.7%", "different_values": "about 1,500"}
+{"name": "from_zone", "kind": "number", "missing": "0%", "middle_90_percent": [2.3, 77], "typical": 40, "zero": "0%", "different_values": "about 78"}
+Patterns:
+- start comes before meter_on on every row.
+- meter_on comes before stop on every row.
+- start comes before stop on every row.
+
+SECOND TABLE: Juniper (20,000 rows)
+{"name": "TRP_DST_QTY", "kind": "number", "missing": "0%", "middle_90_percent": [0.59, 7], "typical": 2, "zero": "0%", "different_values": "about 1,200"}
+{"name": "TRP_DUR_QTY", "kind": "number", "missing": "0%", "middle_90_percent": [280, 2600], "typical": 750, "zero": "0%", "different_values": "about 790"}
+{"name": "TL_AMT", "kind": "number", "missing": "0%", "middle_90_percent": [0, 6.9], "typical": 0, "zero": "91.6%", "common_values": {"0": "91.6%", "6.94": "8.4%"}}
+{"name": "TRP_BEG_DTM", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 19,000"}
+{"name": "ORG_ZN", "kind": "number", "missing": "0%", "middle_90_percent": [7.9, 77], "typical": 46, "zero": "0%", "different_values": "about 79"}
+{"name": "FR_AMT", "kind": "number", "missing": "0%", "middle_90_percent": [6.5, 37], "typical": 13, "zero": "0%", "different_values": "about 3,500"}
+{"name": "TNDR_TYP_CD", "kind": "number", "missing": "0%", "middle_90_percent": [1, 2.2], "typical": 1, "zero": "0%", "common_values": {"1": "67.5%", "2": "27.7%", "3": "4.8%"}}
+{"name": "PSGR_CNT", "kind": "number", "missing": "0%", "middle_90_percent": [1, 3], "typical": 1, "zero": "0%", "common_values": {"1": "70.9%", "2": "18.1%", "3": "7.2%", "4": "3.8%"}}
+{"name": "DST_ZN", "kind": "number", "missing": "0%", "middle_90_percent": [7, 77], "typical": 44, "zero": "0%", "different_values": "about 79"}
+{"name": "TRP_END_DTM", "kind": "time", "missing": "0%", "middle_90_percent": ["2024-03", "2024-03"], "different_values": "about 20,000"}
+{"name": "GRT_AMT", "kind": "number", "missing": "0%", "middle_90_percent": [0, 5.7], "typical": 0.81, "zero": "48.1%", "different_values": "about 1,000"}
+{"name": "CHG_AMT", "kind": "number", "missing": "0%", "middle_90_percent": [7.3, 43], "typical": 16, "zero": "0%", "different_values": "about 4,000"}
+{"name": "DRV_PAY_AMT", "kind": "number", "missing": "0%", "middle_90_percent": [4.6, 27], "typical": 9.4, "zero": "0%", "different_values": "about 2,900"}
+Patterns:
+- GRT_AMT is missing, zero or blank on 100% of rows where TNDR_TYP_CD is 2, and on 28.2% of other rows.
+- TRP_BEG_DTM comes before TRP_END_DTM on every row.
+
+Reply with only this JSON, with one list per company: {"Amber Cabs": [ ... ], "Blue Line": [ ... ], ...}

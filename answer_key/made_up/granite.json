@@ -1,0 +1,68 @@
+{
+ "company": "Granite",
+ "fields": {
+  "ride_start": {
+   "partner": "began",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "finished",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "origin",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "destination",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "mileage",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": null,
+   "verdict": "none",
+   "why": "This company doesn't record it."
+  },
+  "fare": {
+   "partner": "meter_fare",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "gratuity",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tolls": {
+   "partner": "road_tolls",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "total_paid": {
+   "partner": "total_before_tip",
+   "verdict": "careful",
+   "why": "Leaves out the tip."
+  },
+  "passengers": {
+   "partner": "rider_count",
+   "verdict": "careful",
+   "why": "Always 1. Nobody fills it in."
+  },
+  "payment_method": {
+   "partner": "tender",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "wait_minutes": "How long the driver waited before the ride."
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "company": "Evergreen",
+ "fields": {
+  "ride_start": {
+   "partner": "pickup_time",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "dropoff_time",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "pickup_area",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "dropoff_area",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "trip_miles",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": "trip_minutes",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "fare": {
+   "partner": "fare_amount",
+   "verdict": "careful",
+   "why": "Cents, not dollars."
+  },
+  "tip": {
+   "partner": "tip_amount",
+   "verdict": "careful",
+   "why": "Cents, not dollars."
+  },
+  "tolls": {
+   "partner": "toll_amount",
+   "verdict": "careful",
+   "why": "Cents, not dollars."
+  },
+  "total_paid": {
+   "partner": "total_amount",
+   "verdict": "careful",
+   "why": "Cents, not dollars."
+  },
+  "passengers": {
+   "partner": "passenger_count",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "payment_method": {
+   "partner": "payment",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {}
+}

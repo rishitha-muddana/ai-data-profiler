@@ -14,6 +14,6 @@ rows = duckdb.execute(
        FROM read_parquet(?) GROUP BY 1 ORDER BY 2 DESC""", [taxi]
 ).fetchall()
 out = [{"paid": PAID[p], "trips": n, "zero_tips": z, "average_tip": round(a, 4)} for p, n, z, a in rows]
-Path("results/tips.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+Path("results/nyc/tips.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 for r in out:
     print(f"{r['paid']:<14}{r['trips']:>10,} trips   zero tip on {r['zero_tips'] / r['trips']:.2%}   average ${r['average_tip']:.2f}")

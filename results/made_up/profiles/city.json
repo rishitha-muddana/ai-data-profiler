@@ -1,0 +1,315 @@
+{
+ "table": "City ride log",
+ "file": "city.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "ride_start",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 18905,
+   "min": "2024-03-01 00:01:36",
+   "max": "2024-03-31 23:59:35",
+   "quantiles": [
+    1709276431.4291,
+    1709388397.2489,
+    1709921085.6602,
+    1710605814.9043,
+    1711276815.8089,
+    1711803246.3659,
+    1711904107.105
+   ]
+  },
+  {
+   "name": "ride_end",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19779,
+   "min": "2024-03-01 00:13:51",
+   "max": "2024-04-01 00:46:34",
+   "quantiles": [
+    1709277583.5787,
+    1709389423.7399,
+    1709922572.7485,
+    1710606936.3454,
+    1711278092.0066,
+    1711804396.5532,
+    1711905362.3371
+   ]
+  },
+  {
+   "name": "pickup_zone",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 78,
+   "min": 2.0,
+   "max": 80.0,
+   "average": 41.0543,
+   "total": 821087.0,
+   "quantiles": [
+    2.0,
+    3.0,
+    26.0,
+    40.0,
+    55.9896,
+    75.0,
+    77.9854
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "dropoff_zone",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 77,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 41.4528,
+   "total": 829057.0,
+   "quantiles": [
+    1.0,
+    2.9909,
+    22.6334,
+    45.2109,
+    60.0,
+    76.6409,
+    79.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "miles",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1333,
+   "min": 0.2,
+   "max": 43.95,
+   "average": 3.0156,
+   "total": 60311.93,
+   "quantiles": [
+    0.3988,
+    0.6751,
+    1.3798,
+    2.2855,
+    3.7754,
+    7.8252,
+    13.0263
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "minutes",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 915,
+   "min": 2.6,
+   "max": 170.0,
+   "average": 18.7066,
+   "total": 374132.8,
+   "quantiles": [
+    3.8033,
+    5.1013,
+    8.8145,
+    13.9198,
+    22.6321,
+    48.0389,
+    84.6353
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "fare",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3941,
+   "min": 4.59,
+   "max": 171.67,
+   "average": 17.7508,
+   "total": 355015.52,
+   "quantiles": [
+    5.6282,
+    6.8267,
+    10.019,
+    14.2303,
+    21.1791,
+    40.2449,
+    66.2808
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "tip",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1265,
+   "min": 0.0,
+   "max": 42.4,
+   "average": 2.4347,
+   "total": 48694.42,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    1.8901,
+    3.3943,
+    7.3165,
+    12.978
+   ],
+   "zeros": 5605,
+   "negatives": 0
+  },
+  {
+   "name": "tolls",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2,
+   "min": 0.0,
+   "max": 6.94,
+   "average": 0.5528,
+   "total": 11055.42,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.94,
+    6.94
+   ],
+   "zeros": 18407,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 18407
+    },
+    {
+     "value": 6.94,
+     "rows": 1593
+    }
+   ]
+  },
+  {
+   "name": "total_paid",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4299,
+   "min": 4.59,
+   "max": 205.06,
+   "average": 20.7383,
+   "total": 414765.36,
+   "quantiles": [
+    6.2915,
+    7.7564,
+    11.7442,
+    16.8395,
+    24.9012,
+    46.7452,
+    76.8583
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "passengers",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4,
+   "min": 1.0,
+   "max": 4.0,
+   "average": 1.4397,
+   "total": 28794.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 14154
+    },
+    {
+     "value": 2,
+     "rows": 3667
+    },
+    {
+     "value": 3,
+     "rows": 1410
+    },
+    {
+     "value": 4,
+     "rows": 769
+    }
+   ]
+  },
+  {
+   "name": "payment_method",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3711,
+   "total": 27421.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.3219,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13555
+    },
+    {
+     "value": 2,
+     "rows": 5469
+    },
+    {
+     "value": 3,
+     "rows": 976
+    }
+   ]
+  }
+ ],
+ "conditions": [],
+ "order": [
+  {
+   "first": "ride_start",
+   "second": "ride_end",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": []
+}

@@ -49,6 +49,22 @@ def question(left: dict, right: dict, use_profile: bool) -> str:
     )
 
 
+def question_for_many(left: dict, rights: list[dict], use_profile: bool) -> str:
+    """The same question about several second tables at once. Each one is separate."""
+    given = (
+        "You get each field's name and a summary of its values. You don't get any rows."
+        if use_profile else "You get each field's name and nothing else."
+    )
+    tables = "\n\n".join(f"SECOND TABLE: {describe(r, use_profile)}" for r in rights)
+    names = ", ".join(f'"{r["table"]}": [ ... ]' for r in rights[:2])
+    return (
+        f"{INSTRUCTIONS}\n{given}\n\nThere are {len(rights)} second tables from {len(rights)} different companies. "
+        f"Match the first table to each one separately. What's true of one company may not be true of the next.\n\n"
+        f"FIRST TABLE: {describe(left, use_profile)}\n\n{tables}\n\n"
+        f"Reply with only this JSON, with one list per company: {{{names}, ...}}\n"
+    )
+
+
 def read_answer(text: str, left: dict, right: dict) -> list[dict]:
     """Turn a model's reply into matches, and refuse anything that breaks the rules."""
     found = re.search(r"\{.*\}", text, re.S)

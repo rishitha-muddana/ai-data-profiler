@@ -1,0 +1,315 @@
+{
+ "table": "Evergreen",
+ "file": "evergreen.parquet",
+ "rows": 20000,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "pickup_area",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 80,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 42.372,
+   "total": 847440.0,
+   "quantiles": [
+    1.0,
+    6.0,
+    22.9551,
+    41.153,
+    67.1743,
+    76.0,
+    78.9382
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "trip_miles",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1281,
+   "min": 0.2,
+   "max": 44.82,
+   "average": 2.9612,
+   "total": 59224.94,
+   "quantiles": [
+    0.3931,
+    0.6522,
+    1.3465,
+    2.2553,
+    3.7025,
+    7.6292,
+    12.917
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "dropoff_area",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 79,
+   "min": 1.0,
+   "max": 80.0,
+   "average": 42.0857,
+   "total": 841713.0,
+   "quantiles": [
+    1.0,
+    3.0,
+    20.0,
+    39.3402,
+    65.0883,
+    78.0,
+    79.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "pickup_time",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 19618,
+   "min": "2024-03-01 00:01:40",
+   "max": "2024-03-31 23:58:15",
+   "quantiles": [
+    1709280986.2932,
+    1709387289.9287,
+    1709925064.7865,
+    1710583796.2288,
+    1711261072.3471,
+    1711792881.8554,
+    1711902519.2091
+   ]
+  },
+  {
+   "name": "trip_minutes",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 903,
+   "min": 2.6,
+   "max": 170.0,
+   "average": 18.4449,
+   "total": 368898.0,
+   "quantiles": [
+    3.6956,
+    5.0029,
+    8.672,
+    13.7308,
+    22.5102,
+    47.8181,
+    81.7164
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "payment",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 3.0,
+   "average": 1.3669,
+   "total": 27338.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.3832,
+    3.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 13647
+    },
+    {
+     "value": 2,
+     "rows": 5368
+    },
+    {
+     "value": 3,
+     "rows": 985
+    }
+   ]
+  },
+  {
+   "name": "tip_amount",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1235,
+   "min": 0.0,
+   "max": 3689.0,
+   "average": 237.4282,
+   "total": 4748564.0,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    186.4883,
+    332.1421,
+    723.7109,
+    1236.4187
+   ],
+   "zeros": 5663,
+   "negatives": 0
+  },
+  {
+   "name": "toll_amount",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2,
+   "min": 0.0,
+   "max": 694.0,
+   "average": 56.2834,
+   "total": 1125668.0,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    694.0,
+    694.0
+   ],
+   "zeros": 18378,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0,
+     "rows": 18378
+    },
+    {
+     "value": 694,
+     "rows": 1622
+    }
+   ]
+  },
+  {
+   "name": "passenger_count",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4,
+   "min": 1.0,
+   "max": 4.0,
+   "average": 1.4446,
+   "total": 28891.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 14200
+    },
+    {
+     "value": 2,
+     "rows": 3544
+    },
+    {
+     "value": 3,
+     "rows": 1421
+    },
+    {
+     "value": 4,
+     "rows": 835
+    }
+   ]
+  },
+  {
+   "name": "total_amount",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4396,
+   "min": 459.0,
+   "max": 19504.0,
+   "average": 2045.6046,
+   "total": 40912092.0,
+   "quantiles": [
+    612.5406,
+    762.5541,
+    1157.1413,
+    1667.5183,
+    2452.9342,
+    4617.9579,
+    7501.6097
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "fare_amount",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3933,
+   "min": 459.0,
+   "max": 17362.0,
+   "average": 1751.893,
+   "total": 35037860.0,
+   "quantiles": [
+    557.2806,
+    676.5724,
+    990.3551,
+    1411.3843,
+    2088.5283,
+    3980.8347,
+    6475.3678
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "dropoff_time",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 20325,
+   "min": "2024-03-01 00:11:58",
+   "max": "2024-04-01 00:18:39",
+   "quantiles": [
+    1709281719.7172,
+    1709388269.2912,
+    1709926073.7347,
+    1710584880.8082,
+    1711262292.0328,
+    1711793693.82,
+    1711903705.7421
+   ]
+  }
+ ],
+ "conditions": [],
+ "order": [
+  {
+   "first": "pickup_time",
+   "second": "dropoff_time",
+   "rows_out_of_order": 0
+  }
+ ],
+ "findings": []
+}

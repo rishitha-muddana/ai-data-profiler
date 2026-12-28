@@ -1,0 +1,69 @@
+{
+ "company": "Ivory",
+ "fields": {
+  "ride_start": {
+   "partner": "meter_on",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "ride_end": {
+   "partner": "stop",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "pickup_zone": {
+   "partner": "from_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "dropoff_zone": {
+   "partner": "to_zone",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "miles": {
+   "partner": "trip_miles",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "minutes": {
+   "partner": "trip_minutes",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "fare": {
+   "partner": "price",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tip": {
+   "partner": "tip",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "tolls": {
+   "partner": "tolls",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "total_paid": {
+   "partner": "charged",
+   "verdict": "same",
+   "why": "Means the same thing."
+  },
+  "passengers": {
+   "partner": null,
+   "verdict": "none",
+   "why": "This company doesn't record it."
+  },
+  "payment_method": {
+   "partner": "pay_type",
+   "verdict": "same",
+   "why": "Means the same thing."
+  }
+ },
+ "lookalikes": {
+  "rating": "Stars out of 5 from the passenger.",
+  "start": "When the ride was booked, up to 90 minutes before it began."
+ }
+}
