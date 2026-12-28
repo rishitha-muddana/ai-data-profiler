@@ -1,0 +1,32 @@
+[
+ {
+  "paid": "Card",
+  "trips": 934475,
+  "zero_tips": 44287,
+  "average_tip": 2.6384
+ },
+ {
+  "paid": "Cash",
+  "trips": 322891,
+  "zero_tips": 322858,
+  "average_tip": 0.0004
+ },
+ {
+  "paid": "Not recorded",
+  "trips": 98352,
+  "zero_tips": 40400,
+  "average_tip": 1.6448
+ },
+ {
+  "paid": "No charge",
+  "trips": 8384,
+  "zero_tips": 8329,
+  "average_tip": -0.0316
+ },
+ {
+  "paid": "Dispute",
+  "trips": 5667,
+  "zero_tips": 5608,
+  "average_tip": 0.0323
+ }
+]
