@@ -1,12 +1,13 @@
-// Everything on the page comes from these files. Nothing is typed in by hand.
-import keyFile from '../../answer_key/nyc_trips.json'
-import matchFile from '../../results/nyc/matches.json'
-import scoreFile from '../../results/nyc/scores.json'
+// Everything on the page comes from the project's saved results. No result is typed in by hand.
+import matchFile from '../../results/matches.json'
 import tipFile from '../../results/nyc/tips.json'
 import appFile from '../../results/nyc/uber_lyft_via.json'
 import taxiFile from '../../results/nyc/yellow_taxi.json'
+import scaleFile from '../../results/scale.json'
+import scoreFile from '../../results/scores.json'
 
-export type Way = 'names' | 'profile'
+export type Way = 'rules_names' | 'rules_profile' | 'ai_names' | 'ai_profile'
+export type Mark = 'right' | 'missed' | 'wrong match' | 'false match'
 
 export type Column = {
   name: string
@@ -24,9 +25,7 @@ export type Column = {
 export type Profile = {
   table: string
   rows: number
-  duplicate_rows: number
   columns: Column[]
-  findings: { column: string | null; rule: string; text: string; rows?: number }[]
   order: { first: string; second: string; rows_out_of_order: number }[]
 }
 
@@ -34,39 +33,47 @@ export type Match = {
   field: string
   partner: string | null
   score: number
-  closest?: string
-  taken?: boolean
+  meaning: string | null
+  reason: string | null
   warning: string | null
-}
-
-export type Mark = 'right' | 'missed' | 'wrong match' | 'false match'
-
-export type Score = {
-  fields: number
-  right: number
-  partners_in_key: number
-  partners_found: number
-  missed: number
-  false_match: number
-  wrong_match: number
-  traps_in_key: number
-  traps_warned: number
-  false_warnings: string[]
-  marks: Record<string, Mark>
 }
 
 export type Truth = { partner: string | null; verdict: 'same' | 'careful' | 'none'; why: string }
 
+export type Pair = {
+  left: string
+  right: string
+  truth: Record<string, Truth>
+  ways: Record<Way, { right: number; marks: Record<string, Mark>; matches: Match[] }>
+}
+
+export type Total = {
+  fields: number
+  right: number
+  partners_in_key: number
+  partners_found: number
+  wrong_match: number
+  false_match: number
+  traps_in_key: number
+  traps_warned: number
+  false_warnings: number
+}
+
 export const taxi = taxiFile as unknown as Profile
 export const app = appFile as unknown as Profile
-export const matches = matchFile as unknown as Record<Way, Match[]>
-export const scores = scoreFile as unknown as Record<Way, Score> & {
-  threshold: number
-  improved_later: Record<Way, Score>
-}
-export const key = keyFile.fields as Record<string, Truth>
+export const pairs = matchFile as unknown as Record<string, Pair>
 export const tips = tipFile
+export const scale = scaleFile
 
+type Run = 'rules_names' | 'rules_profile' | 'ai_names_1' | 'ai_names_2' | 'ai_profile_1' | 'ai_profile_2'
+export const madeUp = scoreFile.made_up as unknown as Record<Run, { total: Total }>
+export const nyc = scoreFile.nyc as unknown as Record<string, { right: number; fields: number }>
+
+const files = import.meta.glob<Profile>('../../results/made_up/profiles/*.json', { eager: true, import: 'default' })
+const tables: Record<string, Profile> = Object.fromEntries(
+  [taxi, app, ...Object.values(files)].map((p) => [p.table, p]),
+)
+export const table = (name: string) => tables[name]
 export const column = (p: Profile, name: string) => p.columns.find((c) => c.name === name)!
 
 export const count = (n: number) => n.toLocaleString('en-US')
