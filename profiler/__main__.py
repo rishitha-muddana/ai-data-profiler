@@ -105,13 +105,13 @@ def main():
     print(f"\nFields right at other thresholds (used: {THRESHOLD})")
     for s in sweep:
         print(f"  {s['threshold']:.2f}  names {s['names']:>2}   profile {s['profile']:>2}")
-    later = {way: score(match(left, right, way == "profile", plurals=True), key) for way in found}
-    print("\nSpotted afterwards: treating \"tip\" and \"tips\" as the same word")
+    later = {way: score(match(left, right, way == "profile", improved=True), key) for way in found}
+    print("\nImproved after seeing that score: knows plurals, checks for different units")
     for way, s in later.items():
         print(f"  {way:<8} right {s['right']} of {s['fields']}, partners {s['partners_found']} of {s['partners_in_key']}, "
               f"traps warned {s['traps_warned']} of {s['traps_in_key']}, false matches {s['false_match']}, false warnings {len(s['false_warnings'])}")
     if args.save:
-        write(args.save, {"threshold": THRESHOLD, **scores, "sweep": sweep, "with_plurals_added_later": later})
+        write(args.save, {"threshold": THRESHOLD, **scores, "sweep": sweep, "improved_later": later})
 
 
 if __name__ == "__main__":
