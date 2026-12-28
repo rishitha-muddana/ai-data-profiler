@@ -1,0 +1,10 @@
+data/raw
+node_modules
+dist
+__pycache__
+.pytest_cache
+*.egg-info
+.venv
+.env
+.DS_Store
+*.tsbuildinfo

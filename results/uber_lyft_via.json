@@ -1,0 +1,722 @@
+{
+ "table": "Uber, Lyft and Via",
+ "file": "fhvhv_tripdata_2021-01.parquet",
+ "rows": 11908468,
+ "duplicate_rows": 26,
+ "columns": [
+  {
+   "name": "hvfhs_license_num",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 3,
+   "blank": 0,
+   "shortest": 6,
+   "longest": 6,
+   "values": [
+    {
+     "value": "HV0003",
+     "rows": 8704128
+    },
+    {
+     "value": "HV0005",
+     "rows": 3094325
+    },
+    {
+     "value": "HV0004",
+     "rows": 110015
+    }
+   ],
+   "shapes": [
+    {
+     "shape": "AA9999",
+     "rows": 11908468
+    }
+   ]
+  },
+  {
+   "name": "dispatching_base_num",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 31,
+   "blank": 0,
+   "shortest": 6,
+   "longest": 6,
+   "shapes": [
+    {
+     "shape": "A99999",
+     "rows": 11908468
+    }
+   ]
+  },
+  {
+   "name": "originating_base_num",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 3206079,
+   "distinct": 38,
+   "blank": 0,
+   "shortest": 6,
+   "longest": 6,
+   "shapes": [
+    {
+     "shape": "A99999",
+     "rows": 8702389
+    }
+   ]
+  },
+  {
+   "name": "request_datetime",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 4,
+   "distinct": 2627750,
+   "min": "2020-12-31 23:35:24",
+   "max": "2021-02-01 00:10:00",
+   "quantiles": [
+    1609472658.8207,
+    1609605234.2323,
+    1610192492.2714,
+    1610852968.8066,
+    1611515646.7979,
+    1612024040.6481,
+    1612114225.8678
+   ]
+  },
+  {
+   "name": "on_scene_datetime",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 3200015,
+   "distinct": 2450379,
+   "min": "2020-12-31 23:49:22",
+   "max": "2021-01-31 23:59:44",
+   "quantiles": [
+    1609473007.6744,
+    1609607967.1672,
+    1610196692.5719,
+    1610849501.7964,
+    1611518369.143,
+    1612023559.2214,
+    1612113882.487
+   ]
+  },
+  {
+   "name": "pickup_datetime",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 2636784,
+   "min": "2021-01-01 00:00:00",
+   "max": "2021-01-31 23:59:59",
+   "quantiles": [
+    1609472802.0459,
+    1609605476.8991,
+    1610192382.9976,
+    1610854047.8052,
+    1611516151.3779,
+    1612024290.6964,
+    1612114516.8796
+   ]
+  },
+  {
+   "name": "dropoff_datetime",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 2588709,
+   "min": "2021-01-01 00:02:42",
+   "max": "2021-02-01 03:23:22",
+   "quantiles": [
+    1609473627.6948,
+    1609606511.6811,
+    1610194857.0365,
+    1610856415.3866,
+    1611519384.3806,
+    1612025356.6358,
+    1612115472.3566
+   ]
+  },
+  {
+   "name": "PULocationID",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 262,
+   "min": 1.0,
+   "max": 265.0,
+   "average": 134.8616,
+   "total": 1605994464.0,
+   "quantiles": [
+    6.9999,
+    18.975,
+    69.5991,
+    135.4135,
+    207.8258,
+    250.101,
+    261.3923
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "DOLocationID",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 261,
+   "min": 1.0,
+   "max": 265.0,
+   "average": 138.6194,
+   "total": 1650745032.0,
+   "quantiles": [
+    6.8569,
+    18.9423,
+    71.0761,
+    139.1759,
+    213.9534,
+    258.3961,
+    265.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "trip_miles",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 44374,
+   "min": 0.0,
+   "max": 738.95,
+   "average": 4.5123,
+   "total": 53734492.218,
+   "quantiles": [
+    0.4817,
+    0.7759,
+    1.5627,
+    2.8445,
+    5.5732,
+    13.9665,
+    22.4968
+   ],
+   "zeros": 2456,
+   "negatives": 0
+  },
+  {
+   "name": "trip_time",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 8291,
+   "min": 0.0,
+   "max": 59143.0,
+   "average": 954.2893,
+   "total": 11364123184.0,
+   "quantiles": [
+    182.7931,
+    283.4763,
+    523.8285,
+    804.3576,
+    1216.3098,
+    2129.6584,
+    3049.1751
+   ],
+   "zeros": 81,
+   "negatives": 0
+  },
+  {
+   "name": "base_passenger_fare",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 22099,
+   "min": -246.9,
+   "max": 1532.67,
+   "average": 17.1929,
+   "total": 204741577.3497,
+   "quantiles": [
+    5.7479,
+    6.6902,
+    8.7372,
+    13.2996,
+    21.2014,
+    39.9809,
+    63.771
+   ],
+   "zeros": 5628,
+   "negatives": 10319
+  },
+  {
+   "name": "tolls",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 4163,
+   "min": 0.0,
+   "max": 113.97,
+   "average": 0.7091,
+   "total": 8443715.0401,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.12,
+    20.0017
+   ],
+   "zeros": 10683516,
+   "negatives": 0
+  },
+  {
+   "name": "bcf",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 1346,
+   "min": 0.0,
+   "max": 47.85,
+   "average": 0.5285,
+   "total": 6293771.0201,
+   "quantiles": [
+    0.0,
+    0.19,
+    0.26,
+    0.3935,
+    0.643,
+    1.3153,
+    2.1995
+   ],
+   "zeros": 242167,
+   "negatives": 0
+  },
+  {
+   "name": "sales_tax",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2564,
+   "min": 0.0,
+   "max": 140.3,
+   "average": 1.4822,
+   "total": 17650655.3999,
+   "quantiles": [
+    0.0,
+    0.56,
+    0.7539,
+    1.1433,
+    1.8502,
+    3.5833,
+    5.4157
+   ],
+   "zeros": 312046,
+   "negatives": 0
+  },
+  {
+   "name": "congestion_surcharge",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 0.0,
+   "max": 5.5,
+   "average": 0.867,
+   "total": 10324410.25,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.75,
+    2.75,
+    2.75
+   ],
+   "zeros": 8159648,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 8159648
+    },
+    {
+     "value": 2.75,
+     "rows": 3743309
+    },
+    {
+     "value": 5.5,
+     "rows": 5511
+    }
+   ]
+  },
+  {
+   "name": "airport_fee",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 11902548,
+   "distinct": 1,
+   "min": 0.0,
+   "max": 0.0,
+   "average": 0.0,
+   "total": 0.0,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zeros": 5920,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 5920
+    }
+   ]
+  },
+  {
+   "name": "tips",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3933,
+   "min": 0.0,
+   "max": 200.0,
+   "average": 0.4998,
+   "total": 5951355.54,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.8029,
+    8.1017
+   ],
+   "zeros": 10420882,
+   "negatives": 0
+  },
+  {
+   "name": "driver_pay",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 16915,
+   "min": -11.65,
+   "max": 1041.77,
+   "average": 13.9224,
+   "total": 165794425.2107,
+   "quantiles": [
+    5.387,
+    5.4,
+    6.6826,
+    10.6315,
+    17.2764,
+    34.2321,
+    52.8917
+   ],
+   "zeros": 91961,
+   "negatives": 2
+  },
+  {
+   "name": "shared_request_flag",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 2,
+   "blank": 0,
+   "shortest": 1,
+   "longest": 1,
+   "values": [
+    {
+     "value": "N",
+     "rows": 11902438
+    },
+    {
+     "value": "Y",
+     "rows": 6030
+    }
+   ],
+   "shapes": [
+    {
+     "shape": "A",
+     "rows": 11908468
+    }
+   ]
+  },
+  {
+   "name": "shared_match_flag",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 2,
+   "blank": 0,
+   "shortest": 1,
+   "longest": 1,
+   "values": [
+    {
+     "value": "N",
+     "rows": 11907264
+    },
+    {
+     "value": "Y",
+     "rows": 1204
+    }
+   ],
+   "shapes": [
+    {
+     "shape": "A",
+     "rows": 11908468
+    }
+   ]
+  },
+  {
+   "name": "access_a_ride_flag",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 2,
+   "blank": 8704128,
+   "shortest": 1,
+   "longest": 1,
+   "values": [
+    {
+     "value": " ",
+     "rows": 8704128
+    },
+    {
+     "value": "N",
+     "rows": 3204340
+    }
+   ],
+   "shapes": [
+    {
+     "shape": " ",
+     "rows": 8704128
+    },
+    {
+     "shape": "A",
+     "rows": 3204340
+    }
+   ]
+  },
+  {
+   "name": "wav_request_flag",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 2,
+   "blank": 0,
+   "shortest": 1,
+   "longest": 1,
+   "values": [
+    {
+     "value": "N",
+     "rows": 11890934
+    },
+    {
+     "value": "Y",
+     "rows": 17534
+    }
+   ],
+   "shapes": [
+    {
+     "shape": "A",
+     "rows": 11908468
+    }
+   ]
+  },
+  {
+   "name": "wav_match_flag",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 0,
+   "distinct": 2,
+   "blank": 0,
+   "shortest": 1,
+   "longest": 1,
+   "values": [
+    {
+     "value": "N",
+     "rows": 11332145
+    },
+    {
+     "value": "Y",
+     "rows": 576323
+    }
+   ],
+   "shapes": [
+    {
+     "shape": "A",
+     "rows": 11908468
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "column": "access_a_ride_flag",
+   "when": "hvfhs_license_num",
+   "is": "HV0003",
+   "rows": 8704128,
+   "empty_share": 1.0,
+   "empty_share_elsewhere": 0.0
+  },
+  {
+   "column": "on_scene_datetime",
+   "when": "access_a_ride_flag",
+   "is": "N",
+   "rows": 3204340,
+   "empty_share": 0.99865,
+   "empty_share_elsewhere": 0.0
+  },
+  {
+   "column": "originating_base_num",
+   "when": "access_a_ride_flag",
+   "is": "N",
+   "rows": 3204340,
+   "empty_share": 0.99865,
+   "empty_share_elsewhere": 0.000697
+  },
+  {
+   "column": "on_scene_datetime",
+   "when": "hvfhs_license_num",
+   "is": "HV0005",
+   "rows": 3094325,
+   "empty_share": 0.998925,
+   "empty_share_elsewhere": 0.012368
+  },
+  {
+   "column": "originating_base_num",
+   "when": "hvfhs_license_num",
+   "is": "HV0005",
+   "rows": 3094325,
+   "empty_share": 0.998925,
+   "empty_share_elsewhere": 0.013056
+  }
+ ],
+ "backwards": [
+  {
+   "first": "request_datetime",
+   "second": "on_scene_datetime",
+   "rows": 11010
+  },
+  {
+   "first": "request_datetime",
+   "second": "pickup_datetime",
+   "rows": 13953
+  },
+  {
+   "first": "request_datetime",
+   "second": "dropoff_datetime",
+   "rows": 1947
+  },
+  {
+   "first": "on_scene_datetime",
+   "second": "pickup_datetime",
+   "rows": 5887
+  }
+ ],
+ "findings": [
+  {
+   "column": null,
+   "rule": "duplicates",
+   "text": "26 rows are exact copies of another row.",
+   "rows": 26
+  },
+  {
+   "column": "originating_base_num",
+   "rule": "missing",
+   "text": "26.9% of values are missing.",
+   "rows": 3206079
+  },
+  {
+   "column": "on_scene_datetime",
+   "rule": "missing",
+   "text": "26.9% of values are missing.",
+   "rows": 3200015
+  },
+  {
+   "column": "base_passenger_fare",
+   "rule": "negatives",
+   "text": "10,319 values are below zero.",
+   "rows": 10319
+  },
+  {
+   "column": "airport_fee",
+   "rule": "missing",
+   "text": "99.95% of values are missing.",
+   "rows": 11902548
+  },
+  {
+   "column": "driver_pay",
+   "rule": "negatives",
+   "text": "2 values are below zero.",
+   "rows": 2
+  },
+  {
+   "column": "access_a_ride_flag",
+   "rule": "hidden blanks",
+   "text": "73.1% of values are just spaces, so they don't count as missing.",
+   "rows": 8704128
+  },
+  {
+   "column": "on_scene_datetime",
+   "rule": "out of order",
+   "text": "11,010 rows have on_scene_datetime before request_datetime.",
+   "rows": 11010
+  },
+  {
+   "column": "pickup_datetime",
+   "rule": "out of order",
+   "text": "13,953 rows have pickup_datetime before request_datetime.",
+   "rows": 13953
+  },
+  {
+   "column": "dropoff_datetime",
+   "rule": "out of order",
+   "text": "1,947 rows have dropoff_datetime before request_datetime.",
+   "rows": 1947
+  },
+  {
+   "column": "pickup_datetime",
+   "rule": "out of order",
+   "text": "5,887 rows have pickup_datetime before on_scene_datetime.",
+   "rows": 5887
+  },
+  {
+   "column": "access_a_ride_flag",
+   "rule": "empty when",
+   "text": "Empty on 100.0% of rows where hvfhs_license_num is HV0003, and 0.0% elsewhere.",
+   "rows": 8704128
+  },
+  {
+   "column": "on_scene_datetime",
+   "rule": "empty when",
+   "text": "Empty on 99.9% of rows where access_a_ride_flag is N, and 0.0% elsewhere.",
+   "rows": 3204340
+  },
+  {
+   "column": "originating_base_num",
+   "rule": "empty when",
+   "text": "Empty on 99.9% of rows where access_a_ride_flag is N, and 0.1% elsewhere.",
+   "rows": 3204340
+  },
+  {
+   "column": "on_scene_datetime",
+   "rule": "empty when",
+   "text": "Empty on 99.9% of rows where hvfhs_license_num is HV0005, and 1.2% elsewhere.",
+   "rows": 3094325
+  },
+  {
+   "column": "originating_base_num",
+   "rule": "empty when",
+   "text": "Empty on 99.9% of rows where hvfhs_license_num is HV0005, and 1.3% elsewhere.",
+   "rows": 3094325
+  }
+ ]
+}

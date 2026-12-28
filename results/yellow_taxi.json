@@ -1,0 +1,796 @@
+{
+ "table": "Yellow taxi",
+ "file": "yellow_tripdata_2021-01.parquet",
+ "rows": 1369769,
+ "duplicate_rows": 0,
+ "columns": [
+  {
+   "name": "VendorID",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": 1.0,
+   "max": 6.0,
+   "average": 1.7217,
+   "total": 2358365.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 2,
+     "rows": 937141
+    },
+    {
+     "value": 1,
+     "rows": 422337
+    },
+    {
+     "value": 6,
+     "rows": 10291
+    }
+   ]
+  },
+  {
+   "name": "tpep_pickup_datetime",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 988624,
+   "min": "2008-12-31 23:05:14",
+   "max": "2021-02-22 16:52:16",
+   "quantiles": [
+    1609513380.7555,
+    1609679531.5466,
+    1610195796.7301,
+    1610835628.2594,
+    1611502773.0462,
+    1611982224.5667,
+    1612106102.8665
+   ]
+  },
+  {
+   "name": "tpep_dropoff_datetime",
+   "type": "TIMESTAMP",
+   "kind": "time",
+   "missing": 0,
+   "distinct": 978450,
+   "min": "2008-12-31 23:07:22",
+   "max": "2021-02-22 16:56:15",
+   "quantiles": [
+    1609514060.6424,
+    1609680245.6912,
+    1610197926.9485,
+    1610841706.3565,
+    1611505629.6674,
+    1611984401.6403,
+    1612106873.1195
+   ]
+  },
+  {
+   "name": "passenger_count",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 98352,
+   "distinct": 9,
+   "min": 0.0,
+   "max": 8.0,
+   "average": 1.4115,
+   "total": 1794615.0,
+   "quantiles": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.9999,
+    6.0
+   ],
+   "zeros": 26726,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1.0,
+     "rows": 966236
+    },
+    {
+     "value": 2.0,
+     "rows": 161671
+    },
+    {
+     "value": 3.0,
+     "rows": 43935
+    },
+    {
+     "value": 5.0,
+     "rows": 31089
+    },
+    {
+     "value": 0.0,
+     "rows": 26726
+    },
+    {
+     "value": 6.0,
+     "rows": 25362
+    },
+    {
+     "value": 4.0,
+     "rows": 16391
+    },
+    {
+     "value": 7.0,
+     "rows": 5
+    },
+    {
+     "value": 8.0,
+     "rows": 2
+    }
+   ]
+  },
+  {
+   "name": "trip_distance",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3898,
+   "min": 0.0,
+   "max": 263163.28,
+   "average": 4.632,
+   "total": 6344746.43,
+   "quantiles": [
+    0.0,
+    0.4671,
+    0.9985,
+    1.6941,
+    3.0318,
+    10.3387,
+    19.2695
+   ],
+   "zeros": 19952,
+   "negatives": 0
+  },
+  {
+   "name": "RatecodeID",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 98352,
+   "distinct": 7,
+   "min": 1.0,
+   "max": 99.0,
+   "average": 1.0351,
+   "total": 1316019.0,
+   "quantiles": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0
+   ],
+   "zeros": 0,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1.0,
+     "rows": 1249243
+    },
+    {
+     "value": 2.0,
+     "rows": 14858
+    },
+    {
+     "value": 5.0,
+     "rows": 5212
+    },
+    {
+     "value": 4.0,
+     "rows": 1202
+    },
+    {
+     "value": 3.0,
+     "rows": 856
+    },
+    {
+     "value": 99.0,
+     "rows": 36
+    },
+    {
+     "value": 6.0,
+     "rows": 10
+    }
+   ]
+  },
+  {
+   "name": "store_and_fwd_flag",
+   "type": "VARCHAR",
+   "kind": "text",
+   "missing": 98352,
+   "distinct": 2,
+   "blank": 0,
+   "shortest": 1,
+   "longest": 1,
+   "values": [
+    {
+     "value": "N",
+     "rows": 1252433
+    },
+    {
+     "value": "Y",
+     "rows": 18984
+    }
+   ],
+   "shapes": [
+    {
+     "shape": "A",
+     "rows": 1271417
+    }
+   ]
+  },
+  {
+   "name": "PULocationID",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 257,
+   "min": 1.0,
+   "max": 265.0,
+   "average": 165.2474,
+   "total": 226350756.0,
+   "quantiles": [
+    24.1188,
+    45.3761,
+    120.6063,
+    161.9994,
+    235.9998,
+    262.0,
+    264.0
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "DOLocationID",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 259,
+   "min": 1.0,
+   "max": 265.0,
+   "average": 161.4957,
+   "total": 221211792.0,
+   "quantiles": [
+    10.6125,
+    41.8649,
+    106.9805,
+    161.6924,
+    235.9997,
+    261.9987,
+    263.2822
+   ],
+   "zeros": 0,
+   "negatives": 0
+  },
+  {
+   "name": "payment_type",
+   "type": "BIGINT",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 5,
+   "min": 0.0,
+   "max": 4.0,
+   "average": 1.1886,
+   "total": 1628077.0,
+   "quantiles": [
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.4558
+   ],
+   "zeros": 98352,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 1,
+     "rows": 934475
+    },
+    {
+     "value": 2,
+     "rows": 322891
+    },
+    {
+     "value": 0,
+     "rows": 98352
+    },
+    {
+     "value": 3,
+     "rows": 8384
+    },
+    {
+     "value": 4,
+     "rows": 5667
+    }
+   ]
+  },
+  {
+   "name": "fare_amount",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 5962,
+   "min": -490.0,
+   "max": 6960.5,
+   "average": 12.0966,
+   "total": 16569586.91,
+   "quantiles": [
+    2.6634,
+    4.0,
+    6.0,
+    8.5012,
+    13.376,
+    34.4763,
+    53.14
+   ],
+   "zeros": 642,
+   "negatives": 6769
+  },
+  {
+   "name": "extra",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 89,
+   "min": -5.5,
+   "max": 8.25,
+   "average": 0.9705,
+   "total": 1329379.03,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0545,
+    2.5,
+    3.5,
+    3.5
+   ],
+   "zeros": 686053,
+   "negatives": 2292
+  },
+  {
+   "name": "mta_tax",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": -0.5,
+   "max": 0.5,
+   "average": 0.493,
+   "total": 675352.5,
+   "quantiles": [
+    0.3558,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "zeros": 5948,
+   "negatives": 6558,
+   "values": [
+    {
+     "value": 0.5,
+     "rows": 1357263
+    },
+    {
+     "value": -0.5,
+     "rows": 6558
+    },
+    {
+     "value": 0.0,
+     "rows": 5948
+    }
+   ]
+  },
+  {
+   "name": "tip_amount",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 2137,
+   "min": -100.0,
+   "max": 1140.44,
+   "average": 1.9181,
+   "total": 2627350.78,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    1.8431,
+    2.7497,
+    5.0566,
+    10.4324
+   ],
+   "zeros": 421482,
+   "negatives": 59
+  },
+  {
+   "name": "tolls_amount",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 301,
+   "min": -31.12,
+   "max": 811.75,
+   "average": 0.2477,
+   "total": 339356.52,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.12
+   ],
+   "zeros": 1317902,
+   "negatives": 139
+  },
+  {
+   "name": "improvement_surcharge",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 3,
+   "min": -0.3,
+   "max": 0.3,
+   "average": 0.2969,
+   "total": 406740.9,
+   "quantiles": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "zeros": 658,
+   "negatives": 6654,
+   "values": [
+    {
+     "value": 0.3,
+     "rows": 1362457
+    },
+    {
+     "value": -0.3,
+     "rows": 6654
+    },
+    {
+     "value": 0.0,
+     "rows": 658
+    }
+   ]
+  },
+  {
+   "name": "total_amount",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 0,
+   "distinct": 8029,
+   "min": -492.8,
+   "max": 7661.28,
+   "average": 17.4744,
+   "total": 23935896.0902,
+   "quantiles": [
+    4.9124,
+    7.8164,
+    10.7982,
+    13.8185,
+    19.1467,
+    42.3014,
+    69.7374
+   ],
+   "zeros": 452,
+   "negatives": 6662
+  },
+  {
+   "name": "congestion_surcharge",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 98352,
+   "distinct": 5,
+   "min": -2.5,
+   "max": 3.0,
+   "average": 2.239,
+   "total": 2846762.0,
+   "quantiles": [
+    0.0,
+    0.0,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5
+   ],
+   "zeros": 121721,
+   "negatives": 5495,
+   "values": [
+    {
+     "value": 2.5,
+     "rows": 1144198
+    },
+    {
+     "value": 0.0,
+     "rows": 121721
+    },
+    {
+     "value": -2.5,
+     "rows": 5495
+    },
+    {
+     "value": 0.75,
+     "rows": 2
+    },
+    {
+     "value": 3.0,
+     "rows": 1
+    }
+   ]
+  },
+  {
+   "name": "airport_fee",
+   "type": "DOUBLE",
+   "kind": "number",
+   "missing": 1369764,
+   "distinct": 1,
+   "min": 0.0,
+   "max": 0.0,
+   "average": 0.0,
+   "total": 0.0,
+   "quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zeros": 5,
+   "negatives": 0,
+   "values": [
+    {
+     "value": 0.0,
+     "rows": 5
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "column": "tolls_amount",
+   "when": "RatecodeID",
+   "is": 1.0,
+   "rows": 1249243,
+   "empty_share": 0.981507,
+   "empty_share_elsewhere": 0.46762
+  },
+  {
+   "column": "tip_amount",
+   "when": "payment_type",
+   "is": 2,
+   "rows": 322891,
+   "empty_share": 0.999898,
+   "empty_share_elsewhere": 0.094208
+  },
+  {
+   "column": "RatecodeID",
+   "when": "payment_type",
+   "is": 0,
+   "rows": 98352,
+   "empty_share": 1.0,
+   "empty_share_elsewhere": 0.0
+  },
+  {
+   "column": "store_and_fwd_flag",
+   "when": "payment_type",
+   "is": 0,
+   "rows": 98352,
+   "empty_share": 1.0,
+   "empty_share_elsewhere": 0.0
+  },
+  {
+   "column": "passenger_count",
+   "when": "payment_type",
+   "is": 0,
+   "rows": 98352,
+   "empty_share": 1.0,
+   "empty_share_elsewhere": 0.021021
+  },
+  {
+   "column": "congestion_surcharge",
+   "when": "payment_type",
+   "is": 0,
+   "rows": 98352,
+   "empty_share": 1.0,
+   "empty_share_elsewhere": 0.095736
+  }
+ ],
+ "backwards": [
+  {
+   "first": "tpep_pickup_datetime",
+   "second": "tpep_dropoff_datetime",
+   "rows": 5642
+  }
+ ],
+ "findings": [
+  {
+   "column": "tpep_pickup_datetime",
+   "rule": "stray dates",
+   "text": "Dates run from 2008-12-31 to 2021-02-22, far outside the usual range."
+  },
+  {
+   "column": "tpep_dropoff_datetime",
+   "rule": "stray dates",
+   "text": "Dates run from 2008-12-31 to 2021-02-22, far outside the usual range."
+  },
+  {
+   "column": "passenger_count",
+   "rule": "missing",
+   "text": "7.2% of values are missing.",
+   "rows": 98352
+  },
+  {
+   "column": "trip_distance",
+   "rule": "extreme",
+   "text": "The largest value is 263,163.28, but 99% are below 19.27."
+  },
+  {
+   "column": "RatecodeID",
+   "rule": "missing",
+   "text": "7.2% of values are missing.",
+   "rows": 98352
+  },
+  {
+   "column": "store_and_fwd_flag",
+   "rule": "missing",
+   "text": "7.2% of values are missing.",
+   "rows": 98352
+  },
+  {
+   "column": "fare_amount",
+   "rule": "extreme",
+   "text": "The largest value is 6,960.50, but 99% are below 53.14."
+  },
+  {
+   "column": "fare_amount",
+   "rule": "negatives",
+   "text": "6,769 values are below zero.",
+   "rows": 6769
+  },
+  {
+   "column": "extra",
+   "rule": "negatives",
+   "text": "2,292 values are below zero.",
+   "rows": 2292
+  },
+  {
+   "column": "mta_tax",
+   "rule": "negatives",
+   "text": "6,558 values are below zero.",
+   "rows": 6558
+  },
+  {
+   "column": "tip_amount",
+   "rule": "extreme",
+   "text": "The largest value is 1,140.44, but 99% are below 10.43."
+  },
+  {
+   "column": "tip_amount",
+   "rule": "negatives",
+   "text": "59 values are below zero.",
+   "rows": 59
+  },
+  {
+   "column": "tolls_amount",
+   "rule": "extreme",
+   "text": "The largest value is 811.75, but 99% are below 6.12."
+  },
+  {
+   "column": "tolls_amount",
+   "rule": "negatives",
+   "text": "139 values are below zero.",
+   "rows": 139
+  },
+  {
+   "column": "improvement_surcharge",
+   "rule": "negatives",
+   "text": "6,654 values are below zero.",
+   "rows": 6654
+  },
+  {
+   "column": "total_amount",
+   "rule": "extreme",
+   "text": "The largest value is 7,661.28, but 99% are below 69.74."
+  },
+  {
+   "column": "total_amount",
+   "rule": "negatives",
+   "text": "6,662 values are below zero.",
+   "rows": 6662
+  },
+  {
+   "column": "congestion_surcharge",
+   "rule": "missing",
+   "text": "7.2% of values are missing.",
+   "rows": 98352
+  },
+  {
+   "column": "congestion_surcharge",
+   "rule": "negatives",
+   "text": "5,495 values are below zero.",
+   "rows": 5495
+  },
+  {
+   "column": "airport_fee",
+   "rule": "missing",
+   "text": "over 99.99% of values are missing.",
+   "rows": 1369764
+  },
+  {
+   "column": "tpep_dropoff_datetime",
+   "rule": "out of order",
+   "text": "5,642 rows have tpep_dropoff_datetime before tpep_pickup_datetime.",
+   "rows": 5642
+  },
+  {
+   "column": "tolls_amount",
+   "rule": "empty when",
+   "text": "Empty on 98.2% of rows where RatecodeID is 1, and 46.8% elsewhere.",
+   "rows": 1249243
+  },
+  {
+   "column": "tip_amount",
+   "rule": "empty when",
+   "text": "Empty on 99.99% of rows where payment_type is 2, and 9.4% elsewhere.",
+   "rows": 322891
+  },
+  {
+   "column": "RatecodeID",
+   "rule": "empty when",
+   "text": "Empty on 100.0% of rows where payment_type is 0, and 0.0% elsewhere.",
+   "rows": 98352
+  },
+  {
+   "column": "store_and_fwd_flag",
+   "rule": "empty when",
+   "text": "Empty on 100.0% of rows where payment_type is 0, and 0.0% elsewhere.",
+   "rows": 98352
+  },
+  {
+   "column": "passenger_count",
+   "rule": "empty when",
+   "text": "Empty on 100.0% of rows where payment_type is 0, and 2.1% elsewhere.",
+   "rows": 98352
+  },
+  {
+   "column": "congestion_surcharge",
+   "rule": "empty when",
+   "text": "Empty on 100.0% of rows where payment_type is 0, and 9.6% elsewhere.",
+   "rows": 98352
+  }
+ ]
+}
