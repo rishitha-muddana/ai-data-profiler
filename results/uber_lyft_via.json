@@ -599,26 +599,36 @@
    "empty_share_elsewhere": 0.013056
   }
  ],
- "backwards": [
+ "order": [
   {
    "first": "request_datetime",
    "second": "on_scene_datetime",
-   "rows": 11010
+   "rows_out_of_order": 11010
   },
   {
    "first": "request_datetime",
    "second": "pickup_datetime",
-   "rows": 13953
+   "rows_out_of_order": 13953
   },
   {
    "first": "request_datetime",
    "second": "dropoff_datetime",
-   "rows": 1947
+   "rows_out_of_order": 1947
   },
   {
    "first": "on_scene_datetime",
    "second": "pickup_datetime",
-   "rows": 5887
+   "rows_out_of_order": 5887
+  },
+  {
+   "first": "on_scene_datetime",
+   "second": "dropoff_datetime",
+   "rows_out_of_order": 0
+  },
+  {
+   "first": "pickup_datetime",
+   "second": "dropoff_datetime",
+   "rows_out_of_order": 0
   }
  ],
  "findings": [

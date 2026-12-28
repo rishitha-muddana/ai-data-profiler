@@ -89,8 +89,8 @@ export function App() {
           <p>
             <strong>AI has a tougher score to beat.</strong> The rules missed the tip pair partly because they didn’t
             know that “tip” and “tips” are the same word. I noticed that after seeing the score, so it isn’t counted
-            above. With that fixed, the profile version gets {scores.with_plurals_added_later.profile.right} of{' '}
-            {scores.with_plurals_added_later.profile.fields} and warns about both traps.
+            above. With that fixed, the profile version gets {scores.improved_later.profile.right} of{' '}
+            {scores.improved_later.profile.fields} and warns about both traps.
           </p>
         </section>
 
@@ -109,7 +109,7 @@ export function App() {
               <strong>Taxi trips from 2008.</strong> The file is supposed to hold January 2021.
             </li>
             <li>
-              <strong>{count(taxi.backwards[0].rows)} taxi trips that end before they start.</strong>
+              <strong>{count(taxi.order[0].rows_out_of_order)} taxi trips that end before they start.</strong>
             </li>
           </ul>
         </section>

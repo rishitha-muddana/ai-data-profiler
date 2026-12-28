@@ -27,7 +27,7 @@ export type Profile = {
   duplicate_rows: number
   columns: Column[]
   findings: { column: string | null; rule: string; text: string; rows?: number }[]
-  backwards: { first: string; second: string; rows: number }[]
+  order: { first: string; second: string; rows_out_of_order: number }[]
 }
 
 export type Match = {
@@ -62,7 +62,7 @@ export const app = appFile as unknown as Profile
 export const matches = matchFile as unknown as Record<Way, Match[]>
 export const scores = scoreFile as unknown as Record<Way, Score> & {
   threshold: number
-  with_plurals_added_later: Record<Way, Score>
+  improved_later: Record<Way, Score>
 }
 export const key = keyFile.fields as Record<string, Truth>
 export const tips = tipFile

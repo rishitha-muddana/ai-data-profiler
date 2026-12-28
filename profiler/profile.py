@@ -75,12 +75,21 @@ def _tidy(value):
     return value
 
 
+def _source(path: str) -> str:
+    """SQL that reads one file, or many files matched by a pattern such as trips-*.parquet.
+
+    Files in a set are lined up by column name, because fields get added or moved over the years.
+    """
+    text = "'" + path.replace("'", "''") + "'"
+    reader = "read_parquet" if path.lower().endswith((".parquet", ".pq")) else "read_csv"
+    return f"{reader}({text}, union_by_name = true)"
+
+
 def profile(path: str | Path, name: str | None = None) -> dict:
-    """Profile one CSV or Parquet file."""
+    """Profile a CSV or Parquet file, or a whole set of them."""
     path = Path(path)
     con = duckdb.connect()
-    source = "'" + str(path).replace("'", "''") + "'"
-    con.execute(f"CREATE VIEW t AS SELECT * FROM {source}")
+    con.execute(f"CREATE VIEW t AS SELECT * FROM {_source(str(path))}")
     columns = [(row[0], row[1], kind_of(row[1])) for row in con.execute("DESCRIBE t").fetchall()]
 
     # One pass over the file measures every column at once.
@@ -126,7 +135,7 @@ def profile(path: str | Path, name: str | None = None) -> dict:
         "duplicate_rows": rows - distinct_rows,
         "columns": list(result.values()),
         "conditions": _conditions(con, columns, result, rows),
-        "backwards": _backwards(con, columns, rows),
+        "order": _order(con, columns),
     }
     out["findings"] = _findings(out)
     return out
@@ -160,8 +169,8 @@ def _conditions(con, columns, info, rows) -> list[dict]:
     return sorted(found, key=lambda f: (-(f["empty_share"] - f["empty_share_elsewhere"]) * f["rows"], f["column"], f["when"]))
 
 
-def _backwards(con, columns, rows) -> list[dict]:
-    """Find pairs of times that are nearly always in order, and count the rows that aren't."""
+def _order(con, columns) -> list[dict]:
+    """Find pairs of times where one nearly always comes first, and count the rows where it doesn't."""
     times = [c for c, _, k in columns if k == "time"]
     found = []
     for i, a in enumerate(times):
@@ -170,8 +179,8 @@ def _backwards(con, columns, rows) -> list[dict]:
                 f"SELECT count(*) FILTER ({quote(a)} < {quote(b)}), count(*) FILTER ({quote(a)} > {quote(b)}) FROM t"
             ).fetchone()
             first, second, wrong, right = (a, b, after, before) if before >= after else (b, a, before, after)
-            if wrong and right and wrong / (wrong + right) < 0.05:
-                found.append({"first": first, "second": second, "rows": wrong})
+            if right and wrong / (wrong + right) < 0.05:
+                found.append({"first": first, "second": second, "rows_out_of_order": wrong})
     return found
 
 
@@ -204,8 +213,9 @@ def _findings(p: dict) -> list[dict]:
             first, last = _epoch(c["min"]), _epoch(c["max"])
             if first < q[0] - spread or last > q[6] + spread:
                 add(name, "stray dates", f"Dates run from {c['min'][:10]} to {c['max'][:10]}, far outside the usual range.")
-    for b in p["backwards"]:
-        add(b["second"], "out of order", f"{b['rows']:,} rows have {b['second']} before {b['first']}.", b["rows"])
+    for o in p["order"]:
+        if o["rows_out_of_order"]:
+            add(o["second"], "out of order", f"{o['rows_out_of_order']:,} rows have {o['second']} before {o['first']}.", o["rows_out_of_order"])
     for f in p["conditions"]:
         add(f["column"], "empty when", f"Empty on {_percent(f['empty_share'])} of rows where {f['when']} is {_plain(f['is'])}, and {_percent(f['empty_share_elsewhere'])} elsewhere.", f["rows"])
     return out

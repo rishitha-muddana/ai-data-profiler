@@ -57,7 +57,7 @@ def test_finds_planted_problems(rides):
     assert "extreme" in rules(rides, "miles")
     assert "hidden blanks" in rules(rides, "flag")
     assert "stray dates" in rules(rides, "started")
-    assert {"first": "started", "second": "ended", "rows": 1} in rides["backwards"]
+    assert {"first": "started", "second": "ended", "rows_out_of_order": 1} in rides["order"]
 
 
 def test_finds_the_tip_pattern(rides):
@@ -79,7 +79,7 @@ def test_splits_names_into_words():
     assert words("tpep_pickup_datetime") == ["tpep", "pickup", "datetime"]
     assert words("PULocationID") == ["pu", "location", "id"]
     assert words("tips") == ["tips"]
-    assert words("tips", plurals=True) == ["tip"]
+    assert words("tips", improved=True) == ["tip"]
 
 
 def test_name_score_runs_from_0_to_1():
