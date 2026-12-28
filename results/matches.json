@@ -1,0 +1,353 @@
+{
+ "left": "Yellow taxi",
+ "right": "Uber, Lyft and Via",
+ "threshold": 0.5,
+ "names": [
+  {
+   "field": "VendorID",
+   "partner": null,
+   "score": 0.3424,
+   "name": 0.3424,
+   "values": null,
+   "closest": "DOLocationID",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "tpep_pickup_datetime",
+   "partner": "pickup_datetime",
+   "score": 0.7619,
+   "name": 0.7619,
+   "values": null,
+   "warning": null
+  },
+  {
+   "field": "tpep_dropoff_datetime",
+   "partner": "dropoff_datetime",
+   "score": 0.7658,
+   "name": 0.7658,
+   "values": null,
+   "warning": null
+  },
+  {
+   "field": "passenger_count",
+   "partner": null,
+   "score": 0.4191,
+   "name": 0.4191,
+   "values": null,
+   "closest": "base_passenger_fare",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "trip_distance",
+   "partner": null,
+   "score": 0.4848,
+   "name": 0.4848,
+   "values": null,
+   "closest": "trip_time",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "RatecodeID",
+   "partner": null,
+   "score": 0.365,
+   "name": 0.365,
+   "values": null,
+   "closest": "DOLocationID",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "store_and_fwd_flag",
+   "partner": null,
+   "score": 0.369,
+   "name": 0.369,
+   "values": null,
+   "closest": "shared_match_flag",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "PULocationID",
+   "partner": "PULocationID",
+   "score": 1.0,
+   "name": 1.0,
+   "values": null,
+   "warning": null
+  },
+  {
+   "field": "DOLocationID",
+   "partner": "DOLocationID",
+   "score": 1.0,
+   "name": 1.0,
+   "values": null,
+   "warning": null
+  },
+  {
+   "field": "payment_type",
+   "partner": null,
+   "score": 0.1935,
+   "name": 0.1935,
+   "values": null,
+   "closest": "base_passenger_fare",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "fare_amount",
+   "partner": null,
+   "score": 0.2583,
+   "name": 0.2583,
+   "values": null,
+   "closest": "base_passenger_fare",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "extra",
+   "partner": null,
+   "score": 0.2,
+   "name": 0.2,
+   "values": null,
+   "closest": "driver_pay",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "mta_tax",
+   "partner": null,
+   "score": 0.4792,
+   "name": 0.4792,
+   "values": null,
+   "closest": "sales_tax",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "tip_amount",
+   "partner": null,
+   "score": 0.2632,
+   "name": 0.2632,
+   "values": null,
+   "closest": "trip_time",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "tolls_amount",
+   "partner": "tolls",
+   "score": 0.5441,
+   "name": 0.5441,
+   "values": null,
+   "warning": null
+  },
+  {
+   "field": "improvement_surcharge",
+   "partner": null,
+   "score": 0.4837,
+   "name": 0.4837,
+   "values": null,
+   "closest": "congestion_surcharge",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "total_amount",
+   "partner": null,
+   "score": 0.1765,
+   "name": 0.1765,
+   "values": null,
+   "closest": "tolls",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "congestion_surcharge",
+   "partner": "congestion_surcharge",
+   "score": 1.0,
+   "name": 1.0,
+   "values": null,
+   "warning": null
+  },
+  {
+   "field": "airport_fee",
+   "partner": "airport_fee",
+   "score": 1.0,
+   "name": 1.0,
+   "values": null,
+   "warning": null
+  }
+ ],
+ "profile": [
+  {
+   "field": "VendorID",
+   "partner": null,
+   "score": 0.4699,
+   "name": 0.3424,
+   "values": 0.5974,
+   "closest": "DOLocationID",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "tpep_pickup_datetime",
+   "partner": "pickup_datetime",
+   "score": 0.8542,
+   "name": 0.7619,
+   "values": 0.9465,
+   "warning": null
+  },
+  {
+   "field": "tpep_dropoff_datetime",
+   "partner": "dropoff_datetime",
+   "score": 0.8563,
+   "name": 0.7658,
+   "values": 0.9469,
+   "warning": null
+  },
+  {
+   "field": "passenger_count",
+   "partner": null,
+   "score": 0.4586,
+   "name": 0.4191,
+   "values": 0.498,
+   "closest": "base_passenger_fare",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "trip_distance",
+   "partner": "trip_miles",
+   "score": 0.6357,
+   "name": 0.471,
+   "values": 0.8004,
+   "warning": null
+  },
+  {
+   "field": "RatecodeID",
+   "partner": null,
+   "score": 0.4873,
+   "name": 0.365,
+   "values": 0.6095,
+   "closest": "DOLocationID",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "store_and_fwd_flag",
+   "partner": "shared_match_flag",
+   "score": 0.6737,
+   "name": 0.369,
+   "values": 0.9783,
+   "warning": "In Yellow taxi, store_and_fwd_flag is almost always empty when payment_type is 0. The other file has no such pattern."
+  },
+  {
+   "field": "PULocationID",
+   "partner": "PULocationID",
+   "score": 0.963,
+   "name": 1.0,
+   "values": 0.926,
+   "warning": null
+  },
+  {
+   "field": "DOLocationID",
+   "partner": "DOLocationID",
+   "score": 0.9733,
+   "name": 1.0,
+   "values": 0.9465,
+   "warning": null
+  },
+  {
+   "field": "payment_type",
+   "partner": null,
+   "score": 0.4263,
+   "name": 0.1905,
+   "values": 0.6621,
+   "closest": "sales_tax",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "fare_amount",
+   "partner": "base_passenger_fare",
+   "score": 0.5646,
+   "name": 0.2583,
+   "values": 0.8709,
+   "warning": null
+  },
+  {
+   "field": "extra",
+   "partner": null,
+   "score": 0.4685,
+   "name": 0.16,
+   "values": 0.777,
+   "closest": "congestion_surcharge",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "mta_tax",
+   "partner": "sales_tax",
+   "score": 0.5343,
+   "name": 0.4792,
+   "values": 0.5893,
+   "warning": null
+  },
+  {
+   "field": "tip_amount",
+   "partner": null,
+   "score": 0.4811,
+   "name": 0.2143,
+   "values": 0.7478,
+   "closest": "tips",
+   "taken": false,
+   "warning": null
+  },
+  {
+   "field": "tolls_amount",
+   "partner": "tolls",
+   "score": 0.6861,
+   "name": 0.5441,
+   "values": 0.8282,
+   "warning": "In Yellow taxi, tolls_amount is almost always empty when RatecodeID is 1. The other file has no such pattern."
+  },
+  {
+   "field": "improvement_surcharge",
+   "partner": null,
+   "score": 0.5371,
+   "name": 0.4837,
+   "values": 0.5905,
+   "closest": "congestion_surcharge",
+   "taken": true,
+   "warning": null
+  },
+  {
+   "field": "total_amount",
+   "partner": null,
+   "score": 0.5327,
+   "name": 0.129,
+   "values": 0.9364,
+   "closest": "base_passenger_fare",
+   "taken": true,
+   "warning": null
+  },
+  {
+   "field": "congestion_surcharge",
+   "partner": "congestion_surcharge",
+   "score": 0.8667,
+   "name": 1.0,
+   "values": 0.7333,
+   "warning": "In Yellow taxi, congestion_surcharge is almost always empty when payment_type is 0. The other file has no such pattern."
+  },
+  {
+   "field": "airport_fee",
+   "partner": "airport_fee",
+   "score": 0.9999,
+   "name": 1.0,
+   "values": 0.9998,
+   "warning": "airport_fee is almost entirely missing in Yellow taxi, so the values can't be compared."
+  }
+ ]
+}
