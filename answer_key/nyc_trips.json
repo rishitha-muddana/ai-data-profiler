@@ -23,7 +23,7 @@
     "fare_amount": {"partner": "base_passenger_fare", "verdict": "same", "why": "Both are the fare before tolls, tips and taxes."},
     "extra": {"partner": null, "verdict": "none", "why": "Taxi surcharges with no matching app field."},
     "mta_tax": {"partner": null, "verdict": "none", "why": "A flat transit tax. The app file has sales tax, which is a different tax."},
-    "tip_amount": {"partner": "tips", "verdict": "careful", "why": "The taxi field leaves out cash tips. The app field is every tip given in the app."},
+    "tip_amount": {"partner": "tips", "verdict": "careful", "why": "The taxi field leaves out cash tips. The app field is the total tips from the passenger."},
     "tolls_amount": {"partner": "tolls", "verdict": "same", "why": "Both are total tolls."},
     "improvement_surcharge": {"partner": null, "verdict": "none", "why": "A taxi-only charge."},
     "total_amount": {"partner": null, "verdict": "none", "why": "The app file has no total. Driver pay is what the driver gets, not what the passenger pays."},

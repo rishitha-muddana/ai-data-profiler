@@ -1,0 +1,118 @@
+"""Command line: python -m profiler [profile | match | score] ..."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from .match import THRESHOLD, match
+from .profile import profile
+from .score import score
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write(path, data):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"\nSaved {path}")
+
+
+def show_profile(p):
+    print(f"{p['table']}: {p['rows']:,} rows, {len(p['columns'])} columns\n")
+    print(f"{'column':<24}{'kind':<8}{'missing':>9}{'different':>12}  usual range")
+    for c in p["columns"]:
+        q = c.get("quantiles")
+        if c["missing"] == p["rows"]:
+            usual = "-"
+        elif c["kind"] == "number":
+            usual = f"{q[1]:,.2f} to {q[5]:,.2f}"
+        elif c["kind"] == "time":
+            usual = f"{c['min'][:10]} to {c['max'][:10]}"
+        else:
+            usual = c["shapes"][0]["shape"] if c.get("shapes") else "-"
+        print(f"{c['name']:<24}{c['kind']:<8}{c['missing'] / p['rows']:>9.1%}{c['distinct']:>12,}  {usual!s}")
+    print(f"\nWorth a look ({len(p['findings'])}):")
+    for f in p["findings"]:
+        print(f"  {(f['column'] or 'whole table') + ':':<26}{f['text']}")
+
+
+def show_matches(title, matches):
+    print(f"\n{title}")
+    for m in matches:
+        partner = m["partner"] or ("no match (taken)" if m["taken"] else "no match")
+        print(f"  {m['field']:<24}{partner:<24}{m['score']:.2f}{'  check: ' + m['warning'] if m['warning'] else ''}")
+
+
+def show_score(title, s):
+    print(f"\n{title}")
+    print(f"  Right:           {s['right']} of {s['fields']} fields")
+    print(f"  Partners found:  {s['partners_found']} of {s['partners_in_key']}")
+    print(f"  Missed:          {s['missed']}")
+    print(f"  Wrong partner:   {s['wrong_match']}")
+    print(f"  Made-up match:   {s['false_match']}")
+    print(f"  Traps warned:    {s['traps_warned']} of {s['traps_in_key']}")
+    print(f"  False warnings:  {len(s['false_warnings'])} {s['false_warnings'] or ''}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="profiler", description="Describe tables and match their fields.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    c = commands.add_parser("profile", help="describe one CSV or Parquet file")
+    c.add_argument("file")
+    c.add_argument("--name", help="a readable name for the table")
+    c.add_argument("--save", help="where to save the profile")
+    c = commands.add_parser("match", help="match the fields of two saved profiles")
+    c.add_argument("left")
+    c.add_argument("right")
+    c.add_argument("--save")
+    c = commands.add_parser("score", help="mark saved matches against an answer key")
+    c.add_argument("left")
+    c.add_argument("right")
+    c.add_argument("key")
+    c.add_argument("--save")
+    args = parser.parse_args()
+
+    if args.command == "profile":
+        p = profile(args.file, args.name)
+        show_profile(p)
+        if args.save:
+            write(args.save, p)
+        return
+
+    left, right = read(args.left), read(args.right)
+    found = {"names": match(left, right, False), "profile": match(left, right, True)}
+    if args.command == "match":
+        show_matches("Rules using names only", found["names"])
+        show_matches("Rules using names and the profile", found["profile"])
+        if args.save:
+            write(args.save, {"left": left["table"], "right": right["table"], "threshold": THRESHOLD, **found})
+        return
+
+    key = read(args.key)
+    scores = {way: score(m, key) for way, m in found.items()}
+    show_score("Rules using names only", scores["names"])
+    show_score("Rules using names and the profile", scores["profile"])
+    sweep = []
+    for step in range(20, 91, 5):
+        t = step / 100
+        sweep.append({"threshold": t, **{
+            way: score(match(left, right, way == "profile", t), key)["right"] for way in found
+        }})
+    print(f"\nFields right at other thresholds (used: {THRESHOLD})")
+    for s in sweep:
+        print(f"  {s['threshold']:.2f}  names {s['names']:>2}   profile {s['profile']:>2}")
+    later = {way: score(match(left, right, way == "profile", plurals=True), key) for way in found}
+    print("\nSpotted afterwards: treating \"tip\" and \"tips\" as the same word")
+    for way, s in later.items():
+        print(f"  {way:<8} right {s['right']} of {s['fields']}, partners {s['partners_found']} of {s['partners_in_key']}, "
+              f"traps warned {s['traps_warned']} of {s['traps_in_key']}, false matches {s['false_match']}, false warnings {len(s['false_warnings'])}")
+    if args.save:
+        write(args.save, {"threshold": THRESHOLD, **scores, "sweep": sweep, "with_plurals_added_later": later})
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,230 @@
+{
+ "threshold": 0.5,
+ "names": {
+  "fields": 19,
+  "right": 16,
+  "partners_in_key": 10,
+  "partners_found": 7,
+  "missed": 3,
+  "wrong_match": 0,
+  "false_match": 0,
+  "traps_in_key": 2,
+  "traps_warned": 0,
+  "traps_fallen_for": [
+   "airport_fee"
+  ],
+  "false_warnings": [],
+  "marks": {
+   "VendorID": "right",
+   "tpep_pickup_datetime": "right",
+   "tpep_dropoff_datetime": "right",
+   "passenger_count": "right",
+   "trip_distance": "missed",
+   "RatecodeID": "right",
+   "store_and_fwd_flag": "right",
+   "PULocationID": "right",
+   "DOLocationID": "right",
+   "payment_type": "right",
+   "fare_amount": "missed",
+   "extra": "right",
+   "mta_tax": "right",
+   "tip_amount": "missed",
+   "tolls_amount": "right",
+   "improvement_surcharge": "right",
+   "total_amount": "right",
+   "congestion_surcharge": "right",
+   "airport_fee": "right"
+  }
+ },
+ "profile": {
+  "fields": 19,
+  "right": 16,
+  "partners_in_key": 10,
+  "partners_found": 9,
+  "missed": 1,
+  "wrong_match": 0,
+  "false_match": 2,
+  "traps_in_key": 2,
+  "traps_warned": 1,
+  "traps_fallen_for": [],
+  "false_warnings": [
+   "store_and_fwd_flag",
+   "tolls_amount",
+   "congestion_surcharge"
+  ],
+  "marks": {
+   "VendorID": "right",
+   "tpep_pickup_datetime": "right",
+   "tpep_dropoff_datetime": "right",
+   "passenger_count": "right",
+   "trip_distance": "right",
+   "RatecodeID": "right",
+   "store_and_fwd_flag": "false match",
+   "PULocationID": "right",
+   "DOLocationID": "right",
+   "payment_type": "right",
+   "fare_amount": "right",
+   "extra": "right",
+   "mta_tax": "false match",
+   "tip_amount": "missed",
+   "tolls_amount": "right",
+   "improvement_surcharge": "right",
+   "total_amount": "right",
+   "congestion_surcharge": "right",
+   "airport_fee": "right"
+  }
+ },
+ "sweep": [
+  {
+   "threshold": 0.2,
+   "names": 12,
+   "profile": 14
+  },
+  {
+   "threshold": 0.25,
+   "names": 13,
+   "profile": 14
+  },
+  {
+   "threshold": 0.3,
+   "names": 13,
+   "profile": 14
+  },
+  {
+   "threshold": 0.35,
+   "names": 13,
+   "profile": 15
+  },
+  {
+   "threshold": 0.4,
+   "names": 14,
+   "profile": 16
+  },
+  {
+   "threshold": 0.45,
+   "names": 15,
+   "profile": 16
+  },
+  {
+   "threshold": 0.5,
+   "names": 16,
+   "profile": 16
+  },
+  {
+   "threshold": 0.55,
+   "names": 15,
+   "profile": 17
+  },
+  {
+   "threshold": 0.6,
+   "names": 15,
+   "profile": 16
+  },
+  {
+   "threshold": 0.65,
+   "names": 15,
+   "profile": 15
+  },
+  {
+   "threshold": 0.7,
+   "names": 15,
+   "profile": 15
+  },
+  {
+   "threshold": 0.75,
+   "names": 15,
+   "profile": 15
+  },
+  {
+   "threshold": 0.8,
+   "names": 13,
+   "profile": 15
+  },
+  {
+   "threshold": 0.85,
+   "names": 13,
+   "profile": 15
+  },
+  {
+   "threshold": 0.9,
+   "names": 13,
+   "profile": 12
+  }
+ ],
+ "with_plurals_added_later": {
+  "names": {
+   "fields": 19,
+   "right": 15,
+   "partners_in_key": 10,
+   "partners_found": 7,
+   "missed": 3,
+   "wrong_match": 0,
+   "false_match": 1,
+   "traps_in_key": 2,
+   "traps_warned": 0,
+   "traps_fallen_for": [
+    "airport_fee"
+   ],
+   "false_warnings": [],
+   "marks": {
+    "VendorID": "right",
+    "tpep_pickup_datetime": "right",
+    "tpep_dropoff_datetime": "right",
+    "passenger_count": "right",
+    "trip_distance": "missed",
+    "RatecodeID": "right",
+    "store_and_fwd_flag": "right",
+    "PULocationID": "right",
+    "DOLocationID": "right",
+    "payment_type": "right",
+    "fare_amount": "missed",
+    "extra": "right",
+    "mta_tax": "false match",
+    "tip_amount": "missed",
+    "tolls_amount": "right",
+    "improvement_surcharge": "right",
+    "total_amount": "right",
+    "congestion_surcharge": "right",
+    "airport_fee": "right"
+   }
+  },
+  "profile": {
+   "fields": 19,
+   "right": 17,
+   "partners_in_key": 10,
+   "partners_found": 10,
+   "missed": 0,
+   "wrong_match": 0,
+   "false_match": 2,
+   "traps_in_key": 2,
+   "traps_warned": 2,
+   "traps_fallen_for": [],
+   "false_warnings": [
+    "store_and_fwd_flag",
+    "tolls_amount",
+    "congestion_surcharge"
+   ],
+   "marks": {
+    "VendorID": "right",
+    "tpep_pickup_datetime": "right",
+    "tpep_dropoff_datetime": "right",
+    "passenger_count": "right",
+    "trip_distance": "right",
+    "RatecodeID": "right",
+    "store_and_fwd_flag": "false match",
+    "PULocationID": "right",
+    "DOLocationID": "right",
+    "payment_type": "right",
+    "fare_amount": "right",
+    "extra": "right",
+    "mta_tax": "false match",
+    "tip_amount": "right",
+    "tolls_amount": "right",
+    "improvement_surcharge": "right",
+    "total_amount": "right",
+    "congestion_surcharge": "right",
+    "airport_fee": "right"
+   }
+  }
+ }
+}
