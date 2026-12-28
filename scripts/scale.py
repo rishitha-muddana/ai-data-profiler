@@ -11,7 +11,6 @@ To profile different months together, give the profiler a pattern instead:
 import json
 import multiprocessing as mp
 import os
-import resource
 import sys
 import tempfile
 import time
@@ -20,19 +19,36 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 
+def peak_memory_mb() -> float | None:
+    try:
+        import resource
+    except ImportError:  # Windows
+        return None
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak / (1024 * 1024 if sys.platform == "darwin" else 1024)
+
+
+def link(source: Path, target: Path) -> None:
+    """Point at the same file again without copying it. Windows doesn't always allow the first way."""
+    try:
+        os.symlink(source, target)
+    except OSError:
+        os.link(source, target)
+
+
 def measure(source: str, times: int, out) -> None:
     from profiler.profile import profile
 
     with tempfile.TemporaryDirectory() as folder:
         for i in range(times):
-            os.symlink(Path(source).resolve(), Path(folder) / f"part-{i:03}.parquet")
+            link(Path(source).resolve(), Path(folder) / f"part-{i:03}.parquet")
         started = time.time()
         p = profile(f"{folder}/part-*.parquet", "Trips")
         seconds = time.time() - started
-    memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    memory = peak_memory_mb()
     size = len(json.dumps(p, separators=(",", ":")))
     out.put({"copies": times, "rows": p["rows"], "file_mb": round(os.path.getsize(source) * times / 1e6), "seconds": round(seconds, 1),
-             "memory_mb": round(memory), "profile_kb": round(size / 1000, 1)})
+             "memory_mb": memory and round(memory), "profile_kb": round(size / 1000, 1)})
 
 
 if __name__ == "__main__":

@@ -16,6 +16,14 @@
    "seconds": 113.9,
    "memory_mb": 1951,
    "profile_kb": 9.2
+  },
+  {
+   "copies": 12,
+   "rows": 142901616,
+   "file_mb": 3707,
+   "seconds": 343.3,
+   "memory_mb": 1954,
+   "profile_kb": 9.3
   }
  ]
 }
