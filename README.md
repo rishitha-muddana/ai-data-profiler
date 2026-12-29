@@ -39,8 +39,9 @@ A profile usually ends up as a report for a person to read. Here it's also evide
 ## Features
 
 - **Profiles tables of any size:** missing values, ranges, repeats, patterns and totals, from CSV or Parquet
+- **Counts what's really missing:** cells that say "nan" or hold only spaces don't pass as values
 - **Finds hidden conditions:** notices when one column goes empty because of another, such as tips on cash trips
-- **Hides real values from AI:** no rows, no highest or lowest values, no exact dates and no rare categories
+- **Hides real values from AI:** no rows, no highest or lowest values, no exact dates and no rare categories. In a small table, it hides every value that fewer than 10 rows share
 - **Matches fields between two systems:** gives a partner, a confidence score, a reason and a warning when combining isn't safe
 - **Works with any AI model:** it writes the question and checks the answer, with no key or account needed
 - **Shows its mistakes:** every match, right or wrong, is on the [live site](https://rishitha-muddana.github.io/ai-data-profiler/#matches)

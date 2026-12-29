@@ -111,7 +111,7 @@ export function App() {
                   <td>The middle 90% of trips are 0.47 to 10 miles</td>
                 </tr>
                 <tr><td>First pickup: {String(column(taxi, 'tpep_pickup_datetime').min).slice(0, 16)}</td><td>Pickups are from 2021-01</td></tr>
-                <tr><td>Every category, however rare</td><td>Only those on at least 1% of rows</td></tr>
+                <tr><td>Every category, however rare</td><td>Only those on at least 1% of rows, and at least 10 rows</td></tr>
               </tbody>
             </table>
           </div>

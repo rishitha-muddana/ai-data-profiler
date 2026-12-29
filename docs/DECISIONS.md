@@ -20,7 +20,7 @@ For every column with a few categories, the profiler checks whether another colu
 
 ## AI gets a trimmed copy
 
-A profile has no rows, but its highest value is still somebody's. `profiler/safe.py` drops the lowest and highest values, rounds numbers to two digits, cuts dates to the month and hides any category on fewer than 1% of rows. Tests check that planted extremes, dates and rare categories don't get through.
+A profile has no rows, but its highest value is still somebody's. `profiler/safe.py` drops the lowest and highest values, rounds numbers to two digits, cuts dates to the month and hides any category on fewer than 1% of rows or fewer than 10 rows. A column with fewer than 100 values gets no range either, because its middle 90% would almost be its lowest and highest value. Tests check that planted extremes, dates and rare categories don't get through.
 
 **The cost:** AI can't see everything. It's also careful trimming, not a formal privacy guarantee. Field names and common categories are still sent, so check those before using it on sensitive data.
 

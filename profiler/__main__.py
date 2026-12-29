@@ -9,6 +9,7 @@ from pathlib import Path
 from .ai import question, read_answer
 from .match import THRESHOLD, match
 from .profile import profile
+from .safe import moment
 from .score import score
 
 
@@ -32,10 +33,10 @@ def show_profile(p):
         elif c["kind"] == "number":
             usual = f"{q[1]:,.2f} to {q[5]:,.2f}"
         elif c["kind"] == "time":
-            usual = f"{c['min'][:10]} to {c['max'][:10]}"
+            usual = " to ".join(f"{moment(q[i]):%Y-%m-%d}" for i in (1, 5))
         else:
             usual = c["shapes"][0]["shape"] if c.get("shapes") else "-"
-        print(f"{c['name']:<24}{c['kind']:<8}{c['missing'] / p['rows']:>9.1%}{c['distinct']:>12,}  {usual!s}")
+        print(f"{c['name']:<24}{c['kind']:<8}{c['missing'] / (p['rows'] or 1):>9.1%}{c['distinct']:>12,}  {usual!s}")
     print(f"\nWorth a look ({len(p['findings'])}):")
     for f in p["findings"]:
         print(f"  {(f['column'] or 'whole table') + ':':<26}{f['text']}")
