@@ -135,8 +135,7 @@ def _warning(a: str, b: str, left: dict, right: dict, improved: bool) -> str | N
     ca = next(c for c in left["columns"] if c["name"] == a)
     cb = next(c for c in right["columns"] if c["name"] == b)
     for column, table in ((ca, left), (cb, right)):
-        share = column["missing"] / table["rows"]
-        if share >= 0.95:
+        if column["missing"] >= table["rows"] * 0.95:
             return f"{column['name']} is almost entirely missing in {table['table']}, so the values can't be compared."
     if improved and ca["kind"] == "number":
         # Every quarter of the values has to be off by the same amount, not only the middle.
@@ -149,6 +148,6 @@ def _warning(a: str, b: str, left: dict, right: dict, improved: bool) -> str | N
     odd_b = [c for c in right["conditions"] if c["column"] == b]
     if bool(odd_a) != bool(odd_b):
         odd, table = (odd_a[0], left) if odd_a else (odd_b[0], right)
-        value = int(odd["is"]) if isinstance(odd["is"], float) else odd["is"]
+        value = int(odd["is"]) if isinstance(odd["is"], float) and odd["is"] == int(odd["is"]) else odd["is"]
         return f"In {table['table']}, {odd['column']} is almost always empty when {odd['when']} is {value}. The other file has no such pattern."
     return None

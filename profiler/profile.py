@@ -22,6 +22,8 @@ def quote(name: str) -> str:
 def kind_of(sql_type: str) -> str:
     """Group the many database types into the four that matter here."""
     t = sql_type.upper()
+    if t.endswith("]"):  # A list, such as BIGINT[]
+        return "other"
     if t.startswith(("TIMESTAMP", "DATE")):
         return "time"
     if t.startswith(("TINYINT", "SMALLINT", "INTEGER", "BIGINT", "HUGEINT", "UTINYINT", "USMALLINT",
@@ -30,6 +32,10 @@ def kind_of(sql_type: str) -> str:
     if t.startswith(("VARCHAR", "BOOLEAN", "UUID", "ENUM")):
         return "text"
     return "other"
+
+
+def can_be_nan(sql_type: str) -> bool:
+    return sql_type.upper() in ("FLOAT", "DOUBLE")
 
 
 def is_empty(name: str, kind: str) -> str:
@@ -42,9 +48,13 @@ def is_empty(name: str, kind: str) -> str:
     return f"({c} IS NULL)"
 
 
-def _measures(name: str, kind: str) -> dict[str, str]:
-    c = quote(name)
+def _measures(name: str, kind: str, sql_type: str) -> dict[str, str]:
+    raw = c = quote(name)
+    if can_be_nan(sql_type):
+        c = f"(CASE WHEN isfinite({raw}) THEN {raw} END)"
     m = {"missing": f"count(*) FILTER ({c} IS NULL)", "distinct": f"approx_count_distinct({c})"}
+    if can_be_nan(sql_type):
+        m["not_numbers"] = f"count(*) FILTER (NOT isfinite({raw}))"
     if kind == "number":
         m |= {
             "min": f"min({c})::DOUBLE", "max": f"max({c})::DOUBLE",
@@ -89,16 +99,19 @@ def profile(path: str | Path, name: str | None = None) -> dict:
     """Profile a CSV or Parquet file, or a whole set of them."""
     path = Path(path)
     con = duckdb.connect()
-    con.execute(f"CREATE VIEW t AS SELECT * FROM {_source(str(path))}")
-    columns = [(row[0], row[1], kind_of(row[1])) for row in con.execute("DESCRIBE t").fetchall()]
+    con.execute(f"CREATE VIEW original AS SELECT * FROM {_source(str(path))}")
+    columns = [(row[0], row[1], kind_of(row[1])) for row in con.execute("DESCRIBE original").fetchall()]
+    # Some programs write "nan" where a number is missing. It isn't a value, so it counts as missing.
+    clean = ", ".join(f"CASE WHEN isfinite({quote(c)}) THEN {quote(c)} END AS {quote(c)}" for c, sql_type, _ in columns if can_be_nan(sql_type))
+    con.execute(f"CREATE VIEW t AS SELECT * {f'REPLACE ({clean})' if clean else ''} FROM original")
 
     # One pass over the file measures every column at once.
     keys, sql = [], ["count(*)"]
-    for col, _, kind in columns:
-        for key, expression in _measures(col, kind).items():
+    for col, sql_type, kind in columns:
+        for key, expression in _measures(col, kind, sql_type).items():
             keys.append((col, key))
             sql.append(expression)
-    row = con.execute(f"SELECT {', '.join(sql)} FROM t").fetchone()
+    row = con.execute(f"SELECT {', '.join(sql)} FROM original").fetchone()
     rows = row[0]
 
     result = {col: {"name": col, "type": sql_type, "kind": kind} for col, sql_type, kind in columns}
@@ -191,6 +204,9 @@ def _findings(p: dict) -> list[dict]:
     def add(column, rule, text, n=None):
         out.append({"column": column, "rule": rule, "text": text, **({"rows": n} if n is not None else {})})
 
+    if not rows:
+        add(None, "empty", "There are no rows.")
+        return out
     if p["duplicate_rows"]:
         add(None, "duplicates", f"{p['duplicate_rows']:,} rows are exact copies of another row.", p["duplicate_rows"])
     for c in p["columns"]:
@@ -199,6 +215,8 @@ def _findings(p: dict) -> list[dict]:
             add(name, "all missing", "Every value is missing.", missing)
         elif missing >= rows * 0.05:
             add(name, "missing", f"{_percent(missing / rows)} of values are missing.", missing)
+        if c.get("not_numbers"):
+            add(name, "not a number", f"{c['not_numbers']:,} values say \"nan\" or infinity instead of a number, so they count as missing.", c["not_numbers"])
         if c.get("blank"):
             add(name, "hidden blanks", f"{_percent(c['blank'] / rows)} of values are just spaces, so they don't count as missing.", c["blank"])
         if c["kind"] == "number" and missing < rows:

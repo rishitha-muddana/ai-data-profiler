@@ -5,6 +5,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
+from profiler.__main__ import show_matches, show_profile
 from profiler.ai import check, question, question_for_many, read_answer
 from profiler.match import match, name_score, value_score, words
 from profiler.profile import profile
@@ -135,7 +136,10 @@ def test_questions_are_the_ones_this_code_writes():
     exam = runpy.run_path(str(ROOT / "scripts/exam.py"))
     taxi, app, city, companies = exam["tables"]()
     for name, use_profile in (("names", False), ("profile", True)):
-        assert (ROOT / f"results/nyc/questions/{name}.txt").read_text(encoding="utf-8") == question(taxi, app, use_profile)
+        asked = (ROOT / f"results/nyc/questions/{name}.txt").read_text(encoding="utf-8")
+        # The first table has 5 airport fees, all zero. AI was still shown their range back then. Now it needs 100 values.
+        asked = asked.replace('"middle_90_percent": [0, 0], "typical": 0, "zero": "under 0.1%"', '"zero": "under 0.1%"', 1)
+        assert asked == question(taxi, app, use_profile)
         assert (ROOT / f"results/made_up/questions/{name}.txt").read_text(encoding="utf-8") == question_for_many(city, list(companies.values()), use_profile)
 
 
@@ -167,6 +171,33 @@ def test_rare_categories_are_hidden():
     assert shown["fields"][0]["common_values"] == {"Common": "99.5%"}
     assert shown["fields"][0]["rare_values_hidden"] == 1
     assert "OnlyMe" not in json.dumps(shown)
+
+
+def test_a_small_table_gives_nobody_away(tmp_path):
+    """In a table of six people, one person is already 17% of the rows."""
+    path = tmp_path / "staff.csv"
+    path.write_text("name,salary,city,joined,bonus\nAna Lopez,51000,Reno,2019-03-04,100\nBo Chen,62000,Reno,2020-07-01,200\nCy Park,58000,Elko,2021-01-15,300\n"
+                    "Di Rao,240000,Reno,2015-05-05,0\nEd Oh,49000,Elko,2022-02-02,400\nFi Ng,52000,Reno,2018-08-08,500\n")
+    p = profile(path)
+    shown = question(p, p, True)
+    for secret in ("Lopez", "Rao", "Reno", "240000", "240,000", "49000", "2015", "2022"):
+        assert secret not in shown
+    assert '"different_values": "about 6"' in shown
+
+
+def test_reads_dates_before_1970(tmp_path):
+    path = tmp_path / "born.csv"
+    path.write_text("born\n" + "\n".join(f"19{50 + i % 10}-06-15" for i in range(200)) + "\n")
+    assert safe(profile(path))["fields"][0]["middle_90_percent"] == ["1950-06", "1959-06"]
+
+
+def test_a_group_is_named_from_ten_rows(tmp_path):
+    path = tmp_path / "shops.csv"
+    path.write_text("shop,size\n" + "Main Street,1\n" * 90 + "Harbor,2\n" * 10 + "Tiny,3\n" * 9)
+    shop, size = safe(profile(path))["fields"]
+    assert list(shop["common_values"]) == ["Main Street", "Harbor"]
+    assert shop["rare_values_hidden"] == 1
+    assert size["middle_90_percent"] == [1, 3]
 
 
 def test_numbers_are_rounded_to_two_digits():
@@ -204,6 +235,35 @@ def test_refuses_invented_or_repeated_partners(rides, bad):
 def test_refuses_a_reply_that_skips_a_field(rides):
     with pytest.raises(ValueError):
         check(reply(rides)[1:], rides, rides)
+
+
+def test_odd_files_still_get_a_profile(tmp_path):
+    empty = tmp_path / "empty.csv"
+    empty.write_text("a,b\n")
+    p = profile(empty)
+    assert p["rows"] == 0
+    assert [f["text"] for f in p["findings"]] == ["There are no rows."]
+    show_profile(p)
+    show_matches("m", match(p, p, use_profile=True))
+    question(p, p, True)
+
+    lists = tmp_path / "lists.parquet"
+    duckdb.execute(f"COPY (SELECT i AS id, [i, i + 1] AS pair, {{'a': i}} AS both, TIME '10:00' AS at FROM range(200) t(i)) TO '{lists}'")
+    p = profile(lists)
+    assert [c["kind"] for c in p["columns"]] == ["number", "other", "other", "other"]
+    show_profile(p)
+    question(p, p, True)
+
+
+def test_not_a_number_counts_as_missing(tmp_path):
+    path = tmp_path / "weather.csv"
+    path.write_text("day,temp\n1,20.5\n2,nan\n3,NaN\n4,21.0\n5,19.5\n6,inf\n")
+    p = profile(path)
+    temp = column(p, "temp")
+    assert (temp["missing"], temp["max"], temp["not_numbers"]) == (3, 21.0, 3)
+    assert "not a number" in rules(p, "temp")
+    json.dumps(p, allow_nan=False)
+    question(p, p, True)
 
 
 def test_warns_about_different_units():
