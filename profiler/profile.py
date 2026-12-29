@@ -7,6 +7,7 @@ in memory. The profile holds counts and statistics, never rows.
 from __future__ import annotations
 
 from decimal import Decimal
+from math import floor, isfinite, log10
 from pathlib import Path
 
 import duckdb
@@ -34,8 +35,10 @@ def kind_of(sql_type: str) -> str:
     return "other"
 
 
-def can_be_nan(sql_type: str) -> bool:
-    return sql_type.upper() in ("FLOAT", "DOUBLE")
+def can_be_endless(sql_type: str) -> bool:
+    """These types can hold infinity, and the first two "nan". Neither is a real value."""
+    t = sql_type.upper()
+    return t in ("FLOAT", "DOUBLE") or t.startswith(("TIMESTAMP", "DATE")) and not t.endswith("]")
 
 
 def is_empty(name: str, kind: str) -> str:
@@ -50,10 +53,10 @@ def is_empty(name: str, kind: str) -> str:
 
 def _measures(name: str, kind: str, sql_type: str) -> dict[str, str]:
     raw = c = quote(name)
-    if can_be_nan(sql_type):
+    if can_be_endless(sql_type):
         c = f"(CASE WHEN isfinite({raw}) THEN {raw} END)"
     m = {"missing": f"count(*) FILTER ({c} IS NULL)", "distinct": f"approx_count_distinct({c})"}
-    if can_be_nan(sql_type):
+    if can_be_endless(sql_type):
         m["not_numbers"] = f"count(*) FILTER (NOT isfinite({raw}))"
     if kind == "number":
         m |= {
@@ -79,30 +82,51 @@ def _tidy(value):
     if isinstance(value, Decimal):
         value = float(value)
     if isinstance(value, float):
-        return round(value, 4)
+        # Four decimals, but more for a tiny number, or 0.00002 would turn into 0.
+        tiny = isfinite(value) and 0 < abs(value) < 0.01
+        return round(value, 3 - floor(log10(abs(value))) if tiny else 4)
     if isinstance(value, (list, tuple)):
         return [_tidy(v) for v in value]
     return value
 
 
-def _source(path: str) -> str:
+def _source(path: str, options: dict[str, str]) -> str:
     """SQL that reads one file, or many files matched by a pattern such as trips-*.parquet.
 
     Files in a set are lined up by column name, because fields get added or moved over the years.
     """
     text = "'" + path.replace("'", "''") + "'"
     reader = "read_parquet" if path.lower().endswith((".parquet", ".pq")) else "read_csv"
-    return f"{reader}({text}, union_by_name = true)"
+    extra = "".join(f", {name} = {value}" for name, value in options.items())
+    return f"{reader}({text}, union_by_name = true{extra})"
 
 
 def profile(path: str | Path, name: str | None = None) -> dict:
-    """Profile a CSV or Parquet file, or a whole set of them."""
-    path = Path(path)
+    """Profile a CSV or Parquet file, or a whole set of them.
+
+    DuckDB guesses what each column of a CSV file holds from its first 20,000 rows, and expects
+    UTF-8. So a word far down, or a file saved by Excel, can stop it halfway. Then it starts over.
+    """
+    options: dict[str, str] = {}
+    while True:
+        try:
+            return _profile(Path(path), name, options)
+        except duckdb.ConversionException:
+            if "sample_size" in options:
+                raise
+            options["sample_size"] = "-1"  # Look at every row before deciding
+        except duckdb.InvalidInputException as error:
+            if "encoding" in options or "utf-8" not in str(error).lower():
+                raise
+            options["encoding"] = "'latin-1'"
+
+
+def _profile(path: Path, name: str | None, options: dict[str, str]) -> dict:
     con = duckdb.connect()
-    con.execute(f"CREATE VIEW original AS SELECT * FROM {_source(str(path))}")
+    con.execute(f"CREATE VIEW original AS SELECT * FROM {_source(str(path), options)}")
     columns = [(row[0], row[1], kind_of(row[1])) for row in con.execute("DESCRIBE original").fetchall()]
     # Some programs write "nan" where a number is missing. It isn't a value, so it counts as missing.
-    clean = ", ".join(f"CASE WHEN isfinite({quote(c)}) THEN {quote(c)} END AS {quote(c)}" for c, sql_type, _ in columns if can_be_nan(sql_type))
+    clean = ", ".join(f"CASE WHEN isfinite({quote(c)}) THEN {quote(c)} END AS {quote(c)}" for c, sql_type, _ in columns if can_be_endless(sql_type))
     con.execute(f"CREATE VIEW t AS SELECT * {f'REPLACE ({clean})' if clean else ''} FROM original")
 
     # One pass over the file measures every column at once.
@@ -117,6 +141,8 @@ def profile(path: str | Path, name: str | None = None) -> dict:
     result = {col: {"name": col, "type": sql_type, "kind": kind} for col, sql_type, kind in columns}
     for (col, key), value in zip(keys, row[1:]):
         result[col][key] = _tidy(value)
+    for info in result.values():  # The quick count is an estimate, so it can come out above the number of values
+        info["distinct"] = min(info["distinct"], rows - info["missing"])
 
     for col, _, kind in columns:
         info, c = result[col], quote(col)
@@ -129,8 +155,8 @@ def profile(path: str | Path, name: str | None = None) -> dict:
             ]
             info["distinct"] = len(info["values"])
         if kind == "text":
-            # "B02682" becomes "A99999", so the shape shows without the value.
-            shape = f"regexp_replace(regexp_replace({c}::VARCHAR, '[A-Za-z]', 'A', 'g'), '[0-9]', '9', 'g')"
+            # "B02682" becomes "A99999", so the shape shows without the value. This covers every alphabet.
+            shape = f"regexp_replace(regexp_replace({c}::VARCHAR, '[\\p{{L}}\\p{{M}}]', 'A', 'g'), '\\p{{N}}', '9', 'g')"
             info["shapes"] = [
                 {"shape": s, "rows": n}
                 for s, n in con.execute(
@@ -197,6 +223,11 @@ def _order(con, columns) -> list[dict]:
     return found
 
 
+def _many(n: int, one: str, more: str) -> str:
+    """1 row is, 2 rows are"""
+    return f"{n:,} {one if n == 1 else more}"
+
+
 def _findings(p: dict) -> list[dict]:
     """Plain rules that point at things a person should look at. They say what, not why."""
     rows, out = p["rows"], []
@@ -208,7 +239,7 @@ def _findings(p: dict) -> list[dict]:
         add(None, "empty", "There are no rows.")
         return out
     if p["duplicate_rows"]:
-        add(None, "duplicates", f"{p['duplicate_rows']:,} rows are exact copies of another row.", p["duplicate_rows"])
+        add(None, "duplicates", f"{_many(p['duplicate_rows'], 'row is an exact copy', 'rows are exact copies')} of another row.", p["duplicate_rows"])
     for c in p["columns"]:
         name, missing = c["name"], c["missing"]
         if missing == rows:
@@ -216,7 +247,8 @@ def _findings(p: dict) -> list[dict]:
         elif missing >= rows * 0.05:
             add(name, "missing", f"{_percent(missing / rows)} of values are missing.", missing)
         if c.get("not_numbers"):
-            add(name, "not a number", f"{c['not_numbers']:,} values say \"nan\" or infinity instead of a number, so they count as missing.", c["not_numbers"])
+            what = '"nan" or infinity instead of a number' if c["kind"] == "number" else "infinity instead of a date"
+            add(name, "not a number" if c["kind"] == "number" else "not a date", f"{_many(c['not_numbers'], 'value says', 'values say')} {what}, so {'it counts' if c['not_numbers'] == 1 else 'they count'} as missing.", c["not_numbers"])
         if c.get("blank"):
             add(name, "hidden blanks", f"{_percent(c['blank'] / rows)} of values are just spaces, so they don't count as missing.", c["blank"])
         if c["kind"] == "number" and missing < rows:
@@ -224,7 +256,7 @@ def _findings(p: dict) -> list[dict]:
             if q[6] > 0 and c["max"] > 100 * q[6]:
                 add(name, "extreme", f"The largest value is {c['max']:,.2f}, but 99% are below {q[6]:,.2f}.")
             if 0 < c["negatives"] < rows * 0.05:
-                add(name, "negatives", f"{c['negatives']:,} values are below zero.", c["negatives"])
+                add(name, "negatives", f"{_many(c['negatives'], 'value is', 'values are')} below zero.", c["negatives"])
         if c["kind"] == "time" and missing < rows:
             q = c["quantiles"]
             spread = q[6] - q[0]
@@ -233,7 +265,7 @@ def _findings(p: dict) -> list[dict]:
                 add(name, "stray dates", f"Dates run from {c['min'][:10]} to {c['max'][:10]}, far outside the usual range.")
     for o in p["order"]:
         if o["rows_out_of_order"]:
-            add(o["second"], "out of order", f"{o['rows_out_of_order']:,} rows have {o['second']} before {o['first']}.", o["rows_out_of_order"])
+            add(o["second"], "out of order", f"{_many(o['rows_out_of_order'], 'row has', 'rows have')} {o['second']} before {o['first']}.", o["rows_out_of_order"])
     for f in p["conditions"]:
         add(f["column"], "empty when", f"Empty on {_percent(f['empty_share'])} of rows where {f['when']} is {_plain(f['is'])}, and {_percent(f['empty_share_elsewhere'])} elsewhere.", f["rows"])
     return out

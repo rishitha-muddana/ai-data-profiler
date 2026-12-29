@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+import duckdb
 
 from .ai import question, read_answer
 from .match import THRESHOLD, match
@@ -23,6 +26,10 @@ def write(path, data):
     print(f"\nSaved {path}")
 
 
+def number(x):
+    return f"{x:.2g}" if 0 < abs(x) < 0.01 else f"{x:,.2f}"
+
+
 def show_profile(p):
     print(f"{p['table']}: {p['rows']:,} rows, {len(p['columns'])} columns\n")
     print(f"{'column':<24}{'kind':<8}{'missing':>9}{'different':>12}  usual range")
@@ -31,7 +38,7 @@ def show_profile(p):
         if c["missing"] == p["rows"]:
             usual = "-"
         elif c["kind"] == "number":
-            usual = f"{q[1]:,.2f} to {q[5]:,.2f}"
+            usual = f"{number(q[1])} to {number(q[5])}"
         elif c["kind"] == "time":
             usual = " to ".join(f"{moment(q[i]):%Y-%m-%d}" for i in (1, 5))
         else:
@@ -139,4 +146,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, duckdb.Error) as error:
+        sys.exit(f"profiler: {error}")

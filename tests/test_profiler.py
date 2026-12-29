@@ -282,3 +282,56 @@ def test_many_files_are_read_as_one(tmp_path):
     p = profile(f"{tmp_path}/part-*.parquet")
     assert p["rows"] == 2
     assert {c["name"]: c["missing"] for c in p["columns"]} == {"a": 0, "b": 1, "c": 1}
+
+
+def csv(tmp_path, text, encoding="utf-8"):
+    path = tmp_path / "table.csv"
+    path.write_bytes(text.encode(encoding))
+    return profile(path)
+
+
+def test_hides_names_in_every_alphabet(tmp_path):
+    people = ["李小龙", "Иван Петров", "José Núñez", "अमित"]
+    p = csv(tmp_path, "id,customer\n" + "".join(f"{i},{people[i % 5] if i % 5 < 4 else f'Person{i}'}\n" for i in range(300)))
+    text = question(p, p, True)
+    for name in people + ["Иван", "é", "ú", "ñ"]:
+        assert name not in text
+    assert "AAAA AAAAAA" in text  # The shape is still there
+
+
+def test_reads_on_when_a_word_turns_up_late(tmp_path):
+    p = csv(tmp_path, "id,code\n" + "".join(f"{i},{i}\n" for i in range(30_000)) + "30000,unknown\n")
+    assert p["rows"] == 30_001
+    assert column(p, "code")["kind"] == "text"
+
+
+def test_reads_files_that_are_not_utf_8(tmp_path):
+    p = csv(tmp_path, "name,city\nJosé,São Paulo\nAna,Lima\n", "latin-1")
+    assert p["rows"] == 2
+    assert {v["value"] for v in column(p, "city")["values"]} == {"São Paulo", "Lima"}
+
+
+def test_tiny_numbers_are_not_zero(tmp_path):
+    p = csv(tmp_path, "id,rate\n" + "".join(f"{i},{0.00001 if i % 2 else 0.00002}\n" for i in range(200)))
+    rate = next(f for f in safe(p)["fields"] if f["name"] == "rate")
+    assert rate["common_values"] == {"1e-05": "50.0%", "2e-05": "50.0%"}
+    assert rate["middle_90_percent"] == [0.00001, 0.00002]
+
+
+def test_never_counts_more_values_than_rows(tmp_path):
+    p = csv(tmp_path, "id\n" + "".join(f"{i}\n" for i in range(300)))
+    assert column(p, "id")["distinct"] <= 300
+
+
+def test_an_endless_date_counts_as_missing(tmp_path):
+    path = tmp_path / "table.parquet"
+    duckdb.execute(f"COPY (SELECT CASE WHEN i = 3 THEN 'infinity'::DATE ELSE DATE '2026-01-01' + i::INT END AS due FROM range(200) r(i)) TO '{path}'")
+    p = profile(path)
+    assert column(p, "due")["missing"] == 1
+    assert "not a date" in rules(p, "due")
+    safe(p)
+
+
+def test_refuses_a_reply_with_parts_missing(rides):
+    with pytest.raises(ValueError, match="missing or in the wrong form"):
+        read_answer('{"answer": []}', rides, rides)

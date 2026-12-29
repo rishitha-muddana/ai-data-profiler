@@ -70,7 +70,10 @@ def read_answer(text: str, left: dict, right: dict) -> list[dict]:
     found = re.search(r"\{.*\}", text, re.S)
     if not found:
         raise ValueError("There's no JSON in the answer.")
-    return check(json.loads(found.group())["matches"], left, right)
+    try:
+        return check(json.loads(found.group())["matches"], left, right)
+    except (KeyError, TypeError) as error:
+        raise ValueError(f"Part of the answer is missing or in the wrong form: {error}") from None
 
 
 def check(answer: list[dict], left: dict, right: dict) -> list[dict]:
