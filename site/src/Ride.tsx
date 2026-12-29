@@ -16,18 +16,22 @@ export function Ride() {
         ))}
       </fieldset>
       <div className="slips" aria-live="polite">
-        <dl className="slip">
+        <div className="slip">
           <div className="slip-title">What happened</div>
-          <div><dt>Fare</dt><dd>$12.00</dd></div>
-          <div><dt>Tip</dt><dd>$3.00</dd></div>
-          <div><dt>Paid by</dt><dd>{cash ? 'cash' : 'card'}</dd></div>
-        </dl>
-        <dl className="slip slip-data">
+          <dl>
+            <div><dt>Fare</dt><dd>$12.00</dd></div>
+            <div><dt>Tip</dt><dd>$3.00</dd></div>
+            <div><dt>Paid by</dt><dd>{cash ? 'cash' : 'card'}</dd></div>
+          </dl>
+        </div>
+        <div className="slip slip-data">
           <div className="slip-title">What the data says</div>
-          <div><dt>fare_amount</dt><dd>12.00</dd></div>
-          <div className={cash ? 'lost' : undefined}><dt>tip_amount</dt><dd>{cash ? '0.00' : '3.00'}</dd></div>
-          <div><dt>payment_type</dt><dd>{cash ? '2' : '1'}</dd></div>
-        </dl>
+          <dl>
+            <div><dt>fare_amount</dt><dd>12.00</dd></div>
+            <div className={cash ? 'lost' : undefined}><dt>tip_amount</dt><dd>{cash ? '0.00' : '3.00'}</dd></div>
+            <div><dt>payment_type</dt><dd>{cash ? '2' : '1'}</dd></div>
+          </dl>
+        </div>
       </div>
       <p className="ride-note">A made-up ride, recorded by the city’s rules.</p>
     </div>
